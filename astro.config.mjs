@@ -101,10 +101,12 @@ export default defineConfig({
         starlightImageZoom(),
         starlightSidebarTopics([
           {
+            id: "getting-started",
             label: "Getting Started",
             link: "/getting-started/",
             icon: "open-book",
             items: [
+              { label: "Home", link: "/" },
               { label: "How GGX is organized", slug: "getting-started" },
               { label: "Platform tour", slug: "getting-started/platform-tour" },
               { label: "Using the platform", slug: "getting-started/using-the-platform" },
