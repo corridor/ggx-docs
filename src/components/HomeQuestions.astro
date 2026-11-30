@@ -1,0 +1,176 @@
+---
+/**
+ * "Everyone has to say yes" on the docs home: the question each team is stuck on and where GGX answers it.
+ * Mirrors the same section on genguardx.ai; each card links into the docs.
+ */
+import { Icon } from "@astrojs/starlight/components";
+
+type IconName = Parameters<typeof Icon>[0]["name"];
+type Question = { tone: string; question: string; role: string; icon: IconName; answer: string; href: string };
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+
+const questions: Question[] = [
+  {
+    tone: "business",
+    question: "Does the AI do what it's supposed to?",
+    role: "The business owner",
+    icon: "comment-alt",
+    answer: "Run realistic scenarios yourself in a feedback portal. No developer required.",
+    href: "evaluate-and-approve/feedback-portals/",
+  },
+  {
+    tone: "risk",
+    question: "Is the AI blocking policy violations?",
+    role: "Risk and compliance",
+    icon: "approve-check",
+    answer: "Standardized evaluations, risk assessments and a defensible audit trail.",
+    href: "evaluate-and-approve/risk-assessment/",
+  },
+  {
+    tone: "ai",
+    question: "We changed one prompt. Do we retest everything?",
+    role: "The AI team",
+    icon: "laptop",
+    answer: "Saved tests and reports rerun on every new version. Nothing starts over.",
+    href: "evaluate-and-approve/rerun-reports/",
+  },
+];
+---
+
+<section class="ggx-questions not-content" aria-labelledby="ggx-questions-title">
+  <p class="ggx-section-eyebrow">Why GenGuardX</p>
+  <h2 id="ggx-questions-title" class="ggx-section-title">Everyone has to say yes.</h2>
+  <p class="ggx-section-intro">Each team is stuck on a different question. GGX answers all three on one shared record.</p>
+
+  <ul class="ggx-q-grid">
+    {
+      questions.map((q) => (
+        <li class={`ggx-q ggx-q--${q.tone}`}>
+          <a href={`${base}${q.href}`}>
+            <span class="ggx-q-mark" aria-hidden="true">“</span>
+            <span class="ggx-q-question">{q.question}</span>
+            <span class="ggx-q-role">
+              <span class="ggx-q-role-icon">
+                <Icon name={q.icon} size="0.95rem" />
+              </span>
+              {q.role}
+            </span>
+            <span class="ggx-q-answer">{q.answer}</span>
+            <span class="ggx-q-link">
+              See how <Icon name="right-arrow" size="0.9rem" />
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <p class="ggx-q-footnote">
+    Evals test before release. Observability shows production. GGX keeps both — and who approved what, on which
+    evidence — in one record. <a href={`${base}getting-started/why-genguardx/`}>Read the full story</a>
+  </p>
+</section>
+
+<style>
+  .ggx-questions {
+    margin-block: 2.5rem;
+  }
+  .ggx-q-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ggx-q {
+    --tone: var(--sl-color-text-accent);
+    --tone-low: var(--sl-color-accent-low);
+  }
+  .ggx-q--business {
+    --tone: var(--ggx-stage-business);
+    --tone-low: var(--ggx-stage-business-low);
+  }
+  .ggx-q--risk {
+    --tone: var(--ggx-stage-risk);
+    --tone-low: var(--ggx-stage-risk-low);
+  }
+  .ggx-q a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.1rem 1.1rem 1rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.9rem;
+    background: linear-gradient(180deg, var(--tone-low), transparent 55%), var(--sl-color-bg);
+    color: var(--sl-color-gray-2);
+    text-decoration: none;
+    transition: border-color 0.15s ease;
+  }
+  .ggx-q a:hover,
+  .ggx-q a:focus-visible {
+    border-color: var(--tone);
+  }
+  .ggx-q-mark {
+    color: var(--tone);
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 0.6;
+    margin-top: 0.4rem;
+  }
+  .ggx-q-question {
+    margin-top: 0.35rem;
+    color: var(--sl-color-white);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .ggx-q-role {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--sl-color-gray-5);
+    color: var(--sl-color-white);
+    font-size: var(--sl-text-sm);
+    font-weight: 600;
+  }
+  .ggx-q-role-icon {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 0.5rem;
+    background: var(--tone-low);
+    color: var(--tone);
+  }
+  .ggx-q-answer {
+    margin-top: 0.65rem;
+    font-size: var(--sl-text-sm);
+    line-height: 1.5;
+  }
+  .ggx-q-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-top: 0.75rem;
+    color: var(--tone);
+    font-size: var(--sl-text-sm);
+    font-weight: 600;
+  }
+  .ggx-q-footnote {
+    margin: 1rem 0 0;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+    line-height: 1.55;
+  }
+  .ggx-q-footnote a {
+    color: var(--sl-color-text-accent);
+    font-weight: 600;
+  }
+</style>

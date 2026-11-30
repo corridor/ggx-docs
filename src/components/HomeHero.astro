@@ -1,0 +1,130 @@
+---
+/**
+ * Header for the docs home page: the usual title row and lead, quick-start cards, and a compliance line.
+ * Rendered by PageTitle.astro in place of the standard title row, so it owns the page's <h1>.
+ */
+import { Icon } from "@astrojs/starlight/components";
+
+type IconName = Parameters<typeof Icon>[0]["name"];
+
+interface Props {
+  titleId: string;
+}
+
+const { titleId } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const trustCenter = "https://security.corridorplatforms.com/";
+
+const quickStart: { title: string; text: string; href: string; icon: IconName }[] = [
+  {
+    title: "Get started",
+    text: "How GGX organizes projects, access and the lifecycle.",
+    href: "getting-started/",
+    icon: "open-book",
+  },
+  {
+    title: "Platform tour",
+    text: "Find your way around the sidebar and header tools.",
+    href: "getting-started/platform-tour/",
+    icon: "laptop",
+  },
+  {
+    title: "Python SDK",
+    text: "Register, evaluate and automate GGX from code.",
+    href: "developers/sdk/",
+    icon: "seti:python",
+  },
+];
+---
+
+<div class="ggx-page-title-row">
+  <h1 id={titleId}>GenGuardX documentation</h1>
+  <slot name="menu" />
+</div>
+<p class="ggx-page-lead">
+  Learn how to test, approve and monitor high-stakes GenAI with GenGuardX (GGX): business confidence before
+  launch, risk evidence at approval, and visibility in production.
+</p>
+
+<ul class="ggx-quickstart">
+  {
+    quickStart.map((item) => (
+      <li>
+        <a href={`${base}${item.href}`}>
+          <Icon name={item.icon} size="1.15rem" class="ggx-quickstart-icon" />
+          <span class="ggx-quickstart-title">{item.title}</span>
+          <span class="ggx-quickstart-text">{item.text}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<p class="ggx-compliance">
+  <span><Icon name="padlock" size="0.95rem" /> SOC 2 Type II</span>
+  <span><Icon name="approve-check-circle" size="0.95rem" /> HIPAA compliant, BAA on request</span>
+  <a href={trustCenter} target="_blank" rel="noreferrer">Trust Center <Icon name="external" size="0.85rem" /></a>
+</p>
+
+<style>
+  .ggx-quickstart {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 0.75rem;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ggx-quickstart a {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.6rem;
+    row-gap: 0.25rem;
+    align-items: center;
+    height: 100%;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: var(--ggx-radius-lg);
+    color: var(--sl-color-gray-3);
+    text-decoration: none;
+    transition: border-color 0.15s ease;
+  }
+  .ggx-quickstart a:hover,
+  .ggx-quickstart a:focus-visible {
+    border-color: var(--sl-color-accent);
+  }
+  .ggx-quickstart a :global(.ggx-quickstart-icon) {
+    color: var(--sl-color-text-accent);
+  }
+  .ggx-quickstart-title {
+    color: var(--sl-color-white);
+    font-weight: 600;
+  }
+  .ggx-quickstart-text {
+    grid-column: 1 / -1;
+    font-size: var(--sl-text-sm);
+    line-height: 1.45;
+  }
+  .ggx-compliance {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 1.25rem;
+    margin: 1rem 0 0;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+  }
+  .ggx-compliance span,
+  .ggx-compliance a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .ggx-compliance a {
+    color: var(--sl-color-text-accent);
+    text-decoration: none;
+  }
+  .ggx-compliance a:hover {
+    text-decoration: underline;
+  }
+</style>
