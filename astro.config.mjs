@@ -233,6 +233,7 @@ export default defineConfig({
                 label: "Feedback Portals",
                 items: [
                   { label: "Overview", slug: "evaluate-and-approve/feedback-portals" },
+                  { label: "Tester guide", slug: "evaluate-and-approve/feedback-portals/tester-guide" },
                   { label: "Generate tests with Corra", slug: "evaluate-and-approve/feedback-portals/test-generation" },
                   { label: "Testing plan", slug: "evaluate-and-approve/feedback-portals/testing-plan" },
                 ],
@@ -534,6 +535,7 @@ export default defineConfig({
               { label: "Overview", slug: "administration" },
               { label: "Users and Teams", slug: "administration/users-and-teams" },
               { label: "Organization Permissions", slug: "administration/permissions" },
+              { label: "Project Settings", slug: "administration/project-settings" },
               { label: "Advanced Settings", slug: "administration/platform-settings" },
               { label: "Python packages", slug: "administration/python-packages" },
               { label: "System Health", slug: "administration/system-health" },

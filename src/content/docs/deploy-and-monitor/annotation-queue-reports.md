@@ -39,6 +39,10 @@ Click **Save**.
 
 To update a snapshot, click **Recompute figure** on it. Recomputing uses the date range currently selected on the **Insights** tab.
 
+:::caution[Snapshots do not update themselves]
+A snapshot keeps the numbers of the day it was computed, even as reviewers keep labelling. Its figures can then disagree with **Statistics** and with Live figures. Check the date on the **Snapshot** tag before you quote a figure, and recompute it after a review round.
+:::
+
 ## Arrange a report
 
 On each figure:

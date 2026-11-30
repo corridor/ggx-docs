@@ -15,21 +15,23 @@ A simulation job holds:
 ## How to run a Simulation
 
 1. Open the object under **Data & AI Assets** (for example **Agents**) and click **Run → Simulation**.
-2. Rename the job if you like, and add a **Description** of what the run checks.
-3. Optionally, open **Show Additional Options** to set the **Execution Concurrency** (how many rows run at once) and the **Execution Timeout**.
-4. In **Evaluation #1**, select the report to run.
-5. Choose the **Evaluation Type**:
-    - **Single Turn**: one input per row of the data.
-    - **Multi Turn**: a tester agent holds a full conversation with the agent.
-6. Choose the **Data Source**:
+2. In **Evaluation #1**, pick the report in **Select a report to run**.
+3. Choose the **Evaluation Type**:
+    - **Single Turn**: you provide one input per row of the data.
+    - **Multi Turn**: a tester agent holds a full conversation with the agent. Each row is one test case. Include `context` for the agent's starting state and `scenario` for the tester's objective. Optionally include `reference_conversation` when the tester should follow an existing example conversation. Then configure the model that acts as the tester and describe the user it should impersonate.
+4. Choose the **Data Source**:
     - **Use Registered Tables**: pick one or more registered tables under **Input Tables**.
     - **Upload Custom Data**: provide your own data for this evaluation.
 
-    The form lists the columns the data must contain, for example `user_message`, `context` and `history` for a chat agent.
-7. Click **Add Additional Evaluation** to run more reports in the same job. If several evaluations use the same agent and data, they can share one run: see [Reuse the output of another evaluation](../rerun-reports/#reuse-the-output-of-another-evaluation).
+    The form lists the columns the data must contain, for example `user_message`, `context` and `history` for a single-turn chat agent, or `context`, `scenario` and `reference_conversation` for multi turn. Optional columns are shown lighter.
+5. Click **Add Additional Evaluation** to run more reports in the same job. If several evaluations use the same agent and data, they can share one run: see [Reuse the output of another evaluation](../rerun-reports/#reuse-the-output-of-another-evaluation).
+6. Under **Details**, rename the job if you like and add a **Description** of what it checks, on which data and why. Click **Fill with Corra** to have Corra write both.
+7. Check the line at the bottom of **Details**, for example "Runs **4** records at a time, and stops if it exceeds the time limit of **20 hours**". Click a value to change it:
+    - **Records at a time**: from 1 to 8. More is faster but needs more resources.
+    - **Time limit, in hours**: a job still running after this many hours is stopped. Leave it empty for the default, which comes from the project's [default execution timeout](/administration/project-settings/#default-execution-timeout) or the platform's built-in limit.
 8. Click **Run Job**.
 
-![The Run Job form for a Simulation: description, execution concurrency and timeout, and Evaluation #1 with its report, evaluation type and data source](./run-job-form.jpg)
+![The Run Job form for a multi-turn Simulation: Evaluation #1 with its report picker, the conversation-based setup guide, the data source and required columns, then Details with the name, description and the records-at-a-time and time-limit line](./run-job-form.jpg)
 
 A submitted job starts in the **NEW** status and moves through **COMPILING**, **QUEUED** and **RUNNING** before it stops at **COMPLETED** or **FAILED**.
 

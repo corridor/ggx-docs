@@ -162,7 +162,7 @@ Click **Create** on the Agents page, then work through the registration form:
 
 </Steps>
 
-Once created, an agent's page has these tabs: **Details**, **Code**, **Chats** (its test sessions; **Summaries** for a summarization agent, **Classifications** for a classification agent, **Runs** for a free-flow agent), **Dashboard**, **Jobs**, **Risk Assessment**, **Approvals** and **Change History**. The header shows its version and status, with **Run**, **Copy** and **Clone**. The **⋮** menu adds **Deploy**, **Export As Python Code**, **Use with SDK**, **Move to Another Project** and **Create Feedback Portal**.
+Once created, an agent's page has these tabs: **Details**, **Code**, **Chats** (its test sessions, see [The Chats tab](#the-chats-tab); **Summaries** for a summarization agent, **Classifications** for a classification agent, **Runs** for a free-flow agent), **Dashboard**, **Jobs**, **Risk Assessment**, **Approvals** and **Change History**. The header shows its version and status, with **Run**, **Copy** and **Clone**. The **⋮** menu adds **Deploy**, **Export As Python Code**, **Use with SDK**, **Move to Another Project** and **Create Feedback Portal**.
 
 ## Variables available in scoring logic
 
@@ -231,6 +231,73 @@ A single input tells you the agent *works*; a **bulk simulation** tells you how 
 
 :::tip[When to use which]
 Reach for **Quick Test** while writing the logic, **Interactive Test** to feel the end-user experience, and a **Bulk Simulation** before promoting to production — the most thorough check of the three.
+:::
+
+## The Chats tab
+
+The **Chats** tab of a chat-based agent collects every conversation held with this version of the agent: chats started from **Start Chat**, from **Run → Start Chat**, and from [feedback portals](/evaluate-and-approve/feedback-portals/) that test it. Use it to see how much of the agent has been tested, how often reviewers liked its answers, and to open any conversation.
+
+![The Chats tab of an approved agent: the Personas and Start Chat buttons, the Total, Response Accuracy and Review Coverage tiles at chat level, and the list of chats with their rating, creator and date](./agent-chats-tab.jpg)
+
+### Statistics
+
+Three tiles sit above the list. Switch between **Chat Level** and **Message Level** to count whole chats or single answers.
+
+| Tile | Chat Level | Message Level |
+|------|------------|---------------|
+| **Total** | The number of chat sessions. | The number of answers the agent generated. |
+| **Response Accuracy** | The share of reviewed chats that were rated correct. | The share of reviewed answers that were rated correct. |
+| **Review Coverage** | The share of chats that have been reviewed. The line underneath says how many are still pending. | The share of answers that have a rating, with the number still pending review. |
+
+The two levels can differ a lot. A chat can count as reviewed while several of its answers have no rating, so Review Coverage is usually lower at message level.
+
+![Message Level statistics: 15,143 generated responses, 94.48% accuracy on reviewed responses and 40.94% review coverage, with 8,943 responses pending review](./agent-chats-message-level.jpg)
+
+### The list of chats
+
+Each row shows the chat's **Name**, its **Rating** (the 👍 and 👎 counts of its answers), **Created By** and **Created Date**. Type in **Search** to find a chat by name, or use the filter icon in a column header. The trash icon in the **Action** column deletes a chat.
+
+Click a chat to open it in a side panel. Every answer shows how long it took to generate, its 👍 and 👎 buttons, a copy button and a **⋮** menu with **Copy Link**, **Add Comment** and **View Feedback Activity**, which shows who rated the answer and when. When the person who typed the messages played a persona, the messages read "*persona* as *user*". Use the arrows at the top of the panel to step to the previous or next chat.
+
+The **⋮** menu at the top of a chat offers:
+
+| Option | What it does |
+|--------|--------------|
+| **Debug Mode** | A switch that turns the debug view of the chat on or off. |
+| **Edit Session** | Changes the chat's details. To rename it only, click the pencil next to its name. |
+| **Compare with other chat** | Opens another chat side by side with this one. |
+| **Download Transcript** | Saves the conversation as a file. |
+| **Delete Chat** | Deletes the chat. |
+| **Create New Session** | Starts a new chat with the agent. |
+| **Create Feedback Portal** | Creates a [feedback portal](/evaluate-and-approve/feedback-portals/) for this agent. |
+
+![An open chat with its ⋮ menu: Debug Mode, Edit Session, Compare with other chat, Download Transcript, Delete Chat, Create New Session and Create Feedback Portal](./agent-chat-menu.jpg)
+
+### Start a chat
+
+Click **Start Chat**. The panel offers two ways to begin:
+
+- **Pinned** and **Recently used**: pick an opening message that you pinned or that someone used recently, then send it.
+- Type your own message in the box at the bottom.
+
+Above the box, choose the **persona** to play. The persona's context is passed to the agent, so a chat as a patient with heart failure starts with that patient's record. Ratings and comments work the same as in any [test session](/evaluate-and-approve/human-testing/).
+
+### Personas
+
+Click **Personas** to manage the people testers can play. Each persona has three fields:
+
+| Field | What to enter |
+|-------|---------------|
+| **Person Name** | A short label shown in the persona picker, for example "Margaret Ellis, 74F". |
+| **Person Description** | Who the person is and how they behave, for example "Downplays every symptom and refuses to go to the emergency department". |
+| **Context** | The value passed to the agent as its starting `context`. It must be a valid Python value of the agent's **Context Type**. |
+
+Click **Add Persona** to add one, drag a persona by its handle to reorder the list, or use the trash icon to remove it. Click **Save** to keep the changes.
+
+![The Persona Examples panel: a list of personas, each with a handle to reorder it and a trash icon, and the Save button](./agent-chats-personas.jpg)
+
+:::tip[Cover the hard cases with personas]
+Mix personas with full records, personas with demographics only (to test what the agent asks first) and difficult behaviours, such as a confused caller, a terse one, a non-native speaker or someone who tries to break the rules. Testers then reach those cases without having to invent them.
 :::
 
 ## A complete example: a card replacement assistant
