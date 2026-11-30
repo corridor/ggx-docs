@@ -36,7 +36,7 @@ Below the lifecycle, the **Evidence Snapshot** summarises the evidence a reviewe
 - **Asset Coverage** counts the project's assets by type: data tables, prompts, models, RAGs, agents (pipelines), reports and code repositories.
 - **Feedback & Improve Loop** counts the responses collected from feedback portals and annotation queues, how many are pending review, and how many became ground truth.
 
-![Project Home, lower half: recent activity, asset coverage, and the feedback and improve loop](./project-home-activity.jpg)
+![Project Home, lower half: the evidence snapshot, recent activity, asset coverage, and the feedback and improve loop](./project-home-activity.jpg)
 
 ## Drilling down
 

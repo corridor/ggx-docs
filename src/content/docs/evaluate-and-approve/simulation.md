@@ -39,7 +39,7 @@ A submitted job starts in the **NEW** status and moves through **COMPILING**, **
 
 The job page has a **Job Details** tab, a **Job Results** tab and one tab for each report. **Job Details** shows the status, the compile, queue and run times, and the full configuration of every evaluation, so anyone can see exactly what was run and on which data.
 
-![Job Details tab of a completed simulation: status, durations, description, execution settings and the first evaluation](./job-details.jpg)
+![Job Details tab of a completed simulation: its status, compile, queue and run times, and the first evaluation with its report and metric thresholds](./job-details.jpg)
 
 Each report tab is a dashboard of figures. Figures can carry a target line and a drill-down button that lists the rows behind a number.
 

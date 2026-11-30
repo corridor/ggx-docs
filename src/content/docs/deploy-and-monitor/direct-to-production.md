@@ -19,7 +19,7 @@ A deployment has these tabs:
 - **Dashboard** and **Jobs**: run the deployment over a table of requests, on demand or on a schedule, with alerts. See [Deployment Jobs, Chats and Insights](../deployment-jobs/#run-a-job-on-a-deployment).
 - **Change History**: every change to the deployment.
 
-![A deployment's Details tab: its description, the Open UI button, and how to call its endpoint with a user API key](./deployment-details.jpg)
+![A deployment's Details tab: its tabs, its description, and how to call its endpoint with a user API key in cURL, Python or Java](./deployment-details.jpg)
 
 The targets an agent can be deployed to are listed under **Deployment Platforms** in [Org Settings → Integrations](../../integrations/). They include Docker, Kubernetes, AWS Lambda, Amazon ECS (Fargate), Amazon Bedrock AgentCore Runtime, Google Cloud Run, Databricks Model Serving, Databricks Agent Runtime and Hugging Face Spaces.
 

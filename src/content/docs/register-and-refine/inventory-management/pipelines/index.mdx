@@ -145,8 +145,8 @@ Click **Create** on the Agents page, then work through the registration form:
 3. **Description and details.** On the **Details** tab, add a plain-English description of what the agent does, when to use it, and when not to — it is what teammates read when deciding whether to reuse it. Set the **Group**, **Permissible Purpose**, and metadata like **Usecase Type** and **Task Type**.
 
 4. **Agent, interaction, and context type.** These three move together:
-   - **Pipeline Type** — pick a chat-based, free-flow, classification or summarization agent (shown, for example, as *Chat Based Pipeline* or *Summarization Pipeline*). A summarization agent always takes `document` as its input and returns a string, so GGX fills in the input and output types and hides the context type and arguments.
-   - **Interaction Type** — set automatically from the pipeline type; for chat it is the OpenAI completions format, `TypedDict[{'role': str, 'content': str}]`.
+   - **Agent Type** — pick a chat-based, free-flow, classification or summarization agent (shown, for example, as *Chat Based Agent*). A summarization agent always takes `document` as its input and returns a string, so GGX fills in the input and output types and hides the context type and arguments.
+   - **Interaction Type** — set automatically from the agent type; for chat it is the OpenAI completions format, `TypedDict[{'role': str, 'content': str}]`.
    - **Context Type** — required for chat agents; the data type of the `context` carried between turns, e.g. `dict[str, str]`.
 
 5. **Config, resources, and model file.** Attach what the logic needs:
@@ -156,7 +156,7 @@ Click **Create** on the Agents page, then work through the registration form:
 
 6. **Write the scoring logic.** In the editor, write the Python that ties everything together and returns the result. Use **Format Code** to tidy it and **Test Code** to run it against sample input before saving.
 
-   ![The Code tab of an agent: the configuration panel with alias, input type, pipeline type, interaction type, context type and resources, next to the agent's Python code](./agent-code-tab.jpg)
+   ![The Code tab of an agent: the configuration panel with alias, input type, agent type, interaction type, context type and resources, including its models, prompts and sub-agents, next to the agent's Python code](./agent-code-tab.jpg)
 
 7. **Finish registration.** Optionally add starting examples for human-in-the-loop testing and notes under **Additional Information**, then click **Create**. The agent is saved as a **Draft** until promoted.
 

@@ -44,7 +44,7 @@ A deployment has a **Chats** tab. Click **Add chat** there to create a portal li
 | **Closing questions** | What testers answer when they end a session. |
 | **Events** | Releases and changes of the agent, with the tests that came with them. Events appear as markers on the Insights charts. |
 
-![Portal settings: Portal details with the name, group, description and the agent under test](./settings-portal-details.jpg)
+![Portal settings: Portal details with the name, group, description, the agent under test and Allow reviewer assignment](./settings-portal-details.jpg)
 
 ### Portal details
 
