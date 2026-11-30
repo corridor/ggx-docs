@@ -107,6 +107,7 @@ export default defineConfig({
             icon: "open-book",
             items: [
               { label: "Home", link: "/" },
+              { label: "Why GenGuardX", slug: "getting-started/why-genguardx" },
               { label: "How GGX is organized", slug: "getting-started" },
               { label: "Platform tour", slug: "getting-started/platform-tour" },
               { label: "Using the platform", slug: "getting-started/using-the-platform" },

@@ -1,5 +1,6 @@
 ---
-import { Icon } from "@astrojs/starlight/components";
+import AiMenu from "./AiMenu.astro";
+import HomeHero from "./HomeHero.astro";
 
 const { starlightRoute } = Astro.locals;
 const PAGE_TITLE_ID = "_top";
@@ -15,41 +16,22 @@ const section = isHome
 const lead = isHome ? undefined : starlightRoute.entry.data.description;
 ---
 
-{section && section !== title && <p class="ggx-page-section">{section}</p>}
-
-<div class="ggx-page-title-row">
-  <h1 id={PAGE_TITLE_ID}>{title}</h1>
-  <details class="ggx-ai-menu">
-    <summary aria-label="Open AI options">
-      <Icon name="comment" />
-      <span>Ask AI</span>
-      <Icon name="down-caret" />
-    </summary>
-    <div class="ggx-ai-menu__panel">
-      <a href="#" data-ggx-ai-link="chatgpt" target="_blank" rel="noreferrer">
-        <Icon name="external" />
-        <span>Open in ChatGPT</span>
-      </a>
-      <a href="#" data-ggx-ai-link="claude" target="_blank" rel="noreferrer">
-        <Icon name="external" />
-        <span>Open in Claude</span>
-      </a>
-      <a href="#" data-ggx-ai-link="gemini" target="_blank" rel="noreferrer">
-        <Icon name="external" />
-        <span>Open in Gemini</span>
-      </a>
-      <a href="#" data-ggx-ai-link="perplexity" target="_blank" rel="noreferrer">
-        <Icon name="external" />
-        <span>Open in Perplexity</span>
-      </a>
-      <a href={markdownPath} data-ggx-markdown-link>
-        <Icon name="document" />
-        <span>View Markdown</span>
-      </a>
-    </div>
-  </details>
-</div>
-{lead && <p class="ggx-page-lead">{lead}</p>}
+{
+  isHome ? (
+    <HomeHero titleId={PAGE_TITLE_ID}>
+      <AiMenu slot="menu" markdownPath={markdownPath} />
+    </HomeHero>
+  ) : (
+    <>
+      {section && section !== title && <p class="ggx-page-section">{section}</p>}
+      <div class="ggx-page-title-row">
+        <h1 id={PAGE_TITLE_ID}>{title}</h1>
+        <AiMenu markdownPath={markdownPath} />
+      </div>
+      {lead && <p class="ggx-page-lead">{lead}</p>}
+    </>
+  )
+}
 
 <script>
   const pagePath = window.location.pathname.endsWith("/")

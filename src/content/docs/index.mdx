@@ -2,6 +2,7 @@
 title: GenGuardX (GGX)
 description: "GenGuardX is where enterprises test, approve, and monitor high-stakes GenAI: business confidence before launch, risk evidence at approval, visibility after."
 topic: getting-started
+tableOfContents: false
 head:
   - tag: meta
     attrs:
@@ -9,211 +10,22 @@ head:
       content: website
 ---
 
-import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
 import LifecycleJourney from '../../components/LifecycleJourney.astro';
-
-**GenGuardX (GGX) is where enterprises test, approve, and monitor high-stakes GenAI.** It gives business teams confidence before launch, risk teams evidence at approval, and both continuous visibility in production — one shared environment that takes a GenAI solution from pilot to production and keeps it trustworthy once it is there.
-
-Designed by veterans of risk management in regulated industries, GGX is a Responsible AI governance platform that is industry-agnostic and already running in production at a **Tier 1 global bank**, a **leading US health system**, and a **major credit union** — and is SOC 2 Type 2 certified.
-
-:::tip[From AI pilot → production, without a leap of faith]
-The bottleneck is rarely the model. It is the gap between *"we built something impressive"* and *"we are willing to put it in front of customers."* GGX closes that gap for high-impact applications such as IVR systems, agent-assist tools, and chatbots by replacing screenshots, ad-hoc scripts, and subjective sign-offs with evidence both teams can stand behind.
-:::
+import HomeQuestions from '../../components/HomeQuestions.astro';
 
 <LifecycleJourney />
 
-<video controls preload="metadata">
-    <source src="GGX_Home_video.mp4" type="video/mp4" />
-    Your browser does not support the video tag.
+<HomeQuestions />
+
+## See it in action
+
+<video controls playsinline preload="none" poster={`${import.meta.env.BASE_URL}genguardx-where-builders-business-and-risk-agree-poster.webp`} width="1920" height="1080" aria-label="GenGuardX: where builders, business and risk agree (2 min 45 s)">
+    <source src={`${import.meta.env.BASE_URL}genguardx-where-builders-business-and-risk-agree.mp4`} type="video/mp4" />
+    Your browser does not support the video tag. [Watch the video on genguardx.ai](https://genguardx.ai/).
 </video>
 
-## The industry problem: 95% of GenAI pilots never reach production
+*GenGuardX: where builders, business and risk agree (2:45).*
 
-Most GenAI initiatives stall after the proof-of-concept. Roughly **95% of GenAI pilots never reach production**, leaving a wide gap between AI spend and realized business value. The result is pilot purgatory: the demo works, but nobody will sign off on exposing customers to it. The hard part isn't building the application — it's establishing enough business and risk confidence to approve it, in exactly the high-stakes, customer-facing use cases that carry the highest ROI.
-
-Before a GenAI application can go live, **two teams have to say "yes"** — and most pilots stall because neither has the right tools to get there.
-
-<CardGrid>
-<Card title="The business blocker">
-**"Does the AI do what it's supposed to?"** Business owners own the experience but are often sidelined during technical testing.
-
-- **Trust gap** — no hands-on way to validate AI behaviour before it reaches customers.
-- **Reputation risk** — logic errors and hallucinations become public brand liabilities.
-- **Unclear readiness** — no objective proof that the AI is ready for production.
-</Card>
-
-<Card title="The risk blocker">
-**"Is the AI blocking what it shouldn't do?"** Risk and legal teams need more than a demo — they need evidence.
-
-- **Novel risks** — bias, data leakage, and jailbreak attempts.
-- **No evidence trail** — subjective testing is hard to defend to audit and regulators.
-- **No thresholds** — no clear, measurable definition of "safe".
-</Card>
-</CardGrid>
-
-And approval isn't a one-time event: after launch, inputs drift, LLMs update, and third-party agents shift — so confidence has to be maintained, not just earned once.
-
-<figure class="ggx-figure">
-
-![The AI trust lifecycle: six stages from design and develop, through business confidence, risk approval, deploy, monitoring, and re-evaluate, joined by a constant-improvement loop.](./home/ai-trust-lifecycle.svg)
-
-<figcaption>The AI trust lifecycle. GenGuardX powers the three stages where pilots most often stall — business confidence, risk approval, and ongoing monitoring.</figcaption>
-</figure>
-
-## How GenGuardX solves it
-
-GGX turns trust into a repeatable process. Instead of a one-time sign-off, it gives each team a structured way to build — and maintain — confidence across the lifecycle:
-
-1. **[Bring domain experts into validation](#bring-domain-experts-into-validation)**, so the people who own the experience decide whether it is good enough.
-2. **[Make approval evidence-based, not subjective](#make-approval-evidence-based-not-subjective)**, so every sign-off is reproducible and defensible.
-3. **[Turn production monitoring back into improvement](#turn-production-monitoring-back-into-improvement)**, so what happens after launch strengthens the next approval.
-
-### Bring domain experts into validation
-
-GGX gives your Subject Matter Experts a safe environment to stress-test scenarios, flag behavioural gaps, and verify fixes **before the AI reaches a single customer**. Every interaction follows a simple loop — *try, experience, react, retest, repeat* — and every cycle builds trust.
-
-<figure class="ggx-figure">
-
-![Trust cycle: try, experience, react, and retest the next version, with trust at the center. Each cycle builds confidence and every fix increases trust.](./home/trust-cycle.svg)
-
-<figcaption>Every cycle builds confidence; every fix increases trust.</figcaption>
-</figure>
-
-<CardGrid>
-<Card title="Interactive playground">Business users run realistic scenarios against the AI application before launch — no developer required.</Card>
-<Card title="Feedback portal">One-click flagging, ratings, and structured findings on every interaction.</Card>
-<Card title="Findings database">Every issue tracked from raised to resolved — no scattered feedback lost.</Card>
-<Card title="Progress tracking">Version-over-version proof that issues are being fixed.</Card>
-</CardGrid>
-
-:::note[The byproduct: ground truth]
-Every flag, rating, and expected answer from a domain expert becomes reusable **ground truth** — structured data that powers objective measurement, faster iteration, monitoring, and future evaluation sets — instead of disappearing into chat threads, spreadsheets, and tickets. Capture it once, reuse it across the entire AI lifecycle.
+:::note[Responsible AI Sandbox]
+GenGuardX, Oliver Wyman, and Google Cloud run a guided cohort program for taking real use cases through the full AI lifecycle. [Learn about the Sandbox](/getting-started/why-genguardx/#the-responsible-ai-sandbox).
 :::
-
-### Make approval evidence-based, not subjective
-
-GGX turns GenAI risk review into a repeatable workflow run against curated datasets, expected outputs, and thresholds — not one-off scripts. Every asset is versioned, every decision moves through an approval workflow with an audit trail, and an approved agent is locked, so the artifact that was signed off is the artifact that ships.
-
-<CardGrid>
-<Card title="1 · Identify">Map use-case-specific risks: accuracy, stability, bias, toxicity, privacy leakage, groundedness, prompt injection, jailbreaking, dark patterns, and agent tool use.</Card>
-<Card title="2 · Measure">Run standardized, reproducible evaluations against curated datasets, policies, and thresholds.</Card>
-<Card title="3 · Mitigate">Apply guardrails, prompt changes, or routing logic, then prove the gap was closed.</Card>
-<Card title="4 · Monitor">Watch for drift, threshold breaches, and new failure modes after deployment.</Card>
-</CardGrid>
-
-This framework aligns with emerging standards such as the **EU AI Act** and the **NIST AI Risk Management Framework**, and produces results that are auditable, reproducible, and comparable — backed by a risk library, standardized reports, and a controlled evaluation environment.
-
-> Stop guessing what your risk exposure is.
-
-### Turn production monitoring back into improvement
-
-Approval isn't the finish line, and monitoring isn't just another dashboard. GGX evaluates high-volume production traces, surfaces only what truly needs a human's attention, and turns what reviewers find into alerts, findings, and new ground truth.
-
-<figure class="ggx-figure">
-
-![Production monitoring funnel: live production traces narrowed through heuristic pre-processing and LLM-aided judgment, down to human review only when needed.](./home/monitoring-funnel.svg)
-
-<figcaption>From every customer interaction down to the few that truly need a human reviewer.</figcaption>
-</figure>
-
-<CardGrid>
-<Card title="For the business team">See when AI behaviour drifts from the approved version — before it becomes a reputational issue.</Card>
-<Card title="For the risk team">Track threshold breaches, new failure modes, and control performance in production, with audit trails.</Card>
-<Card title="For both">Production findings become new test cases and approval evidence, feeding the next cycle of refinement.</Card>
-</CardGrid>
-
-#### The loop that compounds
-
-Everything above connects into one closed loop. Each pass leaves the next approval with more evidence than the last.
-
-<div style={loopRow} role="list" aria-label="The GGX evidence loop">
-  <span style={pillarChip} role="listitem">Production evidence</span><span style={loopArrow} aria-hidden="true">→</span>
-  <span style={pillarChip} role="listitem">Human feedback</span><span style={loopArrow} aria-hidden="true">→</span>
-  <span style={pillarChip} role="listitem">Ground truth</span><span style={loopArrow} aria-hidden="true">→</span>
-  <span style={pillarChip} role="listitem">Evaluation</span><span style={loopArrow} aria-hidden="true">→</span>
-  <span style={pillarChip} role="listitem">Approval</span><span style={loopArrow} aria-hidden="true">→</span>
-  <span style={pillarChip} role="listitem">Production</span><span style={loopArrow} aria-hidden="true">→</span>
-  <span style={pillarChip} role="listitem">New evidence</span>
-</div>
-
-## Key pillars of the GGX platform
-
-export const pillarRow = { display: 'flex', gap: '1.25rem', alignItems: 'flex-start', borderTop: '1px solid var(--sl-color-gray-5)', paddingTop: '1.4rem' };
-export const pillarNum = { fontSize: 'clamp(40px, 6vw, 56px)', fontWeight: 800, color: 'var(--sl-color-accent)', lineHeight: 1, flex: '0 0 auto', minWidth: '68px', letterSpacing: '-0.02em' };
-export const pillarTitle = { fontSize: '18px', fontWeight: 700, color: 'var(--sl-color-white)', margin: '0 0 0.35rem' };
-export const pillarLead = { fontSize: '14px', color: 'var(--sl-color-gray-2)', margin: '0 0 0.85rem', lineHeight: 1.55 };
-export const pillarChips = { display: 'flex', flexWrap: 'wrap', gap: '8px' };
-export const loopRow = { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', margin: '1.25rem 0' };
-export const loopArrow = { color: 'var(--sl-color-gray-3)', fontWeight: 600 };
-export const pillarChip = { display: 'inline-block', padding: '6px 12px', borderRadius: '999px', background: 'var(--sl-color-accent-low)', color: 'var(--sl-color-accent-high)', fontSize: '13px', fontWeight: 500, border: '1px solid var(--sl-color-gray-5)', lineHeight: 1.3 };
-
-<div style={{ display: 'grid', gap: '1.5rem', margin: '1.75rem 0' }}>
-  <div style={pillarRow}>
-    <div style={pillarNum}>01</div>
-    <div>
-      <p style={pillarTitle}>Centralized, governed platform</p>
-      <p style={pillarLead}>One organized GenAI studio to register, evaluate, and govern LLM agents and every component.</p>
-      <div style={pillarChips}>
-        <span style={pillarChip}>Version tracking &amp; lineage</span>
-        <span style={pillarChip}>Comprehensive audit</span>
-        <span style={pillarChip}>Automated approval workflows</span>
-        <span style={pillarChip}>Role-based governance</span>
-        <span style={pillarChip}>End-to-end agent testing</span>
-        <span style={pillarChip}>CI/CD for production</span>
-      </div>
-    </div>
-  </div>
-
-  <div style={pillarRow}>
-    <div style={pillarNum}>02</div>
-    <div>
-      <p style={pillarTitle}>Standardized risk &amp; compliance testing</p>
-      <p style={pillarLead}>Curated datasets and standardized reports to identify and mitigate risk, with auditable results.</p>
-      <div style={pillarChips}>
-        <span style={pillarChip}>Bias, toxicity &amp; data-leakage tests</span>
-        <span style={pillarChip}>Model Risk Management (MRM) dashboards</span>
-        <span style={pillarChip}>Fair Lending (FL) dashboards</span>
-        <span style={pillarChip}>Human-Integrated Testing (HIT)</span>
-        <span style={pillarChip}>Annotation queues</span>
-      </div>
-    </div>
-  </div>
-
-  <div style={pillarRow}>
-    <div style={pillarNum}>03</div>
-    <div>
-      <p style={pillarTitle}>Easy ecosystem connectivity</p>
-      <p style={pillarLead}>Plug into the models and enterprise systems you already use, then ship straight to production.</p>
-      <div style={pillarChips}>
-        <span style={pillarChip}>Compatible with leading hyperscaler and AI ecosystems</span>
-        <span style={pillarChip}>API integration for RAG &amp; models</span>
-        <span style={pillarChip}>Conversation-log monitoring</span>
-        <span style={pillarChip}>One-click agent export</span>
-      </div>
-    </div>
-  </div>
-</div>
-
-## A structured lifecycle
-
-GGX organizes everything into three stages. Explore the documentation for each:
-
-<CardGrid>
-  <LinkCard title="Register & Refine" href={`${import.meta.env.BASE_URL}register-and-refine/`} description="Point-and-click building of GenAI apps, with prompt, RAG, and agent optimization." />
-  <LinkCard title="Evaluate & Approve" href={`${import.meta.env.BASE_URL}evaluate-and-approve/`} description="Standardized and custom testing, human-in-the-loop dashboards, and approval tracking." />
-  <LinkCard title="Deploy & Monitor" href={`${import.meta.env.BASE_URL}deploy-and-monitor/`} description="Direct-to-production deployment with continuous monitoring and alerts." />
-</CardGrid>
-
-New to the app? The platform tour maps the sidebar to the documentation:
-
-<LinkCard title="Getting started" href={`${import.meta.env.BASE_URL}getting-started/`} description="How GGX is organized, a tour of the sidebar, and the header tools." />
-
-## The Responsible AI Sandbox
-
-In July 2025, GenGuardX — together with **Oliver Wyman** and **Google Cloud** — launched the **GenGuardX Responsible AI Sandbox**, a guided cohort program where enterprises run real use cases through the full AI lifecycle with governance and AI-risk experts in the room. Building on the earlier *Project GGX* collaboration, the Sandbox is hosted on Google Cloud's secure infrastructure (including Vertex AI and Gemini), and participants can also bring their own tools and LLMs. The first cohort focuses on customer-facing Conversational AI for U.S. financial institutions.
-
-<LinkCard
-  title="Press release: Corridor Platforms and Oliver Wyman launch Responsible AI Sandbox with Google Cloud"
-  href="https://www.businesswire.com/news/home/20250723939849/en/Corridor-Platforms-and-Oliver-Wyman-Launch-Responsible-AI-Sandbox-with-Google-Cloud"
-  description="Read the full announcement on BusinessWire."
-/>

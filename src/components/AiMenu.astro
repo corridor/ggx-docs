@@ -1,0 +1,42 @@
+---
+/**
+ * "Ask AI" dropdown shown beside each page title. Links are filled in by the script in PageTitle.astro.
+ */
+import { Icon } from "@astrojs/starlight/components";
+
+interface Props {
+  markdownPath: string;
+}
+
+const { markdownPath } = Astro.props;
+---
+
+<details class="ggx-ai-menu">
+  <summary aria-label="Open AI options">
+    <Icon name="comment" />
+    <span>Ask AI</span>
+    <Icon name="down-caret" />
+  </summary>
+  <div class="ggx-ai-menu__panel">
+    <a href="#" data-ggx-ai-link="chatgpt" target="_blank" rel="noreferrer">
+      <Icon name="external" />
+      <span>Open in ChatGPT</span>
+    </a>
+    <a href="#" data-ggx-ai-link="claude" target="_blank" rel="noreferrer">
+      <Icon name="external" />
+      <span>Open in Claude</span>
+    </a>
+    <a href="#" data-ggx-ai-link="gemini" target="_blank" rel="noreferrer">
+      <Icon name="external" />
+      <span>Open in Gemini</span>
+    </a>
+    <a href="#" data-ggx-ai-link="perplexity" target="_blank" rel="noreferrer">
+      <Icon name="external" />
+      <span>Open in Perplexity</span>
+    </a>
+    <a href={markdownPath} data-ggx-markdown-link>
+      <Icon name="document" />
+      <span>View Markdown</span>
+    </a>
+  </div>
+</details>

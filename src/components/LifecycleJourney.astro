@@ -7,11 +7,12 @@ import { Icon } from "@astrojs/starlight/components";
 
 type IconName = Parameters<typeof Icon>[0]["name"];
 type Card = { title: string; href: string; icon: IconName };
-type Stage = { title: string; cards: Card[] };
+type Stage = { title: string; tone: "build" | "business" | "risk" | "deploy" | "monitor" | "reeval"; cards: Card[] };
 
 const stages: Stage[] = [
   {
     title: "Build & Connect",
+    tone: "build",
     cards: [
       { title: "Register agents", href: "/register-and-refine/inventory-management/pipelines/", icon: "puzzle" },
       { title: "Models", href: "/register-and-refine/inventory-management/model-catalog/", icon: "setting" },
@@ -25,6 +26,7 @@ const stages: Stage[] = [
   },
   {
     title: "Business Confidence",
+    tone: "business",
     cards: [
       { title: "Feedback portals", href: "/evaluate-and-approve/feedback-portals/", icon: "comment-alt" },
       { title: "Testing plan", href: "/evaluate-and-approve/feedback-portals/testing-plan/", icon: "list-format" },
@@ -35,6 +37,7 @@ const stages: Stage[] = [
   },
   {
     title: "Risk Approval",
+    tone: "risk",
     cards: [
       { title: "Risk assessment", href: "/evaluate-and-approve/risk-assessment/", icon: "warning" },
       { title: "Reporting", href: "/evaluate-and-approve/reporting/", icon: "analytics" },
@@ -45,15 +48,17 @@ const stages: Stage[] = [
   },
   {
     title: "Deployment",
+    tone: "deploy",
     cards: [
       { title: "Direct to production", href: "/deploy-and-monitor/direct-to-production/", icon: "rocket" },
       { title: "Deployment platforms", href: "/deploy-and-monitor/deploy-platforms/", icon: "server" },
       { title: "Deployment jobs", href: "/deploy-and-monitor/deployment-jobs/", icon: "clock" },
-      { title: "Request types", href: "/deploy-and-monitor/deployment-request-types/", icon: "script" },
+      { title: "Request types", href: "/deploy-and-monitor/deployment-request-types/", icon: "bars" },
     ],
   },
   {
     title: "Monitoring",
+    tone: "monitor",
     cards: [
       { title: "Performance", href: "/deploy-and-monitor/performance/", icon: "analytics" },
       { title: "Oversight", href: "/deploy-and-monitor/oversight/", icon: "magnifier" },
@@ -63,6 +68,7 @@ const stages: Stage[] = [
   },
   {
     title: "Re-evaluate",
+    tone: "reeval",
     cards: [
       { title: "Rerun reports", href: "/evaluate-and-approve/rerun-reports/", icon: "random" },
       { title: "Compare versions", href: "/evaluate-and-approve/comparison/", icon: "list-format" },
@@ -82,14 +88,17 @@ const across: Card[] = [
 ---
 
 <section class="ggx-journey not-content" aria-labelledby="ggx-journey-title">
-  <p class="ggx-journey-eyebrow">Platform journey</p>
-  <h2 id="ggx-journey-title" class="ggx-journey-title">From build to production</h2>
-  <p class="ggx-journey-intro">Follow the lifecycle or jump to what you need.</p>
+  <p class="ggx-section-eyebrow">Platform journey</p>
+  <h2 id="ggx-journey-title" class="ggx-section-title">One agent, six stages</h2>
+  <p class="ggx-section-intro">
+    Follow the lifecycle or jump to what you need. In the app, these six stages sit under three areas:
+    Register &amp; Refine, Evaluate &amp; Approve, and Deploy &amp; Monitor.
+  </p>
 
   <ol class="ggx-stages">
     {
       stages.map((stage, i) => (
-        <li class="ggx-stage">
+        <li class={`ggx-stage ggx-stage--${stage.tone}`}>
           <span class="ggx-stage-num" aria-hidden="true">{i + 1}</span>
           <div class="ggx-stage-body">
             <h3 class="ggx-stage-title">{stage.title}</h3>
@@ -130,20 +139,6 @@ const across: Card[] = [
   .ggx-journey {
     margin-block: 2rem 2.5rem;
   }
-  .ggx-journey-eyebrow {
-    margin: 0;
-    font-size: var(--sl-text-sm);
-    color: var(--sl-color-gray-3);
-  }
-  .ggx-journey-title {
-    margin: 0.25rem 0 0.35rem;
-    font-size: var(--sl-text-h2);
-    color: var(--sl-color-white);
-  }
-  .ggx-journey-intro {
-    margin: 0 0 1.5rem;
-    color: var(--sl-color-gray-2);
-  }
   .ggx-stages {
     list-style: none;
     margin: 0;
@@ -179,6 +174,47 @@ const across: Card[] = [
     color: var(--sl-color-white);
     font-size: var(--sl-text-sm);
     font-weight: 600;
+  }
+  .ggx-stage--build {
+    --tone: var(--ggx-stage-build);
+    --tone-low: var(--ggx-stage-build-low);
+  }
+  .ggx-stage--business {
+    --tone: var(--ggx-stage-business);
+    --tone-low: var(--ggx-stage-business-low);
+  }
+  .ggx-stage--risk {
+    --tone: var(--ggx-stage-risk);
+    --tone-low: var(--ggx-stage-risk-low);
+  }
+  .ggx-stage--deploy {
+    --tone: var(--ggx-stage-deploy);
+    --tone-low: var(--ggx-stage-deploy-low);
+  }
+  .ggx-stage--monitor {
+    --tone: var(--ggx-stage-monitor);
+    --tone-low: var(--ggx-stage-monitor-low);
+  }
+  .ggx-stage--reeval {
+    --tone: var(--ggx-stage-reeval);
+    --tone-low: var(--ggx-stage-reeval-low);
+  }
+  .ggx-stage-num {
+    background: var(--tone);
+    color: #fff;
+  }
+  :global([data-theme="dark"]) .ggx-stage-num {
+    color: var(--sl-color-black);
+  }
+  .ggx-stage .ggx-stage-title {
+    color: var(--tone);
+  }
+  .ggx-stage .ggx-card:hover,
+  .ggx-stage .ggx-card:focus-visible {
+    border-color: var(--tone);
+  }
+  .ggx-stage .ggx-card :global(.ggx-card-icon) {
+    color: var(--tone);
   }
   .ggx-stage-body {
     flex: 1 1 auto;
