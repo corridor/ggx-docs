@@ -13,15 +13,15 @@ The tier, the coverage and the framework summaries are a guide to help a review.
 
 Every risk assessment in a project is listed under **Risk & Compliance → Risk Assessments**, with the agent and version it covers, its progress (how many of its risks are assessed) and its status: **Draft**, **Pending Approval**, **Approved**, **Rejected** or **Archived**. Use the filters on the left to narrow the list, and **Create** to start a new assessment.
 
-![Risk & Compliance → Risk Assessments: assessments for each agent version, with their progress and approval status](./risk-assessments-list.jpg)
+![Risk & Compliance → Risk Assessments: the status filters, the Hide empty findings and Created by me chips, and assessments for each agent version with their progress and approval status](./risk-assessments-list.jpg)
 
-The assessment of a specific agent version is also on the agent's **Risk Assessment** tab. Risks are grouped into categories, such as **Accuracy**, **Stability**, **Ethics** and **Vulnerability**, each showing how many of its risks are assessed.
+The assessment of a specific agent version is also on the agent's **Risk Assessment** tab. It opens on the **Summary**, with the **Identify** and **Measure** steps next to it. See [Summary, Identify and Measure](#summary-identify-and-measure).
 
-![An agent's Risk Assessment tab: four risk categories with their assessed risks, and Fill with Corra](./agent-risk-assessment-tab.jpg)
+![An agent's Risk Assessment tab: the read-only banner of an approved agent, the Summary, Identify and Measure steps, the controls documented by category and the Compliance section](./agent-risk-assessment-tab.jpg)
 
-Open a category to see its risks. For each risk, the assessment records how it was mitigated (for example **Prompt Instructions**), a comment that can include figures, the evidence behind it, and the residual risk.
+In an assessment carried over from before the Risk Library, each risk keeps how it was mitigated (for example **Prompt Instructions**), a comment that can include figures, and the evidence behind it. Open them with **Previous format**. See [Previous format](#previous-format).
 
-![A risk finding: the mitigation methods, a comment with a chart of accuracy across releases, the evidence links and the residual risk](./risk-assessment-finding.jpg)
+![The previous format of an assessment: the In progress banner, the Accuracy risks, and a risk with its mitigation methods, a comment with a chart of accuracy across releases and its evidence links](./risk-assessment-finding.jpg)
 
 ## Summary, Identify and Measure
 

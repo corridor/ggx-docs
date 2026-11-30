@@ -69,15 +69,15 @@ A queue has these tabs:
 
 - **Data**: view or export the raw data.
 - **Labeling**: the records to annotate, with their labeling columns, a **View Transcript** button for chats, the feedback summary, review status and judge verdict. Use the date range at the top to focus on a period, and **Create test dataset** to turn reviewed records into a dataset for evaluations.
-- **Insights**: progress (total, pending, annotated and accuracy on rated records), counts over time, **Issues Found**, and reports. See [Finding Issues](../annotation-queue-issues/) and [Reports and Figures](../annotation-queue-reports/).
+- **Insights**: progress (total, pending, annotated and accuracy on rated records), the same counts grouped by any of your columns, **Issues Found**, and reports. See [Finding Issues](../annotation-queue-issues/) and [Reports and Figures](../annotation-queue-reports/).
 - **Judge**: an LLM judge that pre-labels records so annotators can focus where it matters.
 - **Maintenance**: hidden until you open it from the **⋮** menu with **Open Maintenance**.
 
 The **⋮** menu also offers **Export Queue Data**, **Move to Another Project** and **Archive**.
 
-![Labeling tab: production chats with their condition, risk tier and topic, a transcript button, the review status and the judge verdict](./annotation-queue-labeling.jpg)
+![Labeling tab: production chats with their channel, condition, risk tier and topic, a transcript button, the feedback summary, the Is Accurate buttons and the judge verdict](./annotation-queue-labeling.jpg)
 
-![Insights tab: overall progress of the queue and the number of correct, incorrect and unknown records by date](./annotation-queue-insights.jpg)
+![Insights tab, Statistics: the total, pending, annotated and accuracy tiles, and the records grouped by topic, risk tier, condition and channel with their accuracy](./annotation-queue-insights.jpg)
 
 ### Label a record
 
