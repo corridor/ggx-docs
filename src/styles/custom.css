@@ -170,6 +170,18 @@
         max-width: 67.5rem;
     }
 
+    /* Pages with a sidebar but no "On this page" list (the home page): Starlight centres the
+       column with auto margins, leaving a wide gap after the sidebar. Keep it flush with the
+       sidebar like every other page and let it take the width the list would have used. */
+    :root[data-has-sidebar]:not([data-has-toc]) {
+        --sl-content-margin-inline: 0;
+        --sl-content-width: 64rem;
+    }
+
+    :root[data-has-sidebar]:not([data-has-toc]) .sl-markdown-content > :is(p, ul, ol) {
+        max-width: 48rem;
+    }
+
     .page > .header {
         background-color: color-mix(
             in srgb,
