@@ -1,0 +1,45 @@
+---
+/**
+ * Starlight's footer (edit link, last updated, pagination) plus GGX's compliance line on every page.
+ */
+import Default from "@astrojs/starlight/components/Footer.astro";
+import { Icon } from "@astrojs/starlight/components";
+
+const trustCenter = "https://security.corridorplatforms.com/";
+---
+
+<Default />
+
+<p class="ggx-footer-compliance">
+  <span><Icon name="padlock" size="0.95rem" /> SOC 2 Type II</span>
+  <span><Icon name="approve-check-circle" size="0.95rem" /> HIPAA compliant</span>
+  <a href={trustCenter} target="_blank" rel="noreferrer">Trust Center <Icon name="external" size="0.8rem" /></a>
+</p>
+
+<style>
+  .ggx-footer-compliance {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.4rem 1.25rem;
+    margin: 2rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--sl-color-gray-5);
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-xs);
+  }
+  .ggx-footer-compliance span,
+  .ggx-footer-compliance a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .ggx-footer-compliance a {
+    color: var(--sl-color-gray-3);
+    text-decoration: none;
+  }
+  .ggx-footer-compliance a:hover {
+    color: var(--sl-color-text-accent);
+  }
+</style>
