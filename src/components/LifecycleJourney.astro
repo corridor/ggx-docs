@@ -79,12 +79,6 @@ const stages: Stage[] = [
   },
 ];
 
-const across: Card[] = [
-  { title: "Getting started", href: "/getting-started/", icon: "open-book" },
-  { title: "Corra AI", href: "/corra/", icon: "star" },
-  { title: "Administration", href: "/administration/", icon: "setting" },
-  { title: "Developers", href: "/developers/", icon: "laptop" },
-];
 ---
 
 <section class="ggx-journey not-content" aria-labelledby="ggx-journey-title">
@@ -117,22 +111,6 @@ const across: Card[] = [
       ))
     }
   </ol>
-
-  <div class="ggx-across">
-    <h3 class="ggx-across-title">Across every stage</h3>
-    <ul class="ggx-cards">
-      {
-        across.map((card) => (
-          <li>
-            <a class="ggx-card" href={card.href}>
-              <Icon name={card.icon} size="1.15rem" class="ggx-card-icon" />
-              <span>{card.title}</span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </div>
 </section>
 
 <style>
@@ -220,8 +198,7 @@ const across: Card[] = [
     flex: 1 1 auto;
     min-width: 0;
   }
-  .ggx-stage-title,
-  .ggx-across-title {
+  .ggx-stage-title {
     margin: 0.15rem 0 0.75rem;
     font-size: var(--sl-text-h4);
     color: var(--sl-color-white);
@@ -255,10 +232,5 @@ const across: Card[] = [
   .ggx-card :global(.ggx-card-icon) {
     flex: 0 0 auto;
     color: var(--sl-color-gray-3);
-  }
-  .ggx-across {
-    margin-top: 0.5rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--sl-color-gray-5);
   }
 </style>
