@@ -7,7 +7,7 @@ A **Feedback Portal** lets a team of testers and domain experts evaluate an AI a
 
 Portals are especially useful for agents that classify, triage or make decisions, where correctness has to be judged by people with domain knowledge.
 
-For more on this portal, see [Generate tests with Corra](test-generation/), [Testing plan](testing-plan/) and [Get feedback from an expert](../get-feedback-from-expert/).
+For more on this portal, see the [Tester guide](tester-guide/), [Generate tests with Corra](test-generation/), [Testing plan](testing-plan/) and [Get feedback from an expert](../get-feedback-from-expert/).
 
 ## How it works
 
@@ -45,6 +45,47 @@ A deployment has a **Chats** tab. Click **Add chat** there to create a portal li
 | **Events** | Releases and changes of the agent, with the tests that came with them. Events appear as markers on the Insights charts. |
 
 ![Portal settings: Portal details with the name, group, description and the agent under test](./settings-portal-details.jpg)
+
+### Portal details
+
+| Field | Notes |
+| --- | --- |
+| **Name** | Required. Shown in the list of portals and at the top of the portal page. |
+| **Group** | The folder the portal is listed in. |
+| **Description** | What the portal is for and who tests in it. |
+| **Agent** | The agent, and the exact version, that testers talk to. |
+| **Allow reviewer assignment** | Turn it on to assign tests to reviewers. |
+
+The portal always tests the version you pick under **Agent**. When a newer version is approved, change the version here if testers should move to it. Otherwise their results keep describing the older version.
+
+### Agent canvas
+
+Turn on **Agent canvas** to write a custom screen that shows testers what the agent keeps in its context, for example the patient record it read or the fields it has collected so far. Use it when testers need to see the agent's working state to judge an answer.
+
+### Expert instructions
+
+**Instructions for the experts** is the text testers see as **Instructions for Testers** at the top of the portal page. It is rich text, with headings and lists. Good instructions say:
+
+- **Who the tester is**, for example a nurse judging answers against the 48-hour follow-up call.
+- **How to play the user**: be vague, make typos, raise the real worry late.
+- **What a good answer looks like**, and when to give 👍 or 👎.
+- **How to answer each closing question**, in the same words as the questions under **Closing questions**.
+
+Keep the instructions in step with the other settings. If they say that a test starts from a scenario, make sure the portal provides one, through the **Agent path** fields of the Test Definition or through tests [generated with Corra](test-generation/).
+
+For the tester's side of the portal, see the [Tester guide](tester-guide/).
+
+### Events
+
+**Events** records the releases and changes of the agent, so the team can see how the results moved around them.
+
+![Portal settings, Events: a table of events with their date, description, creator and related tests, with Add New Event and a keyword search](./settings-events.jpg)
+
+- Click **Add New Event** to record one, with its **Event Date** and a **Description**, for example "Nurse round one: a bug bash on the call-line scenarios".
+- **Related Tests** lists the tests that belong to the event.
+- Use the pencil to edit an event and the trash icon to delete it. Search with **Search keyword**, and sort by any column.
+
+Events appear as markers on the **Contributors** and **Performance** charts of [Insights](#insights) when **Show Events** is on.
 
 ### Processing logic
 
@@ -136,6 +177,8 @@ In JSON, each field looks like this:
 `required` only needs to be included when it is `true`. Agent path fields also carry `collectedFieldKey`, `isCorrectFieldKey` and `correctValueFieldKey`, the three fields described above.
 
 ## Using the portal: tester guide
+
+This section summarises the tester's side. For a step-by-step guide written for business users and domain experts, see the [Tester guide](tester-guide/).
 
 The portal page shows the **Instructions for Testers** and the table of sessions. Click **New Test** to start a session.
 

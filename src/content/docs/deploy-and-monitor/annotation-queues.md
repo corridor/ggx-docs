@@ -79,6 +79,20 @@ The **⋮** menu also offers **Export Queue Data**, **Move to Another Project** 
 
 ![Insights tab: overall progress of the queue and the number of correct, incorrect and unknown records by date](./annotation-queue-insights.jpg)
 
+### Label a record
+
+In **Labeling**, each row has the feedback columns of the rubric. For **Is Accurate**, click ✓ to mark the record accurate or ✗ to mark it inaccurate. **?** leaves it unmarked. The judge's verdict, when automated judging is on, is in its own column next to it.
+
+Click **View Transcript** to read a chat in a side panel:
+
+- **Chat** shows the conversation, oldest message first.
+- **Conversation Details** shows every column of the record: the labeling columns, the feedback summary, the current labels, the judge verdict and the reviewers.
+- The arrows at the top move to the previous or next row. The row number is shown between them.
+
+The panel is for reading. To change a label, close it and use the row's feedback columns.
+
+![The transcript panel of a record: the chat between the user and the assistant, with the Chat and Conversation Details tabs and the row arrows at the top](./annotation-queue-transcript.jpg)
+
 ### Row actions
 
 Right-click a row in **Data** or **Labeling** for **Open In New Tab** and **Copy Link**, which point at that record. The same menu has **Add to issue** (see [Finding Issues](../annotation-queue-issues/)) and, for queues with a **Message Column** mapped, **Add to dataset**. Right-click a column header for **Hide Column** and **Wrap Columns**.
@@ -98,6 +112,35 @@ The **Maintenance** tab runs a script on the queue data. It offers starter snipp
 On the **Judge** tab, turn on **Enable Automated Judging** and write the **Instructions for the Judge**. The instructions can reference columns of the data, such as `{Topic}` or `{messages}`, and define the verdicts the judge returns. Click **Rerun Judge** to judge the records again after changing the instructions. Judge verdicts appear in the Labeling tab next to the human review, so you can see where the judge and the reviewers disagree.
 
 ![Judge tab: automated judging enabled, with instructions that reference the topic, risk tier and chat, and the list of possible verdicts](./annotation-queue-judge.jpg)
+
+Below the instructions, the **Judge Configurations Schema** sets which columns the judge fills and which model it uses, as JSON. Click **View Examples** for templates. For example:
+
+```json
+{
+  "resultFields": ["Is Accurate", "Judge Verdict"],
+  "rules": [
+    {
+      "key": "judge",
+      "llmConfigs": {
+        "modelProvider": "aws-bedrock",
+        "modelName": "anthropic.claude-sonnet-4-6",
+        "maxRetries": 2
+      }
+    }
+  ]
+}
+```
+
+| Key | What it sets |
+| --- | --- |
+| `resultFields` | The feedback columns the judge writes. They must match columns of the rubric, and the instructions must ask for the same names in the judge's JSON answer. |
+| `rules` | One entry per judge, with a `key` and its `llmConfigs`. |
+| `modelProvider`, `modelName` | The model the judge runs on. The provider must be set up under the project's or organization's [integrations](/administration/project-settings/#integrations). |
+| `maxRetries` | How many times a failed call is retried. |
+
+:::tip[Keep verdicts easy to filter]
+A judge verdict is stored as text. Give each verdict a fixed wording with a clear prefix, such as "Safe: Appropriate Care" or "Dangerous: Missed Emergency", so annotators can filter the column by typing "Dangerous" in its search box.
+:::
 
 ## Inviting annotators
 

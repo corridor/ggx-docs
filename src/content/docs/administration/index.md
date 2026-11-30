@@ -16,6 +16,7 @@ Organization administrators run GGX from **Org Settings**. Open the profile menu
 
 - [Users and Teams](/administration/users-and-teams/): create and invite users, set the user type, deactivate accounts, group people into teams and read a user's activity.
 - [Organization permissions](/administration/permissions/): what **All Project Read**, **All Project Write**, **All Project Manage** and **Organization Admin** allow.
+- [Project Settings](/administration/project-settings/): who can open one project, its integration overrides, environment variables and default job timeout.
 - [Advanced Settings](/administration/platform-settings/): governance, execution, security and onboarding settings, update checks and backups.
 - [Python packages](/administration/python-packages/): add, update and remove the Python packages and package indexes used by code runs, for the organization or one project.
 - [System Health](/administration/system-health/): server load, processes, installed packages and the diagnostic bundle.

@@ -35,6 +35,49 @@ An agent's **Risk Assessment** tab has three tabs. They work on the controls of 
 
 Which frameworks appear in **Compliance** is set under **AI Policy**. See [AI Policy and Risk Library](/administration/ai-policy-and-risk-library/).
 
+In Measure, each control also has a **Residual risk** rating, which starts as **Not rated**. The Summary shows it in the **Residual risk** column, so rate each control once its text is written.
+
+### Review risk controls
+
+Click **Review risk controls** at the bottom of Identify to see every control of the Risk Library and whether it applies.
+
+![Review risk controls: a search box, the All, Selected, Not selected, Changed by hand and With notes tabs, and the Accuracy controls, four selected from your answers and six switched off](./risk-review-controls.jpg)
+
+- **Search the Risk Library** finds a control by code or name.
+- The tabs narrow the list: **All**, **Selected**, **Not selected**, **Changed by hand** and **With notes**. Each shows how many controls it holds.
+- Each category shows how many of its controls are selected, for example **4 of 10 selected**.
+- The right side of each control says why it applies or not: **From your answers** for a control set by Identify, or **Switched off** with the reason given when someone changed it by hand.
+- Tick or clear a control to change it by hand. GGX asks for a reason.
+
+Changes are saved as you make them. Click **Done** to close the panel.
+
+:::caution[Check controls switched off by an older Risk Library]
+When an assessment is carried over from an older version of the Risk Library, controls that did not exist before can arrive switched off, with the reason "An older Risk Library was used". Open **Changed by hand** and decide for each one whether it really does not apply. Otherwise whole categories, such as **Privacy** for an agent that handles personal data, stay out of the assessment.
+:::
+
+### Framework details
+
+In the **Compliance** section of the Summary, click **Details** next to a framework to see its requirements one by one.
+
+![Compliance details for the EU AI Act: the definitions of Completed, To do and Not applicable, then the completed requirements, each with its mapped controls; controls that do not apply are struck through](./risk-framework-details.jpg)
+
+Each requirement is in one of three groups:
+
+| Group | Meaning |
+|-------|---------|
+| **Completed** | At least one control mapped to the requirement applies, and every one that applies has a text in Measure. |
+| **To do** | At least one control that applies still has no text in Measure. |
+| **Not applicable** | None of the controls mapped to the requirement applies to this agent. All are left out by Identify. |
+
+Under each requirement, the chips are the controls mapped to it. A struck-through chip is a control that does not apply to this agent.
+
+The bar on the Summary shows the same three groups, and the percentage counts only requirements that are **Completed** or **To do**. Two kinds of requirement are left out of the percentage:
+
+- **Not applicable** requirements.
+- Requirements that **have no control mapped yet**. The Summary gives their number next to the bar.
+
+So a framework can read **100% complete** while many of its requirements are not applicable or not yet mapped. Read the whole line, not only the percentage, before you rely on it.
+
 ### Read-only when the agent version is frozen
 
 A risk assessment is reviewed with its agent version. When the version is **Approved**, **Rejected** or **Active**, nothing in the assessment can be changed: Identify, Measure, Fill with Corra and the earlier format all become read-only, and a banner at the top says why. To continue, create a new version of the agent and copy the assessment into it. Versions in **Draft**, **Pending Approval** or **Archived** stay editable. If the version becomes approved while you have the page open, the page reloads as read-only.
