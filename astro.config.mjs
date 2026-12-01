@@ -7,6 +7,7 @@ import starlightSidebarTopics from "starlight-sidebar-topics";
 import { llmsIntegration } from "./src/integrations/llms.mjs";
 import { gitLastModified } from "./src/integrations/sitemap-lastmod.mjs";
 import { stripExcalidrawScene } from "./src/integrations/strip-excalidraw.mjs";
+import { redirects } from "./src/redirects.mjs";
 
 // Base path defaults to '/' for local dev, published docs, and the Python/Flask offline package.
 const base = process.env.DOCS_BASE ?? "/";
@@ -25,6 +26,8 @@ const chatApiOrigin = process.env.GGX_CHAT_API_ORIGIN ?? "http://127.0.0.1:8000"
 export default defineConfig({
   site: "https://docs.genguardx.ai",
   base,
+  // Old page addresses that still rank or are linked; see src/redirects.mjs.
+  redirects,
   outDir: "./dist",
   // Astro 6.4.x was causing issues with the table rendering.
   // REF: https://github.com/withastro/starlight/issues/3934
