@@ -6,6 +6,7 @@ import starlightImageZoom from "starlight-image-zoom";
 import starlightSidebarTopics from "starlight-sidebar-topics";
 import { llmsIntegration } from "./src/integrations/llms.mjs";
 import { gitLastModified } from "./src/integrations/sitemap-lastmod.mjs";
+import { stripExcalidrawScene } from "./src/integrations/strip-excalidraw.mjs";
 
 // Base path defaults to '/' for local dev, published docs, and the Python/Flask offline package.
 const base = process.env.DOCS_BASE ?? "/";
@@ -40,6 +41,7 @@ export default defineConfig({
   },
   integrations: [
     llmsIntegration({ site: "https://docs.genguardx.ai", base }),
+    stripExcalidrawScene(),
     // Registered explicitly (Starlight would otherwise add a default one) to emit <lastmod>.
     sitemap({
       serialize(item) {
