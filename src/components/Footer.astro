@@ -1,8 +1,10 @@
 ---
 /**
  * Starlight's footer (edit link, last updated, pagination) plus GGX's compliance line on every page.
+ * It also mounts the "Ask GGX" docs assistant, which floats bottom-right on every page.
  */
 import Default from "@astrojs/starlight/components/Footer.astro";
+import ChatWidget from "./ChatWidget.astro";
 import { Icon } from "@astrojs/starlight/components";
 
 const trustCenter = "https://security.corridorplatforms.com/";
@@ -15,6 +17,8 @@ const trustCenter = "https://security.corridorplatforms.com/";
   <span><Icon name="approve-check-circle" size="0.95rem" /> HIPAA compliant</span>
   <a href={trustCenter} target="_blank" rel="noreferrer">Trust Center <Icon name="external" size="0.8rem" /></a>
 </p>
+
+<ChatWidget />
 
 <style>
   .ggx-footer-compliance {

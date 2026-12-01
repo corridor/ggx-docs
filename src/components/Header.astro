@@ -23,6 +23,11 @@ const topics = Astro.locals.starlightSidebarTopics?.topics ?? [];
     </div>
     <div class="ggx-header__search sl-flex print:hidden">
       {shouldRenderSearch && <Search />}
+      <button type="button" class="ggx-header__ask" aria-label="Ask the GGX Docs Assistant" aria-expanded="false" data-ggx-chat-open>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.3 3.9 1.4 5.6 2.6 6.4 1.2.8 2.9 1.2 6.4 1.6-3.5.4-5.2.8-6.4 1.6-1.2.8-2.3 2.5-2.6 6.4-.3-3.9-1.4-5.6-2.6-6.4C8.2 11.8 6.5 11.4 3 11c3.5-.4 5.2-.8 6.4-1.6C10.6 8.6 11.7 6.9 12 3Z" /></svg>
+        <span>Ask AI</span>
+        <kbd data-ggx-chat-kbd>⌘I</kbd>
+      </button>
     </div>
     <div class="ggx-header__actions sl-hidden md:sl-flex print:hidden">
       <div class="ggx-header__social sl-flex">
@@ -115,11 +120,68 @@ const topics = Astro.locals.starlightSidebarTopics?.topics ?? [];
     color: var(--sl-color-text-accent);
   }
 
+  /* "Ask AI": opens the docs assistant (ChatWidget.astro); hidden where the chat is unavailable. */
+  .ggx-header__search {
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .ggx-header__ask {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.4rem;
+    height: 2.25rem;
+    padding: 0 0.625rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: var(--ggx-radius);
+    color: var(--sl-color-gray-2);
+    background: var(--ggx-surface);
+    font: inherit;
+    font-size: var(--sl-text-sm);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .ggx-header__ask:hover,
+  .ggx-header__ask[aria-expanded="true"] {
+    border-color: var(--sl-color-accent);
+    color: var(--sl-color-white);
+  }
+
+  .ggx-header__ask svg {
+    width: 1rem;
+    height: 1rem;
+    fill: var(--sl-color-text-accent);
+  }
+
+  .ggx-header__ask kbd {
+    color: var(--sl-color-gray-3);
+    background: transparent;
+    font-family: inherit;
+    font-size: 0.6875rem;
+  }
+
+  /* Phones: icon only, beside the search icon. */
+  @media (max-width: 49.99rem) {
+    .ggx-header__ask {
+      width: 2.25rem;
+      padding: 0;
+      justify-content: center;
+      border: 0;
+      background: transparent;
+    }
+
+    .ggx-header__ask :is(span, kbd) {
+      display: none;
+    }
+  }
+
   @media (min-width: 50rem) {
     .ggx-header__bar {
       display: grid;
       flex: none;
-      grid-template-columns: 1fr minmax(0, 20rem) 1fr;
+      grid-template-columns: 1fr minmax(0, 28rem) 1fr;
       height: var(--ggx-bar-height);
     }
 

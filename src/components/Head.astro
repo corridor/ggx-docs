@@ -120,3 +120,20 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
 <link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin />
 <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
 <script is:inline type="application/ld+json" set:html={jsonLd} />
+<!--
+  Docs assistant: before first paint, mark whether this host can use the chat API (*.genguardx.ai,
+  or localhost through the dev proxy) and restore a panel left open on a wide screen, so the page
+  does not jump once the widget loads. Keys match src/scripts/chat-widget-config.ts.
+-->
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    if (!/(^|\.)genguardx\.ai$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) return;
+    root.dataset.ggxChatEnabled = "";
+    try {
+      const ui = JSON.parse(localStorage.getItem("ggx.docs.chat.ui.v1") || "{}");
+      if (ui.wide) root.dataset.ggxChatWide = "";
+      if (ui.isOpen && matchMedia("(min-width: 64rem)").matches) root.dataset.ggxChatOpen = "";
+    } catch {}
+  })();
+</script>
