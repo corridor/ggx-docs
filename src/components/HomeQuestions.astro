@@ -4,38 +4,14 @@
  * Mirrors the same section on genguardx.ai; each card links into the docs.
  */
 import { Icon } from "@astrojs/starlight/components";
+import { homeQuestions } from "../data/home.mjs";
 
 type IconName = Parameters<typeof Icon>[0]["name"];
 type Question = { tone: string; question: string; role: string; icon: IconName; answer: string; href: string };
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const questions = homeQuestions as Question[];
 
-const questions: Question[] = [
-  {
-    tone: "business",
-    question: "Does the AI do what it's supposed to?",
-    role: "The business owner",
-    icon: "comment-alt",
-    answer: "Run realistic scenarios yourself in a feedback portal. No developer required.",
-    href: "evaluate-and-approve/feedback-portals/",
-  },
-  {
-    tone: "risk",
-    question: "Is the AI blocking policy violations?",
-    role: "Risk and compliance",
-    icon: "approve-check",
-    answer: "Standardized evaluations, risk assessments and a defensible audit trail.",
-    href: "evaluate-and-approve/risk-assessment/",
-  },
-  {
-    tone: "ai",
-    question: "We changed one prompt. Do we retest everything?",
-    role: "The AI team",
-    icon: "laptop",
-    answer: "Saved tests and reports rerun on every new version. Nothing starts over.",
-    href: "evaluate-and-approve/rerun-reports/",
-  },
-];
 ---
 
 <section class="ggx-questions not-content" aria-labelledby="ggx-questions-title">

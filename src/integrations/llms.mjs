@@ -1,5 +1,7 @@
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { homeQuestions, lifecycleStages } from "../data/home.mjs";
+import { integrationGroups } from "../data/integrations.mjs";
 
 const DOCS_DIR = path.join(process.cwd(), "src/content/docs");
 const DOC_EXTENSIONS = new Set([".md", ".mdx"]);
@@ -172,6 +174,49 @@ function proseToMarkdown(source, { url, site, base, judges }) {
     `- [${title}](${href})${description ? `: ${description}` : ""}`,
   );
   text = replaceComponent(text, "Badge", ({ text: label }) => `(${label})`);
+  // Home and Integrations sections rendered by components: write the same content as Markdown.
+  const link = (route) => absoluteUrl(route, site, base);
+  text = replaceComponent(text, "LifecycleJourney", () =>
+    [
+      "## One agent, six stages",
+      "",
+      "Follow the lifecycle or jump to what you need. In the app, these six stages sit under three areas: Register & Refine, Evaluate & Approve, and Deploy & Monitor.",
+      "",
+      ...lifecycleStages.map(
+        (stage, index) =>
+          `${index + 1}. **${stage.title}**: ${stage.cards
+            .map((card) => `[${card.title}](${link(card.href)})`)
+            .join(", ")}`,
+      ),
+    ].join("\n"),
+  );
+  text = replaceComponent(text, "HomeQuestions", () =>
+    [
+      "## Everyone has to say yes",
+      "",
+      "Each team is stuck on a different question. GGX answers all three on one shared record.",
+      "",
+      ...homeQuestions.map(
+        (question) =>
+          `- **${question.role}**: "${question.question}" ${question.answer} [See how](${link(`/${question.href}`)})`,
+      ),
+      "",
+      `Evals test before release. Observability shows production. GGX keeps both, and who approved what on which evidence, in one record. [Read the full story](${link("/getting-started/why-genguardx/")})`,
+    ].join("\n"),
+  );
+  text = replaceComponent(text, "IntegrationShowcase", () =>
+    integrationGroups
+      .map((group) =>
+        [
+          `### ${group.href ? `[${group.title}](${link(`/integrations/${group.href}`)})` : group.title}`,
+          "",
+          ...[...new Map(group.items.map((item) => [item.name, item])).values()].map(
+            (item) => `- [${item.name}](${link(`/integrations/${item.href}`)})`,
+          ),
+        ].join("\n"),
+      )
+      .join("\n\n"),
+  );
 
   text = text
     .replace(
