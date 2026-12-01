@@ -1,6 +1,6 @@
 ---
 title: "Tester guide"
-description: "A step-by-step guide for business users and domain experts who test an agent in a GGX feedback portal: start a test, chat, rate answers and answer the closing questions."
+description: "A step-by-step guide for business users and domain experts testing an agent in a GGX feedback portal: start a test, chat, rate answers and answer questions."
 ---
 
 This guide is for the people who test an agent in a feedback portal: business users, clinicians, compliance reviewers and other domain experts. You do not need to know how the agent is built. You talk to it the way its real users will, and you say where it got things wrong.

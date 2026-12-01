@@ -1,6 +1,6 @@
 ---
 title: "Rerun reports and attempts"
-description: "Rerun one report or all reports of a finished GGX job on the same output, switch between attempts, add figures to a finished job, and reuse an evaluation's output."
+description: "Rerun one or all reports of a finished GGX job on the same output, switch between attempts, add figures to a finished job, and reuse an evaluation's output."
 ---
 
 A finished job keeps the output that the agent produced. Use that output to run a report again, for example after you fix a report, without running the agent a second time. Each run of a report is saved as an **attempt**, so you can compare and go back.

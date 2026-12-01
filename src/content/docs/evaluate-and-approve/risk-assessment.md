@@ -1,6 +1,6 @@
 ---
 title: "Risk Assessment and Compliance"
-description: "Work through Summary, Identify and Measure for each agent version, record risks with severity and evidence, check framework coverage and sign the assessment off."
+description: "Work through Summary, Identify and Measure for each agent version, record risks with severity and evidence, check framework coverage and sign off."
 ---
 
 Each agent version has a **Risk Assessment** that records which risk controls apply to it, how each is met, how serious each risk is and which evidence backs the mitigation. You can also see how far the assessment covers the frameworks (laws, standards and guidance) that apply, and sign it off.
