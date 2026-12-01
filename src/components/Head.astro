@@ -4,32 +4,42 @@ import headingFont from "@fontsource/dm-sans/files/dm-sans-latin-600-normal.woff
 import bodyFont from "@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2?url";
 
 const SITE_NAME = "GenGuardX Docs";
+// Mirrors the Organization on genguardx.ai (same @id), so both sites describe one entity.
+const PARENT_ORGANIZATION = {
+  "@type": "Organization",
+  "@id": "https://genguardx.ai/#corridor",
+  name: "Corridor Platforms, Inc.",
+  alternateName: "Corridor Platforms",
+  url: "https://www.corridorplatforms.com/",
+  sameAs: [
+    "https://www.linkedin.com/company/corridor-platforms",
+    "https://www.youtube.com/@corridorplatforms",
+  ],
+};
 const ORGANIZATION = {
   "@type": "Organization",
   "@id": "https://genguardx.ai/#organization",
   name: "GenGuardX",
-  alternateName: "GGX",
+  alternateName: ["GGX", "Corridor GGX"],
   url: "https://genguardx.ai/",
   logo: "https://docs.genguardx.ai/logo.png",
   description:
     "GenGuardX is a Responsible AI governance platform for testing, approving, and monitoring GenAI systems.",
+  parentOrganization: PARENT_ORGANIZATION,
   sameAs: [
-    "https://www.linkedin.com/company/corridor-platforms/",
-    "https://www.youtube.com/@corridorplatforms",
+    "https://www.linkedin.com/showcase/genguardx/",
+    "https://www.youtube.com/channel/UCsXWwyPmJ0efbf9vIvUQjVA",
+    "https://aws.amazon.com/marketplace/pp/prodview-wp7rj5r7vf33u",
+    "https://azuremarketplace.microsoft.com/en-us/marketplace/apps/corridorplatforms.corridorggx",
+    "https://pypi.org/project/genguardx/",
   ],
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    url: "https://genguardx.ai/book-a-demo",
+  },
 };
 const ORGANIZATION_REF = { "@id": ORGANIZATION["@id"] };
-const PRODUCT = {
-  "@type": "SoftwareApplication",
-  name: "GenGuardX",
-  alternateName: "GGX",
-  applicationCategory: "BusinessApplication",
-  applicationSubCategory: "Responsible AI governance",
-  operatingSystem: "Web",
-  url: "https://genguardx.ai/",
-  publisher: ORGANIZATION_REF,
-};
-
 const { entry, lastUpdated } = Astro.locals.starlightRoute;
 const { title, description } = entry.data;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
@@ -40,7 +50,29 @@ const socialImage = new URL("og.png", home).href;
 const markdownUrl = new URL("index.md", pageUrl).href;
 const topic = Astro.locals.starlightSidebarTopics?.topics.find((item) => item.isCurrent);
 
-const website = { "@type": "WebSite", name: SITE_NAME, url: home };
+const website = {
+  "@type": "WebSite",
+  "@id": `${home}#website`,
+  name: SITE_NAME,
+  url: home,
+  inLanguage: "en",
+  publisher: ORGANIZATION_REF,
+};
+const WEBSITE_REF = { "@id": website["@id"] };
+const product = {
+  "@type": "SoftwareApplication",
+  "@id": "https://genguardx.ai/#software",
+  name: "GenGuardX",
+  alternateName: "GGX",
+  description: ORGANIZATION.description,
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: "Responsible AI governance",
+  operatingSystem: "Web",
+  url: "https://genguardx.ai/",
+  image: socialImage,
+  softwareHelp: { "@type": "CreativeWork", url: home },
+  publisher: ORGANIZATION_REF,
+};
 
 const breadcrumbs = [
   { name: "Docs", item: home },
@@ -53,7 +85,10 @@ const breadcrumbs = [
 // FAQ questions are the page's h3 headings; the text up to the next heading is the answer.
 const plainText = (markdown: string) =>
   markdown
+    // Components on their own line (cards, asides) carry no answer text: drop them whole.
     .replace(/^<[\s\S]*?>\s*$/gm, "")
+    // Inline HTML/JSX such as <a href={`${import.meta.env.BASE_URL}...`}>text</a>: keep the text.
+    .replace(/<\/?[A-Za-z][^>]*?(?:\{`[^`]*`\}[^>]*?)*>/g, "")
     .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
     .replace(/[*_`]/g, "")
     .replace(/^\s*(?:[-*]|\d+\.)\s+/gm, "")
@@ -77,31 +112,53 @@ const faq =
         })
     : [];
 
+const webPage = {
+  "@type": "WebPage",
+  "@id": pageUrl,
+  url: pageUrl,
+  name: title,
+  description,
+  inLanguage: "en",
+  isPartOf: WEBSITE_REF,
+  ...(lastUpdated ? { dateModified: lastUpdated.toISOString() } : {}),
+};
+
 const graph = isHome
-  ? [{ ...website, description, publisher: ORGANIZATION_REF }, ORGANIZATION, PRODUCT]
+  ? [
+      { ...webPage, about: { "@id": product["@id"] }, publisher: ORGANIZATION_REF },
+      { ...website, description },
+      ORGANIZATION,
+      product,
+    ]
   : [
       {
         "@type": "TechArticle",
+        "@id": `${pageUrl}#article`,
         headline: title,
         description,
         url: pageUrl,
+        mainEntityOfPage: { "@id": pageUrl },
         image: socialImage,
         inLanguage: "en",
         ...(lastUpdated ? { dateModified: lastUpdated.toISOString() } : {}),
-        isPartOf: website,
+        isPartOf: WEBSITE_REF,
+        about: { "@id": product["@id"] },
         author: ORGANIZATION_REF,
         publisher: ORGANIZATION_REF,
       },
+      { ...webPage, breadcrumb: { "@id": `${pageUrl}#breadcrumb` } },
+      website,
       ORGANIZATION,
       {
         "@type": "BreadcrumbList",
+        "@id": `${pageUrl}#breadcrumb`,
         itemListElement: breadcrumbs.map((crumb, index) => ({
           "@type": "ListItem",
           position: index + 1,
           ...crumb,
         })),
       },
-      ...(faq.length ? [{ "@type": "FAQPage", mainEntity: faq }] : []),
+      ...(faq.length ? [{ "@type": "FAQPage", "@id": `${pageUrl}#faq`, mainEntity: faq }] : []),
     ];
 const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(
   /</g,
@@ -113,7 +170,9 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
 <meta property="og:image" content={socialImage} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="GenGuardX by Corridor Platforms: Documentation. Test, approve, monitor, and govern GenAI." />
 <meta name="twitter:image" content={socialImage} />
+<meta name="twitter:image:alt" content="GenGuardX by Corridor Platforms: Documentation. Test, approve, monitor, and govern GenAI." />
 <!-- Point crawlers and AI agents at the plain Markdown version of this page. -->
 <link rel="alternate" type="text/markdown" href={markdownUrl} />
 <!-- Heading and body faces are above the fold on every page; preload them to avoid a late swap. -->
