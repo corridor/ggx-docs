@@ -48,7 +48,7 @@ Continuous monitoring is crucial to maintaining performance and mitigating issue
 
 - **Data Integration:** Supports validation and testing data registration by integrating with production data lakes and in-house storage solutions.
 - **Component Inventory:** Maintains a registry of essential GenAI agent components, including models, RAGs, prompts, and use-case-specific agents to enhance reusability and develop smaller building blocks.
-- **Governance and Collaboration:** Provides features such as version management, change history, approvals, ongoing reviews, lineage tracking, impact assessment, and team collaboration to enhance governance, experiment tracking, MRM, FL and business approvals.
+- **Governance and Collaboration:** Provides features such as version management, change history, approvals, ongoing reviews, lineage tracking, impact assessment, and team collaboration to enhance governance, experiment tracking, Model Risk Management (MRM), Fair Lending (FL) and business approvals.
 - **Evaluation and Reporting:** Enables assessment of complete agents and individual components using standardized (tailored for MRM, Fair Lending, and business needs) and custom reports.
 - **Human-Integrated Pre-Production Testing:** Facilitates real-world-like testing by allowing different teams to conduct robust validation before deployment.
 - **Artifact Export and Documentation:** Supports production artifact export and ODD generations.

@@ -3,26 +3,20 @@ title: "OpenAI Integration"
 description: "Configure OpenAI in GGX and register OpenAI-backed models with API credentials, model settings, arguments, and governed scoring logic."
 ---
 
-The OpenAI integration provides direct access to OpenAI models through a unified interface. Configure once, use everywhere with enterprise-grade performance and the latest AI capabilities from OpenAI.
+The OpenAI integration provides direct access to OpenAI models through a unified interface. Configure it once and every authorized user can register and govern OpenAI models.
 
 ## Integrating OpenAI
 
-Simply enter your OpenAI API key once in the Platform Integrations section. This enables authorized users to access OpenAI models within the platform. Once integrated, models can be registered and used as any other python object on the platform.
+Enter your OpenAI API key once in the Platform Integrations section. This enables authorized users to access OpenAI models within the platform. Once integrated, models can be registered and used as any other python object on the platform.
 
 ```python
 # Example: Using a registered OpenAI model
 result = openai_gpt4_model(text="Analyze this data", temperature=0.8)
 ```
 
-## Example of Models Supported
+## Supported models
 
-OpenAI provides access to state-of-the-art language models with different capabilities:
-
-**GPT-4o** - Most advanced multimodal model with vision and reasoning capabilities  
-**GPT-4** - Advanced reasoning and complex task completion  
-**GPT-3.5 Turbo** - Fast, efficient responses for most use cases  
-**o1-preview, o1-mini** - Latest reasoning models with enhanced problem-solving  
-**Additional Models** - Latest OpenAI variants with enhanced capabilities
+You can register any model your OpenAI account can call, for example the GPT and o-series chat and reasoning models. Pass the model's ID in the `model` argument of your scoring logic. For current model IDs and their capabilities, see [OpenAI's models documentation](https://platform.openai.com/docs/models).
 
 ## Registering a New OpenAI Model
 
