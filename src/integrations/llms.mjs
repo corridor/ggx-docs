@@ -13,10 +13,13 @@ const SECTIONS = [
   ["evaluate-and-approve", "Evaluate and Approve"],
   ["deploy-and-monitor", "Deploy and Monitor"],
   ["integrations", "Integrations"],
-  ["technology", "Technology"],
+  ["technology", "Self-Hosting"],
   ["llm-judges", "LLM Judges"],
   ["faq", "FAQ"],
 ];
+// Pages whose URL sits under one section but whose sidebar entry is in another: group them with
+// the section readers find them in. [route prefix, section segment]
+const SECTION_OVERRIDES = [["/technology/benchmarks/", "deploy-and-monitor"]];
 const SITE_DESCRIPTION =
   "Documentation for GenGuardX, a Responsible AI governance platform for testing, approving, monitoring, and governing GenAI systems.";
 
@@ -463,7 +466,9 @@ async function writeLlmsTxt(dir, pages) {
     const suffix = page.description ? `: ${page.description}` : "";
     return [`- [${page.title}](${page.url})${suffix}`, `  - Markdown: ${page.markdownUrl}`];
   };
-  const sectionOf = (page) => page.route.split("/")[1] || "";
+  const sectionOf = (page) =>
+    SECTION_OVERRIDES.find(([prefix]) => page.route.startsWith(prefix))?.[1] ??
+    (page.route.split("/")[1] || "");
   const known = new Set(SECTIONS.map(([segment]) => segment));
 
   lines.push(...pages.filter((page) => !known.has(sectionOf(page))).flatMap(entry));
