@@ -4,14 +4,29 @@ import path from "node:path";
 const DOCS_DIR = "src/content/docs";
 const BULK_COMMIT_FILES = 15;
 
+let cache;
+
 // Map each docs route to the date of the last commit that touched its source file, so the
-// sitemap can tell crawlers which pages actually changed.
+// sitemap, the page's "Last updated" line and its dateModified schema tell crawlers which pages
+// actually changed. Computed once per build.
 export function gitLastModified() {
+  cache ??= readGitDates();
+  return cache;
+}
+
+// Last-modified date for a source file such as "src/content/docs/faq.md", or undefined.
+export function gitLastModifiedForFile(file) {
+  return gitLastModified().get(routeFromSource(path.posix.normalize(file)));
+}
+
+function readGitDates() {
   const dates = new Map();
   let log = "";
 
   try {
-    log = execFileSync("git", ["log", "--format=@%cI", "--name-only", "--", DOCS_DIR], {
+    // Author date (%aI), not committer date: rebases and cherry-picks rewrite the committer date,
+    // which would give every rebased page the time of the rebase.
+    log = execFileSync("git", ["log", "--format=@%aI", "--name-only", "--", DOCS_DIR], {
       encoding: "utf8",
       maxBuffer: 64 * 1024 * 1024,
     });
@@ -19,8 +34,6 @@ export function gitLastModified() {
     return dates;
   }
 
-  // Group files by commit, then skip bulk commits (renames, reformatting, mass edits): they touch
-  // pages without changing their content and would give many pages the same misleading date.
   const commits = [];
   for (const line of log.split("\n")) {
     if (line.startsWith("@")) {
@@ -30,13 +43,20 @@ export function gitLastModified() {
     }
   }
 
+  // Prefer the last focused commit. Bulk commits (renames, reformatting, mass edits) touch pages
+  // without changing their content and would give many pages the same misleading date, so they
+  // only count for pages that no focused commit has touched.
+  const fallback = new Map();
   for (const { date, files } of commits) {
-    if (files.length > BULK_COMMIT_FILES) continue;
+    const target = files.length > BULK_COMMIT_FILES ? fallback : dates;
     for (const file of files) {
       const route = routeFromSource(file);
       // Log output is newest first; keep the first date seen for each route.
-      if (!dates.has(route)) dates.set(route, date);
+      if (!target.has(route)) target.set(route, date);
     }
+  }
+  for (const [route, date] of fallback) {
+    if (!dates.has(route)) dates.set(route, date);
   }
 
   return dates;
