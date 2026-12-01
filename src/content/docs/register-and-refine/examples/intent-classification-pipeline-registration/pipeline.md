@@ -27,7 +27,7 @@ Go to **Data & AI Assets → Agents** and click the **Create** button.
 
 ### Step 2. Fill in Basic Information
 
-![alt text](intent-pipeline-description.png)
+![Agent creation form with the basic information for the intent classification agent](intent-pipeline-description.png)
 
 **Basic Information** fields help organize and identify your agent:
 
@@ -57,7 +57,7 @@ without maintaining conversational context across interactions.
 
 ### Step 3. Configure Code Settings
 
-![alt text](intent-pipeline-code-configure.png)
+![Agent code settings for the intent classification agent](intent-pipeline-code-configure.png)
 
 **Code Settings** define how your agent operates and which resources it uses.
 
@@ -87,7 +87,7 @@ Click **+ Create New** or search for existing resources to add:
 
 ### Step 5. Write Agent Scoring Logic
 
-![alt text](intent-pipeline-scoring.png)
+![Agent scoring logic editor for the intent classification agent](intent-pipeline-scoring.png)
 
 **Agent Scoring Logic** orchestrates how resources work together:
 
@@ -144,7 +144,7 @@ return {
 
 ### Step 6. Add Examples (Optional)
 
-![alt text](intent-pipeline-examples.png)
+![Examples section with four initial user messages, such as "I want to activate my card." and "Tell me a joke."](intent-pipeline-examples.png)
 
 Add test examples to validate agent behavior.
 

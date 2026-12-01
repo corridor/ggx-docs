@@ -19,7 +19,7 @@ Go to **Data & AI Assets → Skills / Prompts** and click the **Create** button.
 
 **Example for Intent Classification:**
 
-![alt text](prompt-description.png)
+![Prompt creation form with the basic information for the intent classification prompt](prompt-description.png)
 
 **Basic Information** fields help organize and identify your prompt:
 
@@ -32,7 +32,7 @@ Go to **Data & AI Assets → Skills / Prompts** and click the **Create** button.
 
 ### Step 3. Configure Prompt Template
 
-![alt text](prompt-template.png)
+![Prompt template editor for the intent classification prompt](prompt-template.png)
 
 **Alias:** `customer_intent_classification_prompt`
 
@@ -176,7 +176,7 @@ Click **+ Add Argument** to add:
 
 **Example - Formatting Intent Definitions:**
 
-![alt text](prompt-creation.png)
+![Prompt Creation Logic editor defining a list of intents, each with a definition and example questions](prompt-creation.png)
 
 ```python
 intent_definitions = [
