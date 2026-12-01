@@ -1,4 +1,7 @@
-# Test/staging deployment: keep this host out of search engine indexes.
+# Test/staging deployment: docs.test.genguardx.ai, and the old corridor.github.io/ggx-docs address
+# that redirects here. Every page carries a canonical link to https://docs.genguardx.ai/, so allow
+# crawling: search engines can only follow a canonical they are allowed to read. Blocking crawling
+# hid those links and left the old address ranking in place of production.
 User-agent: *
-Disallow: /
-
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
