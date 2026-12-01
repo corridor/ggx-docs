@@ -107,12 +107,12 @@ export default defineConfig({
         {
           icon: "linkedin",
           label: "LinkedIn",
-          href: "https://www.linkedin.com/company/corridor-platforms/",
+          href: "https://www.linkedin.com/showcase/genguardx/",
         },
         {
           icon: "youtube",
           label: "YouTube",
-          href: "https://www.youtube.com/@corridorplatforms",
+          href: "https://www.youtube.com/channel/UCsXWwyPmJ0efbf9vIvUQjVA",
         },
       ],
       plugins: [
@@ -292,6 +292,7 @@ export default defineConfig({
               { label: "Reports and Figures", slug: "deploy-and-monitor/annotation-queue-reports" },
               { label: "Jobs, Chats and Insights", slug: "deploy-and-monitor/deployment-jobs" },
               { label: "Types and Custom Interfaces", slug: "deploy-and-monitor/deployment-request-types" },
+              { label: "Monitoring Benchmarks", slug: "technology/benchmarks/monitoring" },
             ],
           },
           {
@@ -575,7 +576,7 @@ export default defineConfig({
             ],
           },
           {
-            label: "Technology",
+            label: "Self-Hosting",
             link: "/technology/self-hosting/",
             icon: "server",
             items: [
@@ -645,15 +646,6 @@ export default defineConfig({
                         },
                       },
                     ],
-                  },
-                ],
-              },
-              {
-                label: "Benchmarks",
-                items: [
-                  {
-                    label: "Monitoring - Multi Agents",
-                    slug: "technology/benchmarks/monitoring",
                   },
                 ],
               },
