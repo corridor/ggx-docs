@@ -1,6 +1,6 @@
 ---
 title: "Observability"
-description: "Bring production traces into GGX annotation queues from Datadog or Langfuse, connect Weights & Biases and Fiddler AI, and bring other tools' traces in with a custom source."
+description: "Bring production traces into GGX annotation queues from Datadog, Langfuse or a custom source, and connect Weights & Biases and Fiddler AI."
 ---
 
 AI observability tools collect traces, latency, cost, and scores from production. GGX turns that signal into review: traces become annotation queue items, review outcomes become ground truth, and common failures become categorized bugs.

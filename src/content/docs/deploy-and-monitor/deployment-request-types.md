@@ -1,6 +1,9 @@
 ---
 title: "Request and Response Types and Custom Interfaces"
 description: "Set the request and response types of a GGX deployment, choose the resources its code uses, and serve your own index.html interface from it."
+head:
+  - tag: title
+    content: "Request and Response Types | GenGuardX Docs"
 ---
 
 The **Code** tab of a deployment holds everything that defines how it behaves. The left **Configuration** panel (collapse it with **Hide Configuration**) has the settings; the right side has the code.

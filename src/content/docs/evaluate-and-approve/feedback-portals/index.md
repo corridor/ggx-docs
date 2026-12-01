@@ -1,6 +1,6 @@
 ---
 title: "Feedback Portals"
-description: "Create GGX Feedback Portals where testers and domain experts chat with an agent, check its key decisions, answer closing questions, and track issues and insights."
+description: "Create GGX Feedback Portals where testers and domain experts chat with an agent, check its key decisions, answer closing questions, and track issues."
 ---
 
 A **Feedback Portal** lets a team of testers and domain experts evaluate an AI agent by talking to it. Each tester runs test sessions, rates the agent's answers, confirms or corrects its key decisions, and answers a short set of closing questions. GGX rolls every session up into insights and issues that the development team can act on.

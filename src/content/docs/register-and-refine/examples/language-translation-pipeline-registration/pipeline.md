@@ -1,6 +1,9 @@
 ---
 title: "English-to-French Translation Agent Registration"
 description: "Register an English-to-French translation agent in GGX using Gemini 2.0 Flash, custom translation logic, agent metadata, and usage tracking."
+head:
+  - tag: title
+    content: "English-to-French Translation Agent | GenGuardX Docs"
 ---
 
 This guide walks you through registering an **English to French Translation Agent** on the GGX. This agent automatically detects English text and provides high-quality French translations using Gemini 2.0 Flash.
