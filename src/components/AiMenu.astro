@@ -18,6 +18,10 @@ const { markdownPath } = Astro.props;
     <Icon name="down-caret" />
   </summary>
   <div class="ggx-ai-menu__panel">
+    <button type="button" class="ggx-ai-menu__assistant" data-ggx-chat-open hidden>
+      <Icon name="comment-alt" />
+      <span>Ask the GGX Docs Assistant</span>
+    </button>
     <a href="#" data-ggx-ai-link="chatgpt" target="_blank" rel="noreferrer">
       <Icon name="external" />
       <span>Open in ChatGPT</span>

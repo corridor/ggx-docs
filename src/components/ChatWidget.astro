@@ -1,0 +1,626 @@
+---
+/**
+ * GGX Docs Assistant, laid out like a docs side panel:
+ * - closed: a floating "Ask a question" bar at the bottom of the content column, plus the
+ *   "Ask AI" button in the header, the entry in each page's Ask AI menu and a button on code blocks;
+ * - open: a full-height panel on the right. From 64rem it docks and the page narrows beside it;
+ *   below that it overlays the page, and on phones it fills the screen.
+ *
+ * Only this markup, its CSS and a small loader ship with each page. The chat code
+ * (src/scripts/chat-widget.ts) is fetched the first time someone asks something or opens the panel.
+ * Nothing shows unless Head.astro marked the host as able to reach the chat API
+ * (html[data-ggx-chat-enabled]), so offline or self-hosted copies of the docs never show it.
+ */
+import { Icon } from "@astrojs/starlight/components";
+
+const sparkle =
+  "M12 3c.3 3.9 1.4 5.6 2.6 6.4 1.2.8 2.9 1.2 6.4 1.6-3.5.4-5.2.8-6.4 1.6-1.2.8-2.3 2.5-2.6 6.4-.3-3.9-1.4-5.6-2.6-6.4C8.2 11.8 6.5 11.4 3 11c3.5-.4 5.2-.8 6.4-1.6C10.6 8.6 11.7 6.9 12 3Z";
+---
+
+<form class="ggx-ask-bar" data-ggx-ask-bar>
+  <svg class="ggx-ask-bar__icon" viewBox="0 0 24 24" aria-hidden="true"><path d={sparkle} /></svg>
+  <label class="sr-only" for="ggx-ask-bar-input">Ask the GGX Docs Assistant a question</label>
+  <input id="ggx-ask-bar-input" type="text" placeholder="Ask a question…" autocomplete="off" enterkeyhint="send" maxlength="2000" />
+  <kbd class="ggx-ask-bar__kbd" data-ggx-chat-kbd>⌘I</kbd>
+  <button type="submit" aria-label="Ask">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" /></svg>
+  </button>
+</form>
+
+<aside class="ggx-assistant" aria-label="GGX Docs Assistant" data-ggx-chat>
+  <header class="ggx-assistant__header">
+    <h2 class="ggx-assistant__title">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d={sparkle} /></svg>
+      Assistant
+    </h2>
+    <div class="ggx-assistant__tools">
+      <button type="button" class="ggx-assistant__tool" aria-label="Widen panel" title="Widen panel" data-chat-expand>
+        <svg class="ggx-icon-expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
+        <svg class="ggx-icon-collapse" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7" /></svg>
+      </button>
+      <button type="button" class="ggx-assistant__tool" aria-label="Clear chat" title="Clear chat" data-chat-new>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3" /></svg>
+      </button>
+      <button type="button" class="ggx-assistant__tool" aria-label="Close assistant" title="Close" data-chat-close>
+        <Icon name="close" size="1rem" />
+      </button>
+    </div>
+  </header>
+
+  <div class="ggx-assistant__messages" aria-live="polite" data-chat-messages>
+    <p class="ggx-assistant__disclaimer">Answers are generated with AI from these docs and may contain mistakes.</p>
+  </div>
+
+  <form class="ggx-assistant__composer" data-chat-form>
+    <label class="sr-only" for="ggx-chat-input">Ask a question about GenGuardX</label>
+    <textarea id="ggx-chat-input" rows="2" placeholder="Ask a question" autocomplete="off" maxlength="4000" data-chat-input></textarea>
+    <button type="submit" class="ggx-assistant__send" aria-label="Send" data-chat-send>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" /></svg>
+    </button>
+  </form>
+</aside>
+
+<script>
+  type Chat = { open: (question?: string) => void; close: () => void; toggle: () => void };
+
+  const html = document.documentElement;
+  const panel = document.querySelector<HTMLElement>("[data-ggx-chat]");
+  const bar = document.querySelector<HTMLFormElement>("[data-ggx-ask-bar]");
+
+  if (panel && bar && "ggxChatEnabled" in html.dataset) {
+    // The footer sits inside the page's stacking context, where the right sidebar would cover a
+    // floating panel; as a direct child of <body> the panel sits above everything.
+    document.body.append(panel);
+
+    const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+    if (!isMac) document.querySelectorAll("[data-ggx-chat-kbd]").forEach((el) => (el.textContent = "Ctrl I"));
+
+    let chat: Promise<Chat> | null = null;
+    const load = () =>
+      (chat ??= import("../scripts/chat-widget").then(({ initChatWidget }) => {
+        const api = initChatWidget(panel);
+        if (!api) throw new Error("GGX Docs Assistant failed to start");
+        return api;
+      }));
+    const ask = (question?: string) => load().then((c) => c.open(question));
+
+    // A panel left open on a wide screen was restored by Head.astro; fill it in now.
+    if ("ggxChatOpen" in html.dataset) void load();
+
+    const input = bar.querySelector("input");
+    bar.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const question = input?.value.trim();
+      if (input) input.value = "";
+      ask(question || undefined);
+    });
+    // Fetch the chat code as soon as someone shows intent, so the first answer starts sooner.
+    bar.addEventListener("focusin", () => void load(), { once: true });
+
+    document.addEventListener("click", (event) => {
+      const trigger = (event.target as Element | null)?.closest<HTMLElement>("[data-ggx-chat-open]");
+      if (!trigger) return;
+      event.preventDefault();
+      trigger.closest("details")?.removeAttribute("open");
+      ask(trigger.dataset.ggxChatQuestion);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key.toLowerCase() !== "i" || !(isMac ? event.metaKey : event.ctrlKey) || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      load().then((c) => c.toggle());
+    });
+
+    // "Ask about this code" on each code block, added when the browser is idle.
+    const addCodeButtons = () => {
+      const title = document.querySelector("h1")?.textContent?.trim() ?? document.title;
+      document.querySelectorAll<HTMLElement>(".expressive-code figure").forEach((figure) => {
+        const code = figure.querySelector("pre")?.innerText.trim();
+        const copy = figure.querySelector(".copy");
+        if (!code || !copy || copy.querySelector(".ggx-code-ask")) return;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "ggx-code-ask";
+        button.title = "Ask the assistant about this code";
+        button.setAttribute("aria-label", "Ask the assistant about this code");
+        button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${panel.querySelector(".ggx-assistant__title path")?.getAttribute("d") ?? ""}"/></svg>`;
+        button.addEventListener("click", () =>
+          ask(`Explain this code from the “${title}” page:\n\n\`\`\`\n${code.slice(0, 4000)}\n\`\`\``),
+        );
+        copy.prepend(button);
+      });
+    };
+    ("requestIdleCallback" in window ? requestIdleCallback : setTimeout)(addCodeButtons);
+  }
+</script>
+
+<style is:global>
+  /* ---- Layout: room for the docked panel ------------------------------------------------- */
+  :root {
+    --ggx-chat-width: 25rem;
+    --ggx-chat-dock: 0px;
+  }
+  :root[data-ggx-chat-wide] {
+    --ggx-chat-width: min(42rem, 50vw);
+  }
+  @media (min-width: 64rem) {
+    :root[data-ggx-chat-open] {
+      --ggx-chat-dock: var(--ggx-chat-width);
+      --ggx-gutter: max(0px, calc((100vw - var(--ggx-chat-dock) - var(--ggx-page-max)) / 2));
+    }
+    :root[data-ggx-chat-open] body {
+      padding-inline-end: var(--ggx-chat-dock);
+    }
+    :root[data-ggx-chat-open] .page > .header {
+      inset-inline-end: var(--ggx-chat-dock);
+      width: auto;
+    }
+    /* With the panel beside it the page is too narrow for "On this page" as well. */
+    :root[data-ggx-chat-open] .right-sidebar-container {
+      display: none;
+    }
+  }
+
+  :root:not([data-ggx-chat-enabled]) :is(.ggx-ask-bar, .ggx-assistant, .ggx-header__ask) {
+    display: none !important;
+  }
+
+  /* ---- Floating "Ask a question" bar -------------------------------------------------------- */
+  .ggx-ask-bar {
+    position: sticky;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 40rem;
+    margin: 2rem auto 0;
+    padding: 0.375rem 0.375rem 0.375rem 0.875rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 999rem;
+    background: color-mix(in srgb, var(--sl-color-bg) 88%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0.5rem 1.5rem -0.5rem rgb(3 7 18 / 0.25);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  :root[data-ggx-chat-open] .ggx-ask-bar {
+    display: none;
+  }
+  .ggx-ask-bar:focus-within {
+    border-color: var(--sl-color-accent);
+    box-shadow:
+      0 0 0 3px color-mix(in srgb, var(--sl-color-accent) 18%, transparent),
+      0 0.5rem 1.5rem -0.5rem rgb(3 7 18 / 0.25);
+  }
+  .ggx-ask-bar__icon {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    fill: var(--sl-color-text-accent);
+  }
+  .ggx-ask-bar input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.375rem 0;
+    border: 0;
+    color: var(--sl-color-white);
+    background: transparent;
+    font: inherit;
+    font-size: var(--sl-text-sm);
+    outline: none;
+  }
+  .ggx-ask-bar input::placeholder {
+    color: var(--sl-color-gray-3);
+  }
+  .ggx-ask-bar__kbd {
+    flex: none;
+    padding: 0.1rem 0.4rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.375rem;
+    color: var(--sl-color-gray-3);
+    background: transparent;
+    font-family: var(--sl-font);
+    font-size: 0.6875rem;
+  }
+  .ggx-ask-bar button,
+  .ggx-assistant__send {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 0;
+    border-radius: 999rem;
+    color: #fff;
+    background: var(--sl-color-accent);
+    cursor: pointer;
+  }
+  .ggx-ask-bar button svg,
+  .ggx-assistant__send svg,
+  .ggx-assistant__tool svg,
+  .ggx-chat-action svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  @media (max-width: 50rem) {
+    .ggx-ask-bar__kbd {
+      display: none;
+    }
+  }
+
+  /* ---- Panel ------------------------------------------------------------------------------- */
+  .ggx-assistant {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-end: 0;
+    z-index: calc(var(--sl-z-index-navbar) + 1);
+    display: none;
+    grid-template-rows: auto 1fr auto;
+    width: min(var(--ggx-chat-width), 100vw);
+    border-inline-start: 1px solid var(--sl-color-gray-5);
+    color: var(--sl-color-text);
+    background: var(--sl-color-bg);
+    font-family: var(--sl-font);
+  }
+  :root[data-ggx-chat-open] .ggx-assistant {
+    display: grid;
+  }
+  /* Overlay (narrower than the docked width): lift it off the page. */
+  @media (max-width: 63.99rem) {
+    .ggx-assistant {
+      box-shadow: -1rem 0 3rem rgb(3 7 18 / 0.25);
+    }
+  }
+  /* Phones: the whole screen, sized to the visible viewport. */
+  @media (max-width: 47.99rem) {
+    .ggx-assistant {
+      width: 100vw;
+      height: 100dvh;
+      border: 0;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    :root[data-ggx-chat-open],
+    :root[data-ggx-chat-open] body {
+      overflow: hidden;
+    }
+  }
+
+  .ggx-assistant__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    height: var(--ggx-bar-height);
+    padding: 0 0.625rem 0 1rem;
+  }
+  .ggx-assistant__title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    color: var(--sl-color-white);
+    font-size: var(--sl-text-base);
+    font-weight: 600;
+  }
+  .ggx-assistant__title svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: var(--sl-color-text-accent);
+  }
+  .ggx-assistant__tools {
+    display: flex;
+    gap: 0.125rem;
+  }
+  .ggx-assistant__tool,
+  .ggx-chat-action {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 0;
+    border-radius: var(--ggx-radius);
+    color: var(--sl-color-gray-3);
+    background: transparent;
+    cursor: pointer;
+  }
+  .ggx-assistant__tool:hover,
+  .ggx-chat-action:hover,
+  .ggx-chat-action[aria-pressed="true"] {
+    color: var(--sl-color-white);
+    background: var(--ggx-hover);
+  }
+  .ggx-icon-collapse,
+  :root[data-ggx-chat-wide] .ggx-icon-expand {
+    display: none;
+  }
+  :root[data-ggx-chat-wide] .ggx-icon-collapse {
+    display: block;
+  }
+  /* Widening only makes sense where the panel sits beside the page. */
+  @media (max-width: 63.99rem) {
+    [data-chat-expand] {
+      display: none;
+    }
+  }
+
+  .ggx-assistant__messages {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0.5rem 1rem 1rem;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  .ggx-assistant__disclaimer {
+    margin: 0.25rem auto 0;
+    max-width: 18rem;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-xs);
+    line-height: 1.45;
+    text-align: center;
+  }
+
+  .ggx-chat-suggestions {
+    display: grid;
+    gap: 0.25rem;
+    margin-top: 0.5rem;
+  }
+  .ggx-chat-suggestions > span {
+    margin-bottom: 0.25rem;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-xs);
+    font-weight: 600;
+  }
+  .ggx-chat-suggestion {
+    padding: 0.5rem 0.625rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: var(--ggx-radius);
+    color: var(--sl-color-gray-2);
+    background: transparent;
+    font: inherit;
+    font-size: var(--sl-text-sm);
+    line-height: 1.35;
+    text-align: left;
+    cursor: pointer;
+  }
+  .ggx-chat-suggestion:hover {
+    border-color: var(--sl-color-accent);
+    color: var(--sl-color-white);
+  }
+
+  /* Messages: the question in a pill, the answer as plain text. */
+  .ggx-chat-user {
+    align-self: flex-end;
+    max-width: 85%;
+    padding: 0.5rem 0.875rem;
+    border-radius: 1.125rem;
+    color: var(--sl-color-white);
+    background: var(--ggx-surface);
+    font-size: var(--sl-text-sm);
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .ggx-chat-answer {
+    font-size: var(--sl-text-sm);
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+  .ggx-chat-answer > * {
+    margin: 0;
+  }
+  .ggx-chat-answer > * + * {
+    margin-top: 0.75rem;
+  }
+  .ggx-chat-answer :is(ul, ol) {
+    padding-inline-start: 1.25rem;
+  }
+  .ggx-chat-answer li + li,
+  .ggx-chat-answer li > :is(ul, ol) {
+    margin-top: 0.25rem;
+  }
+  .ggx-chat-answer .ggx-chat-md-heading {
+    color: var(--sl-color-white);
+    font-weight: 600;
+  }
+  .ggx-chat-answer strong {
+    color: var(--sl-color-white);
+  }
+  .ggx-chat-answer a {
+    color: var(--sl-color-text-accent);
+    text-underline-offset: 0.15em;
+  }
+  .ggx-chat-answer code {
+    padding: 0.05rem 0.3rem;
+    border-radius: 0.25rem;
+    background: var(--sl-color-bg-inline-code);
+    font-family: var(--sl-font-mono);
+    font-size: 0.85em;
+  }
+  .ggx-chat-answer pre {
+    overflow-x: auto;
+    padding: 0.625rem 0.75rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: var(--ggx-radius);
+    background: var(--ggx-surface);
+    font-size: 0.8rem;
+    line-height: 1.55;
+  }
+  .ggx-chat-answer pre code {
+    padding: 0;
+    background: none;
+  }
+  .ggx-chat-sources {
+    display: grid;
+    gap: 0.25rem;
+    padding-top: 0.625rem;
+    border-top: 1px solid var(--sl-color-gray-5);
+    font-size: var(--sl-text-xs);
+  }
+  .ggx-chat-sources > span {
+    color: var(--sl-color-gray-3);
+    font-weight: 600;
+  }
+  .ggx-chat-sources ul {
+    margin: 0;
+    padding-inline-start: 1rem;
+  }
+  .ggx-chat-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.125rem;
+    margin-top: 0.375rem;
+    margin-inline-start: -0.5rem;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-xs);
+  }
+  .ggx-chat-actions .ggx-chat-action {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  .ggx-chat-actions .ggx-chat-action svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+  .ggx-chat-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-xs);
+  }
+  .ggx-chat-status::before {
+    content: "";
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 2px solid var(--sl-color-gray-5);
+    border-top-color: var(--sl-color-text-accent);
+    border-radius: 50%;
+    animation: ggx-chat-spin 0.8s linear infinite;
+  }
+  @keyframes ggx-chat-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ggx-chat-status::before {
+      animation: none;
+    }
+  }
+  .ggx-chat-error {
+    display: grid;
+    gap: 0.5rem;
+    justify-items: start;
+    color: var(--ggx-stage-risk);
+    font-size: var(--sl-text-sm);
+  }
+  .ggx-chat-error button {
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 999rem;
+    color: var(--sl-color-gray-2);
+    background: transparent;
+    font: inherit;
+    font-size: var(--sl-text-xs);
+    cursor: pointer;
+  }
+
+  .ggx-assistant__composer {
+    position: relative;
+    margin: 0 0.75rem 0.75rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.875rem;
+    background: var(--ggx-surface);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .ggx-assistant__composer:focus-within {
+    border-color: var(--sl-color-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--sl-color-accent) 18%, transparent);
+  }
+  .ggx-assistant__composer textarea {
+    display: block;
+    width: 100%;
+    min-height: 4.5rem;
+    max-height: 10rem;
+    padding: 0.75rem 3rem 0.75rem 0.875rem;
+    border: 0;
+    color: var(--sl-color-white);
+    background: transparent;
+    font: inherit;
+    font-size: var(--sl-text-sm);
+    line-height: 1.5;
+    resize: none;
+    outline: none;
+  }
+  .ggx-assistant__composer textarea::placeholder {
+    color: var(--sl-color-gray-3);
+  }
+  .ggx-assistant__send {
+    position: absolute;
+    right: 0.5rem;
+    bottom: 0.5rem;
+  }
+  .ggx-assistant__send:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  /* ---- "Ask about this code" on code blocks ------------------------------------------------ */
+  .expressive-code .copy {
+    display: flex;
+    gap: 0.25rem;
+  }
+  .ggx-code-ask {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.25rem;
+    color: var(--sl-color-gray-3);
+    background: var(--ggx-surface);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .expressive-code figure:hover .ggx-code-ask,
+  .ggx-code-ask:focus-visible {
+    opacity: 1;
+  }
+  .ggx-code-ask:hover {
+    color: var(--sl-color-text-accent);
+  }
+  /* Expressive Code draws its copy icon on every button in .copy; ours has its own icon. */
+  .expressive-code .copy .ggx-code-ask::before,
+  .expressive-code .copy .ggx-code-ask::after {
+    display: none;
+  }
+  .ggx-code-ask svg {
+    width: 0.95rem;
+    height: 0.95rem;
+    fill: currentColor;
+  }
+  @media (hover: none) {
+    .ggx-code-ask {
+      opacity: 1;
+    }
+  }
+
+  @media print {
+    .ggx-ask-bar,
+    .ggx-assistant,
+    .ggx-code-ask {
+      display: none !important;
+    }
+  }
+</style>

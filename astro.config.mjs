@@ -15,6 +15,12 @@ const basePath = base.replace(/\/?$/, "/");
 
 const GA_ID = "G-SMFMDV1JW7";
 
+// The "Ask GGX" docs assistant calls the website's chat API. Deployed docs call
+// https://genguardx.ai/api/chat directly; in dev the browser calls /api/chat on the docs server
+// and Vite forwards it here. Defaults to the website API run locally (`pnpm api` in the websites
+// repo); set GGX_CHAT_API_ORIGIN=https://genguardx.ai to use production instead.
+const chatApiOrigin = process.env.GGX_CHAT_API_ORIGIN ?? "http://127.0.0.1:8000";
+
 export default defineConfig({
   site: "https://docs.genguardx.ai",
   base,
@@ -24,6 +30,13 @@ export default defineConfig({
   // REF: https://github.com/withastro/astro/issues/16971
   markdown: {
     gfm: true,
+  },
+  vite: {
+    server: {
+      proxy: {
+        "/api/chat": { target: chatApiOrigin, changeOrigin: true },
+      },
+    },
   },
   integrations: [
     llmsIntegration({ site: "https://docs.genguardx.ai", base }),

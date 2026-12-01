@@ -981,7 +981,8 @@ starlight-tabs .tab [role="tab"][aria-selected="true"] {
     box-shadow: 0 12px 28px -16px rgb(3 7 18 / 0.35);
 }
 
-.ggx-ai-menu__panel a {
+.ggx-ai-menu__panel a,
+.ggx-ai-menu__assistant {
     display: flex;
     align-items: center;
     gap: 0.55rem;
@@ -993,8 +994,29 @@ starlight-tabs .tab [role="tab"][aria-selected="true"] {
     white-space: nowrap;
 }
 
+/* "Ask the GGX Docs Assistant": shown only where the chat is enabled (see ChatWidget.astro). */
+.ggx-ai-menu__assistant {
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid var(--sl-color-gray-5);
+    background: none;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.ggx-ai-menu__assistant[hidden] {
+    display: none;
+}
+
+html[data-ggx-chat-enabled] .ggx-ai-menu__assistant {
+    display: flex;
+}
+
 .ggx-ai-menu__panel a:hover,
-.ggx-ai-menu__panel a:focus-visible {
+.ggx-ai-menu__panel a:focus-visible,
+.ggx-ai-menu__assistant:hover,
+.ggx-ai-menu__assistant:focus-visible {
     background: var(--ggx-hover);
     color: var(--sl-color-white);
 }
