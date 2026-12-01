@@ -40,8 +40,10 @@ jobs:
         run: npm ci
       - name: Build Astro site
         run: npm run build
-      - name: Use noindex robots for Pages deployment
-        run: cp public/robots.noindex.txt dist/robots.txt
+      # Crawlable, so search engines read each page's canonical link to docs.genguardx.ai and
+      # move rankings from this host (and the old corridor.github.io address) to production.
+      - name: Use staging robots for Pages deployment
+        run: cp public/robots.staging.txt dist/robots.txt
       - name: Setup Pages
         uses: actions/configure-pages@v6
       - name: Upload artifact
