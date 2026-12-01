@@ -17,7 +17,7 @@ Go to **Data & AI Assets → Models** and click the **Create** button.
 
 ### Step 2. Fill in Basic Information
 
-![alt text](model-description.png)
+![Model creation form with the basic information fields filled in](model-description.png)
 
 **Basic Information** fields help organize and identify your model:
 
@@ -46,7 +46,7 @@ For this guide, we'll use **API Based**.
 
 Once you select a provider, additional fields will appear to configure how the model is called:
 
-![alt text](model-code-configure.png)
+![Model code settings with Google Vertex AI selected as the provider and its call arguments](model-code-configure.png)
 
 - **Alias:** Variable name to reference this model in agent code (e.g., `gemini_2_0_flash`)
 - **Output Type:** Data type returned by the model (e.g., `dict[str, str]`)
@@ -78,7 +78,7 @@ You can add additional arguments based on your model's requirements.
 
 #### Write Scoring Logic
 
-![alt text](model-scoring.png)
+![Scoring logic editor with Python code that calls gemini-2.0-flash through the Google GenAI client](model-scoring.png)
 
 Provide logic to initialize and score the model:
 
@@ -121,7 +121,7 @@ Add any notes or additional information in the **Additional Information** sectio
 
 Click **Test Code** to run a sample query.
 
-![alt text](model-test-code.png)
+![Test Code panel showing the result of a sample model query](model-test-code.png)
 
 Use the platform's test interface to verify:
 
