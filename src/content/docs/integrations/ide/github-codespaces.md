@@ -18,4 +18,4 @@ You do not configure this integration yourself. In **Org Settings → Integratio
 
 - The setting is per organization. Every user of the organization sees the same menu entry.
 - The URL opens in a separate tab. GGX does not embed the environment.
-- For an IDE you configure yourself, see [JupyterHub](jupyterhub/).
+- For an IDE you configure yourself, see [JupyterHub](../jupyterhub/).
