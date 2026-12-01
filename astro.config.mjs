@@ -68,6 +68,8 @@ export default defineConfig({
         "./src/styles/custom.css",
       ],
       lastUpdated: true,
+      // Takes "Last updated" from git author dates (see src/route-data.ts).
+      routeMiddleware: "./src/route-data.ts",
       editLink: {
         baseUrl: "https://github.com/corridor/ggx-docs/edit/main/",
       },
