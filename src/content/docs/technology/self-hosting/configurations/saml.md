@@ -36,7 +36,7 @@ On completing the Sign On flow on the IDP side, the information returned to GGXh
     - Email (the attribute name is set in **Org Settings → Integrations → Single Sign On (SSO)**, under **Attribute Mapping**; the Name ID is used when no attribute is set)
     - List of Roles/Groups of the user (the attribute name is set under **Attribute Mapping** after selecting **Assign Project Roles from SAML**)
 
-The SSO dialog is described in [Single Sign-On (SAML)](../../../integrations/sso/).
+The SSO dialog is described in [Single Sign-On (SAML)](../../../../integrations/sso/).
 
 ### Configurations
 
