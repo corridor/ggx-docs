@@ -1,9 +1,11 @@
 ---
 title: "Asana"
-description: "Create and link Asana tasks from GGX issues and keep their status in sync, with each person signing in to Asana or using a personal access token."
+description: "Create and link Asana tasks from GGX issues and keep their status in sync (listed in the Asana App Directory), with each person signing in to Asana or using a personal access token."
 ---
 
 [Asana](https://asana.com/) is a work management platform. GGX uses it to turn issues found in annotation queues and feedback portals into Asana tasks.
+
+GenGuardX is listed in the [Asana App Directory](https://asana.com/apps/genguardx).
 
 ## What it does in GGX
 
