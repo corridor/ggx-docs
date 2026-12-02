@@ -5,6 +5,8 @@ description: "Deploy self-hosted GGX on AWS using ECS Fargate, EFS, load balance
 
 Use this page to choose and configure an AWS deployment path for GGX.
 
+GenGuardX is listed in [AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-wp7rj5r7vf33u).
+
 ## Recommended AWS Paths
 
 | Path | Use when | Primary docs |
