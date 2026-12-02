@@ -5,6 +5,8 @@ description: "Deploy self-hosted GGX on Google Cloud using Cloud Run, GKE, Cloud
 
 Use this page to choose and configure a Google Cloud deployment path for GGX.
 
+GenGuardX is listed in [Google Cloud Marketplace](https://console.cloud.google.com/marketplace/product/corridorgenguardx-public/corridorggx).
+
 ## Recommended GCP Paths
 
 | Path | Use when | Primary docs |

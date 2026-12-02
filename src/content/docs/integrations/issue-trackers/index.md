@@ -24,10 +24,10 @@ GGX matches a ticket's status to its own issue statuses (Needs triage, Open, Res
 | [Jira Cloud](jira-cloud/) | Sign-in | Create and link Jira tickets with an Atlassian sign-in. |
 | [GitHub Issues](github-issues/) | GitHub connection | Create and link GitHub issues, including GitHub Enterprise Server, using the connection for Code Repos. |
 | [GitLab Issues](gitlab-issues/) | Sign-in or token | Create and link GitLab issues on gitlab.com or a self-managed server. |
-| [Linear](linear/) | Sign-in or token | Create and link Linear issues in a team. |
+| [Linear](linear/) | Sign-in or token | Create and link Linear issues in a team. Listed in the [Linear integration directory](https://linear.app/integrations/genguardx). |
 | [ClickUp](clickup/) | Sign-in or token | Create and link ClickUp tasks in a List. |
 | [monday dev](monday-dev/) | Sign-in or token | Create and link items on a monday dev board. |
-| [Asana](asana/) | Sign-in or token | Create and link Asana tasks in a project. |
+| [Asana](asana/) | Sign-in or token | Create and link Asana tasks in a project. Listed in the [Asana App Directory](https://asana.com/apps/genguardx). |
 | [Azure Boards](azure-boards/) | Token | Create and link work items with a personal access token. |
 | [Rally](rally/) | Token (admin allows) | Create and link defects, user stories, and tasks. |
 | [Trello](trello/) | Token | Create and link cards in a board and list. |
