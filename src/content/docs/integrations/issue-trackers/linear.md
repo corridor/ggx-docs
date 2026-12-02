@@ -1,9 +1,11 @@
 ---
 title: "Linear"
-description: "Create and link Linear issues from GGX issues and keep their status in sync, with each person signing in to Linear or using a personal API key."
+description: "Create and link Linear issues from GGX issues and keep their status in sync (listed in the Linear integration directory), with each person signing in to Linear or using a personal API key."
 ---
 
 [Linear](https://linear.app/) is an issue tracker for software teams. GGX uses it to turn issues found in annotation queues and feedback portals into Linear issues.
+
+GenGuardX is listed in the [Linear integration directory](https://linear.app/integrations/genguardx).
 
 ## What it does in GGX
 
