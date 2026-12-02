@@ -5,6 +5,8 @@ description: "Register Hugging Face models in GGX using Hub models, optional tok
 
 The Hugging Face integration provides direct access to thousands of open-source models from the Hugging Face Hub through a unified interface. Load once, cache efficiently, and use enterprise-grade model management with full governance and tracking.
 
+GenGuardX is on Hugging Face as the [genguardx organization](https://huggingface.co/genguardx) and the [GenGuardX Space](https://huggingface.co/spaces/genguardx/GenGuardX).
+
 ## Integrating Hugging Face
 
 No platform-level integration required - Hugging Face models are accessed directly through the `transformers` library. For private models, configure your Hugging Face token once in your environment. Models can be registered and used as any other python object on the platform.
