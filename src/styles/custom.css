@@ -1075,3 +1075,105 @@ html[data-ggx-chat-enabled] .ggx-ai-menu__assistant {
         width: min(18rem, calc(100vw - 2rem));
     }
 }
+
+/* ---- Docs home (landing page) ------------------------------------------- */
+/* Desktop: the home page drops the sidebar and spans the header's band, like a landing page.
+   It keeps Starlight's doc layout (not the splash template) so phones still get the menu button. */
+@media (min-width: 50rem) {
+    :root[data-has-sidebar]:not([data-has-toc]):has(.ggx-home-hero) {
+        --sl-content-inline-start: var(--ggx-gutter);
+        --sl-content-width: calc(var(--ggx-page-max) - 2 * var(--sl-content-pad-x));
+    }
+
+    :root:has(.ggx-home-hero) .sidebar-pane {
+        display: none;
+    }
+}
+
+/* Every home section shares the quick-start cards' column. */
+:is(.ggx-journey, .ggx-questions) {
+    max-width: 67.5rem;
+    margin-inline: auto;
+}
+
+/* One rhythm between home sections: 96px on desktop, 64px on phones. The lifecycle section is the
+   first item in the page content, where Starlight drops the top margin, so it is set here for all. */
+/* The home hero's backdrop spans the full window (100vw), which counts the scrollbar: clip that sliver
+ * instead of letting the page scroll sideways. clip, unlike hidden, keeps the sticky header working. */
+body:has(.ggx-home-hero) {
+    overflow-x: clip;
+}
+
+.sl-markdown-content > :is(.ggx-journey, .ggx-questions, .ggx-home-media) {
+    --ggx-home-gap: 6rem;
+    margin-top: var(--ggx-home-gap);
+}
+/* The content column already adds 2rem of padding above its first item. */
+.sl-markdown-content > .ggx-journey:first-child {
+    margin-top: calc(var(--ggx-home-gap) - 2rem);
+}
+@media (max-width: 50rem) {
+    .sl-markdown-content > :is(.ggx-journey, .ggx-questions, .ggx-home-media) {
+        --ggx-home-gap: 4rem;
+    }
+}
+
+/* Section headers on the home page sit centred, like the hero. */
+:is(.ggx-journey, .ggx-questions) > :is(.ggx-section-eyebrow, .ggx-section-title, .ggx-section-intro) {
+    max-width: 45rem;
+    margin-inline: auto;
+    text-align: center;
+}
+
+:is(.ggx-journey, .ggx-questions) > .ggx-section-title {
+    margin-block: 0.5rem;
+    font-size: 2rem;
+    letter-spacing: -0.025em;
+}
+
+:is(.ggx-journey, .ggx-questions) > .ggx-section-intro {
+    margin-bottom: 2rem;
+    text-wrap: balance;
+}
+
+/* "See it in action" and the Sandbox note. */
+.ggx-home-media {
+    max-width: 60rem;
+    margin: 4.5rem auto 0;
+}
+
+.sl-markdown-content .ggx-home-media > .sl-heading-wrapper.level-h2 {
+    margin-top: 0;
+    text-align: center;
+}
+
+.sl-markdown-content .ggx-home-media h2 {
+    font-size: 2rem;
+    letter-spacing: -0.025em;
+}
+
+.sl-markdown-content .ggx-home-media > .sl-heading-wrapper + * {
+    margin-top: 2rem;
+}
+
+.ggx-home-media video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 1rem;
+    box-shadow: 0 24px 48px -24px rgb(15 23 42 / 0.25);
+}
+
+.sl-markdown-content .ggx-home-media > p:has(> em:only-child) {
+    margin-top: 0.875rem;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+    text-align: center;
+}
+
+.sl-markdown-content .ggx-home-media > .starlight-aside {
+    margin-top: 2.5rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: 1rem;
+}

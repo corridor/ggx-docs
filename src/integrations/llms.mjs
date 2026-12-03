@@ -193,6 +193,8 @@ function proseToMarkdown(source, { url, site, base, judges }) {
       ),
     ].join("\n"),
   );
+  // The animated video thumbnail is decoration; the <video> after it is what the Markdown keeps.
+  text = replaceComponent(text, "HomeVideoCover", () => "");
   text = replaceComponent(text, "HomeQuestions", () =>
     [
       "## Everyone has to say yes",

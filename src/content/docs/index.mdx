@@ -3,6 +3,10 @@ title: GenGuardX (GGX)
 description: "GenGuardX is where enterprises test, approve, and monitor high-stakes GenAI: business confidence before launch, risk evidence at approval, visibility after."
 topic: getting-started
 tableOfContents: false
+prev: false
+next: false
+editUrl: false
+lastUpdated: false
 head:
   - tag: meta
     attrs:
@@ -12,12 +16,17 @@ head:
 
 import LifecycleJourney from '../../components/LifecycleJourney.astro';
 import HomeQuestions from '../../components/HomeQuestions.astro';
+import HomeVideoCover from '../../components/HomeVideoCover.astro';
 
 <LifecycleJourney />
 
 <HomeQuestions />
 
+<div class="ggx-home-media">
+
 ## See it in action
+
+<HomeVideoCover />
 
 <video controls playsinline preload="none" poster={`${import.meta.env.BASE_URL}genguardx-where-builders-business-and-risk-agree-poster.webp`} width="1920" height="1080" aria-label="GenGuardX: where builders, business and risk agree (2 min 45 s)">
     <source src={`${import.meta.env.BASE_URL}genguardx-where-builders-business-and-risk-agree.mp4`} type="video/mp4" />
@@ -29,3 +38,5 @@ import HomeQuestions from '../../components/HomeQuestions.astro';
 :::note[Responsible AI Sandbox]
 GenGuardX, Oliver Wyman, and Google Cloud run a guided cohort program for taking real use cases through the full AI lifecycle. [Learn about the Sandbox](/getting-started/why-genguardx/#the-responsible-ai-sandbox).
 :::
+
+</div>
