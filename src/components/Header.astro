@@ -15,7 +15,12 @@ const shouldRenderSearch =
 // Topics come from starlight-sidebar-topics; on desktop they render as a tab row
 // here and the in-sidebar topic list is hidden (see custom.css). Tabs that do not fit
 // on one line move into a "More" menu (script below), so no section is ever hidden.
-const topics = Astro.locals.starlightSidebarTopics?.topics ?? [];
+// The home page sits in the Getting Started topic's sidebar, but no tab is marked current
+// there: it is the landing page for every section.
+const isHome = ["index", ""].includes(Astro.locals.starlightRoute?.entry.id ?? "-");
+const topics = (Astro.locals.starlightSidebarTopics?.topics ?? []).map((topic) =>
+  isHome ? { ...topic, isCurrent: false } : topic,
+);
 ---
 
 <div class="ggx-header">

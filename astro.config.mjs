@@ -124,7 +124,7 @@ export default defineConfig({
           {
             id: "getting-started",
             label: "Getting Started",
-            link: "/getting-started/",
+            link: "/getting-started/why-genguardx/",
             icon: "open-book",
             items: [
               { label: "Home", link: "/" },
