@@ -1,9 +1,13 @@
 ---
 /**
- * Header for the docs home page: the usual title row and lead, quick-start cards, and a compliance line.
+ * Hero for the docs home page: title, lead, a large search box, the Ask AI menu and the compliance line
+ * on the left, a decorative lifecycle graphic on the right, then the quick-start cards into the docs.
  * Rendered by PageTitle.astro in place of the standard title row, so it owns the page's <h1>.
  */
 import { Icon } from "@astrojs/starlight/components";
+import logoDark from "../assets/ggx-black.svg";
+import logoLight from "../assets/ggx-white.svg";
+import { lifecycleIcons, lifecycleStages } from "../data/home.mjs";
 
 type IconName = Parameters<typeof Icon>[0]["name"];
 
@@ -35,82 +39,418 @@ const quickStart: { title: string; text: string; href: string; icon: IconName }[
     icon: "seti:python",
   },
 ];
+
+// Lifecycle graphic: the six GGX stages around the platform, in the same order, colours and names
+// as the lifecycle section below. Each node links to its stage there and shows the stage name on
+// hover and focus; a signal dot walks the ring and names each stage in turn.
+const stageIcons = lifecycleIcons as Record<string, IconName>;
+const orbitStages = (lifecycleStages as { title: string; tone: string }[]).map((stage, i) => {
+  const angle = ((-90 + i * 60) * Math.PI) / 180;
+  // Nodes sit on the track ring: radius 200 of a 480 box, as percentages so the graphic scales.
+  const r = (200 / 480) * 100;
+  const x = 50 + r * Math.cos(angle);
+  // Labels open toward the centre so they never leave the graphic.
+  const side = i === 0 ? "below" : i === 3 ? "above" : x > 50 ? "start" : "end";
+  return {
+    number: i + 1,
+    title: stage.title,
+    tone: stage.tone,
+    icon: stageIcons[stage.tone],
+    side,
+    x: `${x.toFixed(3)}%`,
+    y: `${(50 + r * Math.sin(angle)).toFixed(3)}%`,
+  };
+});
 ---
 
-<div class="ggx-page-title-row">
-  <h1 id={titleId}>GenGuardX documentation</h1>
-  <slot name="menu" />
-</div>
-<p class="ggx-page-lead">
-  GenGuardX (GGX), from Corridor Platforms, is where enterprises test, approve and monitor high-stakes GenAI:
-  business confidence before launch, risk evidence at approval, and visibility in production.
-</p>
+{/* Hero and quick-start cards share one backdrop; the hero sits above the cards so its menus open over them. */}
+<div class="ggx-home-top">
+  <div class="ggx-home-hero__backdrop" aria-hidden="true">
+    <span class="ggx-home-hero__ground"></span>
+    <span class="ggx-home-hero__grid"></span>
+    <svg class="ggx-home-hero__rings" viewBox="0 0 1600 1600" fill="none">
+      {[320, 440, 580, 740].map((r) => <circle cx="800" cy="800" r={r} />)}
+    </svg>
+  </div>
+
+<section class="ggx-home-hero" aria-labelledby={titleId}>
+  <div class="ggx-home-hero__inner">
+    <div class="ggx-home-hero__copy">
+      <h1 id={titleId} class="ggx-home-hero__title">GenGuardX <span class="ggx-home-hero__shine">documentation</span></h1>
+      <p class="ggx-home-hero__lead">
+        GenGuardX (GGX), from Corridor Platforms, is where enterprises test, approve and monitor high-stakes GenAI:
+        business confidence before launch, risk evidence at approval, and visibility in production.
+      </p>
+
+      <div class="ggx-home-hero__actions">
+        <button type="button" class="ggx-home-search" data-ggx-home-search>
+          <Icon name="magnifier" size="1.125rem" />
+          <span class="ggx-home-search__label">Search</span>
+          <kbd class="ggx-home-search__kbd" data-ggx-home-search-kbd>Ctrl K</kbd>
+        </button>
+        <div class="ggx-home-hero__menu">
+          <slot name="menu" />
+        </div>
+      </div>
+
+      <p class="ggx-compliance">
+        <span><Icon name="padlock" size="0.95rem" /> SOC 2 Type II</span>
+        <span><Icon name="approve-check-circle" size="0.95rem" /> HIPAA compliant, BAA on request</span>
+        <a href={trustCenter} target="_blank" rel="noreferrer">Trust Center <Icon name="external" size="0.85rem" /></a>
+      </p>
+    </div>
+
+    <div class="ggx-orbit" data-ggx-orbit>
+      <span class="ggx-orbit__ring ggx-orbit__ring--outer" aria-hidden="true"></span>
+      <span class="ggx-orbit__ring ggx-orbit__ring--track" aria-hidden="true"></span>
+      <span class="ggx-orbit__ring ggx-orbit__ring--inner" aria-hidden="true"></span>
+      <span class="ggx-orbit__signal" aria-hidden="true" data-ggx-orbit-signal><span></span></span>
+      <span class="ggx-orbit__core" aria-hidden="true">
+        <img class="ggx-orbit__logo ggx-orbit__logo--light" src={logoDark.src} width={logoDark.width} height={logoDark.height} alt="" loading="eager" decoding="async" />
+        <img class="ggx-orbit__logo ggx-orbit__logo--dark" src={logoLight.src} width={logoLight.width} height={logoLight.height} alt="" loading="eager" decoding="async" />
+      </span>
+      <ol class="ggx-orbit__stages" aria-label="Lifecycle stages">
+        {
+          orbitStages.map((stage, i) => (
+            <li
+              class={`ggx-orbit__node ggx-orbit__node--${stage.tone}`}
+              style={`left:${stage.x};top:${stage.y};--i:${i}`}
+              data-ggx-orbit-node
+            >
+              <a href={`#stage-${stage.tone}`} class="ggx-orbit__link">
+                <Icon name={stage.icon} size="1.5rem" />
+                <span class={`ggx-orbit__label ggx-orbit__label--${stage.side}`}>
+                  <span class="ggx-orbit__label-num">{stage.number}</span>
+                  {stage.title}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
 
 <ul class="ggx-quickstart">
   {
-    quickStart.map((item) => (
-      <li>
+    quickStart.map((item, i) => (
+      <li class={i === 0 ? "ggx-quickstart--featured" : "ggx-quickstart--compact"}>
         <a href={`${base}${item.href}`}>
-          <Icon name={item.icon} size="1.15rem" class="ggx-quickstart-icon" />
-          <span class="ggx-quickstart-title">{item.title}</span>
-          <span class="ggx-quickstart-text">{item.text}</span>
+          <span class={`ggx-quickstart-icon${item.icon === "seti:python" ? " ggx-quickstart-icon--python" : ""}`}>
+            {item.icon === "seti:python" ? (
+              // The official two-colour Python logo, in the Python Software Foundation's flat colours.
+              <svg class="ggx-python-logo" viewBox="0.21 -0.077 110 110" width="24" height="24" aria-hidden="true">
+                <path
+                  fill="#3776AB"
+                  d="M55.023-0.077c-25.971,0-26.25,10.081-26.25,12.156c0,3.148,0,12.594,0,12.594h26.75v3.781c0,0-27.852,0-37.375,0c-7.949,0-17.938,4.833-17.938,26.25c0,19.673,7.792,27.281,15.656,27.281c2.335,0,9.344,0,9.344,0s0-9.765,0-13.125c0-5.491,2.721-15.656,15.406-15.656c15.91,0,19.971,0,26.531,0c3.902,0,14.906-1.696,14.906-14.406c0-13.452,0-17.89,0-24.219C82.054,11.426,81.515-0.077,55.023-0.077z M40.273,8.392c2.662,0,4.813,2.15,4.813,4.813c0,2.661-2.151,4.813-4.813,4.813s-4.813-2.151-4.813-4.813C35.46,10.542,37.611,8.392,40.273,8.392z"
+                />
+                <path
+                  fill="#FFD43B"
+                  d="M55.397,109.923c25.959,0,26.282-10.271,26.282-12.156c0-3.148,0-12.594,0-12.594H54.897v-3.781c0,0,28.032,0,37.375,0c8.009,0,17.938-4.954,17.938-26.25c0-23.322-10.538-27.281-15.656-27.281c-2.336,0-9.344,0-9.344,0s0,10.216,0,13.125c0,5.491-2.631,15.656-15.406,15.656c-15.91,0-19.476,0-26.532,0c-3.892,0-14.906,1.896-14.906,14.406c0,14.475,0,18.265,0,24.219C28.366,100.497,31.562,109.923,55.397,109.923z M70.148,101.454c-2.662,0-4.813-2.151-4.813-4.813s2.15-4.813,4.813-4.813c2.661,0,4.813,2.151,4.813,4.813S72.809,101.454,70.148,101.454z"
+                />
+              </svg>
+            ) : (
+              <Icon name={item.icon} size="1.25rem" />
+            )}
+          </span>
+          {i === 0 && (
+            <span class="ggx-quickstart-flow" aria-hidden="true">
+              {orbitStages.map((stage, s) => (
+                <span class={`ggx-quickstart-stage ggx-orbit__node--${stage.tone}`} style={`--s:${s}`}>
+                  <Icon name={stage.icon} size="1rem" />
+                </span>
+              ))}
+            </span>
+          )}
+          <span class="ggx-quickstart-body">
+            <span class="ggx-quickstart-title">{item.title}</span>
+            <span class="ggx-quickstart-text">{item.text}</span>
+          </span>
+          <span class="ggx-quickstart-go" aria-hidden="true">
+            <Icon name="right-arrow" size="1rem" />
+          </span>
         </a>
       </li>
     ))
   }
 </ul>
+</div>
 
-<p class="ggx-compliance">
-  <span><Icon name="padlock" size="0.95rem" /> SOC 2 Type II</span>
-  <span><Icon name="approve-check-circle" size="0.95rem" /> HIPAA compliant, BAA on request</span>
-  <a href={trustCenter} target="_blank" rel="noreferrer">Trust Center <Icon name="external" size="0.85rem" /></a>
-</p>
+<script>
+  // The hero search box opens Starlight's search dialog, the same one as the header search.
+  const trigger = document.querySelector<HTMLButtonElement>("[data-ggx-home-search]");
+  const headerSearch = () => document.querySelector<HTMLButtonElement>("site-search button[data-open-modal]");
+  if (trigger) {
+    if (!headerSearch()) trigger.hidden = true;
+    trigger.addEventListener("click", () => headerSearch()?.click());
+  }
+  const kbd = document.querySelector("[data-ggx-home-search-kbd]");
+  if (kbd && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) kbd.textContent = "⌘K";
+
+  // Lifecycle graphic: walk the six stages in turn, moving the signal dot and naming each stage.
+  // Hover or focus takes over; the walk pauses off screen, in background tabs and for reduced motion.
+  const orbit = document.querySelector<HTMLElement>("[data-ggx-orbit]");
+  if (orbit) {
+    const nodes = [...orbit.querySelectorAll<HTMLElement>("[data-ggx-orbit-node]")];
+    const signal = orbit.querySelector<HTMLElement>("[data-ggx-orbit-signal]");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let active = -1;
+    let turns = 0;
+    let timer: number | undefined;
+    let visible = false;
+    let held = false;
+
+    const show = (index: number) => {
+      if (index === active) return;
+      // Always move forward round the ring, so the dot never spins back from stage 6 to 1.
+      if (index < active) turns += 1;
+      active = index;
+      nodes.forEach((node, i) => node.classList.toggle("is-active", i === index));
+      signal?.style.setProperty("--angle", `${turns * 360 + index * 60}deg`);
+    };
+    const stop = () => {
+      window.clearInterval(timer);
+      timer = undefined;
+    };
+    const start = () => {
+      stop();
+      if (reduced.matches || !visible || held || document.hidden) return;
+      timer = window.setInterval(() => show((active + 1) % nodes.length), 2800);
+    };
+
+    nodes.forEach((node, i) => {
+      const take = () => {
+        held = true;
+        stop();
+        show(i);
+      };
+      node.addEventListener("pointerenter", take);
+      node.addEventListener("focusin", take);
+    });
+    const release = () => {
+      held = false;
+      start();
+    };
+    orbit.addEventListener("pointerleave", release);
+    orbit.addEventListener("focusout", (event) => {
+      if (!orbit.contains(event.relatedTarget as Node | null)) release();
+    });
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible && active < 0 && !reduced.matches) window.setTimeout(() => show(0), 700);
+      start();
+    }).observe(orbit);
+    document.addEventListener("visibilitychange", start);
+    reduced.addEventListener("change", start);
+  }
+</script>
 
 <style>
-  .ggx-quickstart {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-    gap: 0.75rem;
-    margin: 1.75rem 0 0;
-    padding: 0;
-    list-style: none;
+  /* Wraps the hero and the quick-start cards. Its own layer holds the backdrop at the bottom, the cards
+     above it, and the hero on top, so the Ask AI menu opens over the cards instead of under them. */
+  .ggx-home-top {
+    position: relative;
+    isolation: isolate;
+    /* Lets the backdrop read the column's width (cqw) to place the rings. */
+    container-type: inline-size;
   }
-  .ggx-quickstart a {
+  .ggx-home-hero {
+    position: relative;
+    z-index: 1;
+    padding: 4rem 0;
+  }
+
+  /* Backdrop after the genguardx.ai hero: a cool grey wash that fades into the page, a faint grid,
+     and wide concentric rings that echo the lifecycle graphic's own rings. It runs on behind the
+     quick-start cards so they float on the wash. */
+  .ggx-home-hero__backdrop {
+    /* Full window width, whatever the content column's width. The rings stay centred on the lifecycle
+       graphic: the hero's centre, plus half the 67.5rem inner column, less half the 30rem graphic. */
+    --ggx-ring-x: calc(50% + min(33.75rem, 50cqw) - 15rem);
+    --ggx-ring-y: 20.5rem;
+    position: absolute;
+    top: -1.5rem;
+    bottom: 0;
+    left: calc(50% - 50vw);
+    width: 100vw;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .ggx-home-hero__backdrop > * {
+    position: absolute;
+  }
+  .ggx-home-hero__ground {
+    inset: 0;
+    background: var(--ggx-home-ground);
+    -webkit-mask-image: linear-gradient(#000 0%, #000 55%, transparent 96%);
+    mask-image: linear-gradient(#000 0%, #000 55%, transparent 96%);
+  }
+  .ggx-home-hero__grid {
+    inset: 0;
+    background-image:
+      linear-gradient(to right, var(--ggx-home-grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--ggx-home-grid) 1px, transparent 1px);
+    background-size: 4rem 4rem;
+    background-position: var(--ggx-ring-x) var(--ggx-ring-y);
+    -webkit-mask-image: radial-gradient(70% 55% at 55% 35%, #000 20%, transparent 80%);
+    mask-image: radial-gradient(70% 55% at 55% 35%, #000 20%, transparent 80%);
+  }
+  .ggx-home-hero__rings {
+    left: var(--ggx-ring-x);
+    top: var(--ggx-ring-y);
+    width: 100rem;
+    height: 100rem;
+    transform: translate(-50%, -50%);
+    -webkit-mask-image: radial-gradient(closest-side, #000 50%, transparent 100%);
+    mask-image: radial-gradient(closest-side, #000 50%, transparent 100%);
+  }
+  .ggx-home-hero__rings circle {
+    stroke: var(--ggx-home-ring);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+  .ggx-home-hero__rings circle:nth-child(odd) {
+    stroke-dasharray: 2 6;
+    stroke: var(--ggx-home-ring-strong);
+  }
+
+  /* Two columns: the copy on the left, the lifecycle graphic on the right. */
+  .ggx-home-hero__inner {
     display: grid;
-    grid-template-columns: auto 1fr;
-    column-gap: 0.6rem;
-    row-gap: 0.25rem;
+    grid-template-columns: minmax(0, 1fr) 30rem;
     align-items: center;
-    height: 100%;
-    padding: 0.9rem 1rem;
-    border: 1px solid var(--sl-color-gray-5);
-    border-radius: var(--ggx-radius-lg);
-    color: var(--sl-color-gray-3);
-    text-decoration: none;
-    transition: border-color 0.15s ease;
+    gap: 2.5rem;
+    max-width: 67.5rem;
+    margin-inline: auto;
   }
-  .ggx-quickstart a:hover,
-  .ggx-quickstart a:focus-visible {
-    border-color: var(--sl-color-accent);
+  .ggx-home-hero__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    min-width: 0;
   }
-  .ggx-quickstart a :global(.ggx-quickstart-icon) {
-    color: var(--sl-color-text-accent);
-  }
-  .ggx-quickstart-title {
+
+  .ggx-home-hero .ggx-home-hero__title {
+    margin: 0;
     color: var(--sl-color-white);
+    font-size: clamp(2.25rem, 4.5vw + 1rem, 4.5rem);
     font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
   }
-  .ggx-quickstart-text {
-    grid-column: 1 / -1;
-    font-size: var(--sl-text-sm);
-    line-height: 1.45;
+
+  /* The brand-blue sheen genguardx.ai puts on "pilot → production": a gradient clipped to the text
+     that slowly sweeps back and forth. */
+  .ggx-home-hero__shine {
+    background-image: linear-gradient(
+      100deg,
+      var(--ggx-shine-deep) 0%,
+      var(--ggx-shine-deep) 30%,
+      var(--ggx-shine-bright) 50%,
+      var(--ggx-shine-deep) 70%,
+      var(--ggx-shine-deep) 100%
+    );
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: ggx-sheen 7s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
   }
+  @keyframes ggx-sheen {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: 0% 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ggx-home-hero__shine {
+      animation: none;
+    }
+  }
+
+  .ggx-home-hero__lead {
+    max-width: 42.5rem;
+    margin: 0;
+    color: var(--sl-color-gray-2);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  .ggx-home-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  .ggx-home-search {
+    display: flex;
+    flex: 1 1 18rem;
+    max-width: 26rem;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 3rem;
+    padding: 0 0.625rem 0 1rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 999px;
+    background: var(--sl-color-black);
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -12px rgb(12 140 233 / 0.25);
+    color: var(--sl-color-gray-3);
+    font: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .ggx-home-search:hover {
+    border-color: var(--sl-color-accent);
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 10px 28px -12px rgb(12 140 233 / 0.4);
+  }
+  .ggx-home-search:focus-visible {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: 2px;
+  }
+  .ggx-home-search[hidden] {
+    display: none;
+  }
+  .ggx-home-search__label {
+    flex: 1 1 auto;
+    text-align: start;
+  }
+  .ggx-home-search__kbd {
+    padding: 0.2rem 0.5rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 999px;
+    color: var(--sl-color-gray-3);
+    font-family: var(--sl-font);
+    font-size: 0.75rem;
+  }
+
+  /* The Ask AI menu, sized to sit beside the search box. */
+  .ggx-home-hero__menu {
+    display: flex;
+    text-align: start;
+  }
+  .ggx-home-hero__menu :global(.ggx-ai-menu > summary) {
+    min-height: 3rem;
+    padding-inline: 1.125rem;
+    border-radius: 999px;
+    font-size: 1rem;
+  }
+
   .ggx-compliance {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.4rem 1.25rem;
-    margin: 1rem 0 0;
+    margin: 0;
     color: var(--sl-color-gray-3);
     font-size: var(--sl-text-sm);
   }
@@ -126,5 +466,441 @@ const quickStart: { title: string; text: string; href: string; icon: IconName }[
   }
   .ggx-compliance a:hover {
     text-decoration: underline;
+  }
+
+  /* Lifecycle graphic: rings from genguardx.ai with the six stages on the middle track. */
+  .ggx-orbit {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+  }
+  .ggx-orbit__ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 999px;
+    transform: translate(-50%, -50%);
+  }
+  .ggx-orbit__ring--outer {
+    width: 100%;
+    height: 100%;
+    border-style: dashed;
+  }
+  .ggx-orbit__ring--track {
+    width: 83.333%;
+    height: 83.333%;
+  }
+  .ggx-orbit__ring--inner {
+    width: 54.167%;
+    height: 54.167%;
+    border-style: dashed;
+  }
+  .ggx-orbit__core {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 1rem;
+    background: var(--sl-color-black);
+    box-shadow: 0 12px 32px -16px rgb(12 140 233 / 0.35);
+    transform: translate(-50%, -50%);
+  }
+  .ggx-orbit__logo {
+    width: 8.5rem;
+    height: auto;
+  }
+  .ggx-orbit__logo--dark,
+  :global([data-theme="dark"]) .ggx-orbit__logo--light {
+    display: none;
+  }
+  :global([data-theme="dark"]) .ggx-orbit__logo--dark {
+    display: block;
+  }
+  .ggx-orbit__stages {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ggx-orbit__node {
+    position: absolute;
+    z-index: 1;
+    width: 3.5rem;
+    height: 3.5rem;
+    margin: -1.75rem 0 0 -1.75rem;
+    animation: ggx-orbit-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(0.2s + var(--i) * 60ms);
+  }
+  .ggx-orbit__node:hover,
+  .ggx-orbit__node:focus-within,
+  .ggx-orbit__node.is-active {
+    z-index: 2;
+  }
+  .ggx-orbit__link {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 1rem;
+    /* The page colour underneath stops the ring line at the node's edge. */
+    background: linear-gradient(var(--tone-low), var(--tone-low)), var(--sl-color-black);
+    color: var(--tone);
+    text-decoration: none;
+    transition:
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ggx-orbit__node:hover .ggx-orbit__link,
+  .ggx-orbit__node.is-active .ggx-orbit__link,
+  .ggx-orbit__link:focus-visible {
+    border-color: var(--tone);
+    box-shadow: 0 0 0 4px var(--tone-low);
+    transform: scale(1.08);
+  }
+  .ggx-orbit__link:active {
+    transform: scale(0.98);
+  }
+  .ggx-orbit__link:focus-visible {
+    outline: 2px solid var(--tone);
+    outline-offset: 4px;
+  }
+
+  /* Stage name, opening toward the centre of the graphic. */
+  .ggx-orbit__label {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0.75rem 0.25rem 0.25rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 999px;
+    background: var(--sl-color-black);
+    box-shadow: 0 8px 24px -12px rgb(15 23 42 / 0.25);
+    color: var(--sl-color-white);
+    font-size: var(--sl-text-sm);
+    font-weight: 500;
+    line-height: 1.25rem;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition:
+      opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ggx-orbit__label-num {
+    display: grid;
+    place-items: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 999px;
+    background: var(--tone-low);
+    color: var(--tone);
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .ggx-orbit__label--below {
+    top: calc(100% + 0.75rem);
+    left: 50%;
+    transform: translate(-50%, -0.5rem);
+  }
+  .ggx-orbit__label--above {
+    bottom: calc(100% + 0.75rem);
+    left: 50%;
+    transform: translate(-50%, 0.5rem);
+  }
+  .ggx-orbit__label--start {
+    top: 50%;
+    right: calc(100% + 0.75rem);
+    transform: translate(0.5rem, -50%);
+  }
+  .ggx-orbit__label--end {
+    top: 50%;
+    left: calc(100% + 0.75rem);
+    transform: translate(-0.5rem, -50%);
+  }
+  .ggx-orbit__node:hover .ggx-orbit__label,
+  .ggx-orbit__node:focus-within .ggx-orbit__label,
+  .ggx-orbit__node.is-active .ggx-orbit__label {
+    opacity: 1;
+  }
+  .ggx-orbit__node:hover .ggx-orbit__label--below,
+  .ggx-orbit__node:focus-within .ggx-orbit__label--below,
+  .ggx-orbit__node.is-active .ggx-orbit__label--below,
+  .ggx-orbit__node:hover .ggx-orbit__label--above,
+  .ggx-orbit__node:focus-within .ggx-orbit__label--above,
+  .ggx-orbit__node.is-active .ggx-orbit__label--above {
+    transform: translate(-50%, 0);
+  }
+  .ggx-orbit__node:hover .ggx-orbit__label--start,
+  .ggx-orbit__node:focus-within .ggx-orbit__label--start,
+  .ggx-orbit__node.is-active .ggx-orbit__label--start,
+  .ggx-orbit__node:hover .ggx-orbit__label--end,
+  .ggx-orbit__node:focus-within .ggx-orbit__label--end,
+  .ggx-orbit__node.is-active .ggx-orbit__label--end {
+    transform: translate(0, -50%);
+  }
+
+  /* Signal dot that walks the track ring from stage to stage. */
+  .ggx-orbit__signal {
+    position: absolute;
+    inset: 0;
+    transform: rotate(var(--angle, 0deg));
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+  .ggx-orbit__signal span {
+    position: absolute;
+    top: 8.333%;
+    left: 50%;
+    width: 0.625rem;
+    height: 0.625rem;
+    margin: -0.3125rem 0 0 -0.3125rem;
+    border-radius: 999px;
+    background: var(--sl-color-accent);
+    box-shadow: 0 0 0 4px var(--sl-color-accent-low);
+  }
+
+  @keyframes ggx-orbit-in {
+    from {
+      opacity: 0;
+      transform: scale(0.85);
+    }
+  }
+
+  .ggx-orbit__node--build { --tone: var(--ggx-stage-build); --tone-low: var(--ggx-stage-build-low); }
+  .ggx-orbit__node--business { --tone: var(--ggx-stage-business); --tone-low: var(--ggx-stage-business-low); }
+  .ggx-orbit__node--risk { --tone: var(--ggx-stage-risk); --tone-low: var(--ggx-stage-risk-low); }
+  .ggx-orbit__node--deploy { --tone: var(--ggx-stage-deploy); --tone-low: var(--ggx-stage-deploy-low); }
+  .ggx-orbit__node--monitor { --tone: var(--ggx-stage-monitor); --tone-low: var(--ggx-stage-monitor-low); }
+  .ggx-orbit__node--reeval { --tone: var(--ggx-stage-reeval); --tone-low: var(--ggx-stage-reeval-low); }
+
+  /* Quick start: "Get started" is the featured first step, the other two stack beside it. */
+  .ggx-quickstart {
+    --ggx-qs-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    max-width: 67.5rem;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+  }
+  .ggx-quickstart--featured {
+    grid-row: span 2;
+  }
+  .ggx-quickstart a {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+    height: 100%;
+    padding: 1.5rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 1rem;
+    background: var(--sl-color-black);
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
+    color: var(--sl-color-gray-3);
+    text-decoration: none;
+    transition:
+      border-color 0.3s var(--ggx-qs-ease),
+      box-shadow 0.3s var(--ggx-qs-ease),
+      transform 0.5s var(--ggx-qs-ease);
+  }
+  .ggx-quickstart a:hover {
+    border-color: color-mix(in srgb, var(--sl-color-accent) 50%, var(--sl-color-gray-5));
+    box-shadow: 0 16px 32px -20px rgb(12 140 233 / 0.35);
+    transform: translateY(-4px);
+  }
+  .ggx-quickstart a:active {
+    transform: scale(0.98);
+  }
+  .ggx-quickstart a:focus-visible {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: 2px;
+  }
+
+  /* Featured card: icon top left, the six lifecycle stages in the middle, the words at the bottom. */
+  .ggx-quickstart--featured a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto 1fr auto;
+    align-items: start;
+    row-gap: 1.5rem;
+  }
+  .ggx-quickstart--featured .ggx-quickstart-icon {
+    grid-area: 1 / 1;
+  }
+  .ggx-quickstart--featured .ggx-quickstart-go {
+    grid-area: 1 / 2;
+  }
+  .ggx-quickstart--featured .ggx-quickstart-flow {
+    grid-area: 2 / 1 / 3 / -1;
+    align-self: center;
+  }
+  .ggx-quickstart--featured .ggx-quickstart-body {
+    grid-area: 3 / 1 / 4 / -1;
+  }
+
+  .ggx-quickstart-flow {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    background: color-mix(in srgb, var(--sl-color-gray-6) 55%, var(--sl-color-black));
+  }
+  /* The thread the stages sit on. */
+  .ggx-quickstart-flow::before {
+    content: "";
+    position: absolute;
+    left: 2rem;
+    right: 2rem;
+    top: 50%;
+    border-top: 1px dashed var(--sl-color-gray-4);
+  }
+  .ggx-quickstart-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid color-mix(in srgb, var(--tone) 30%, var(--sl-color-gray-5));
+    border-radius: 0.5rem;
+    background: var(--sl-color-black);
+    color: var(--tone);
+    transition: transform 0.5s var(--ggx-qs-ease) calc(var(--s) * 40ms);
+  }
+  .ggx-quickstart-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--tone-low);
+  }
+  .ggx-quickstart-stage :global(svg) {
+    position: relative;
+  }
+  .ggx-quickstart--featured a:hover .ggx-quickstart-stage {
+    transform: translateY(-4px);
+  }
+
+  .ggx-quickstart-icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.75rem;
+    background: var(--sl-color-accent-low);
+    color: var(--sl-color-text-accent);
+  }
+  /* The Python logo keeps its own colours, so it sits on a neutral tile rather than the blue one. */
+  .ggx-quickstart-icon--python {
+    background: color-mix(in srgb, var(--sl-color-gray-6) 60%, var(--sl-color-black));
+  }
+  .ggx-python-logo {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .ggx-quickstart-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+  .ggx-quickstart-title {
+    color: var(--sl-color-white);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.75rem;
+    letter-spacing: -0.01em;
+  }
+  .ggx-quickstart-text {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    text-wrap: pretty;
+  }
+
+  /* Always-visible arrow: fills with the accent and nudges forward on hover. */
+  .ggx-quickstart-go {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 999px;
+    color: var(--sl-color-gray-2);
+    transition:
+      background-color 0.3s var(--ggx-qs-ease),
+      border-color 0.3s var(--ggx-qs-ease),
+      color 0.3s var(--ggx-qs-ease);
+  }
+  .ggx-quickstart-go :global(svg) {
+    transition: transform 0.5s var(--ggx-qs-ease);
+  }
+  .ggx-quickstart a:is(:hover, :focus-visible) .ggx-quickstart-go {
+    border-color: var(--sl-color-accent);
+    background: var(--sl-color-accent);
+    color: var(--sl-color-white);
+  }
+  :global([data-theme="light"]) .ggx-quickstart a:is(:hover, :focus-visible) .ggx-quickstart-go {
+    color: #fff;
+  }
+  .ggx-quickstart a:is(:hover, :focus-visible) .ggx-quickstart-go :global(svg) {
+    transform: translateX(2px);
+  }
+
+  /* Below laptop width the graphic would squeeze the copy: drop it and keep one column. */
+  @media (max-width: 64rem) {
+    .ggx-home-hero__inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ggx-orbit {
+      display: none;
+    }
+    .ggx-home-hero__backdrop {
+      --ggx-ring-x: 50%;
+      --ggx-ring-y: 16rem;
+    }
+  }
+
+  @media (max-width: 50rem) {
+    .ggx-home-hero {
+      padding: 2.5rem 0 2rem;
+    }
+    .ggx-quickstart {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ggx-quickstart--featured {
+      grid-row: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ggx-orbit__node {
+      animation: none;
+    }
+    .ggx-orbit__signal {
+      display: none;
+    }
+    .ggx-orbit__link,
+    .ggx-orbit__label {
+      transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ggx-quickstart a,
+    .ggx-quickstart-stage,
+    .ggx-quickstart-go :global(svg) {
+      transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ggx-quickstart a:is(:hover, :active),
+    .ggx-quickstart--featured a:hover .ggx-quickstart-stage,
+    .ggx-quickstart a:is(:hover, :focus-visible) .ggx-quickstart-go :global(svg) {
+      transform: none;
+    }
   }
 </style>

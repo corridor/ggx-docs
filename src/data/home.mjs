@@ -72,6 +72,16 @@ export const lifecycleStages = [] = [
   },
 ];
 
+// One icon per stage, shared by the hero's lifecycle graphic and the lifecycle section.
+export const lifecycleIcons = {
+  build: "puzzle",
+  business: "comment-alt",
+  risk: "approve-check",
+  deploy: "rocket",
+  monitor: "analytics",
+  reeval: "random",
+};
+
 // "Everyone has to say yes": the question each team asks; hrefs are relative to the site base.
 export const homeQuestions = [] = [
   {
