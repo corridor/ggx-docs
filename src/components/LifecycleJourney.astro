@@ -1,17 +1,19 @@
 ---
 /**
- * The GGX lifecycle on the home page: six numbered stages, each with link cards into the docs.
- * Stage names and order match the GenGuardX website. Fully static, no client JavaScript.
+ * The GGX lifecycle on the home page: six numbered stages on a vertical rail, each with links into the docs.
+ * Stage names and order match the GenGuardX website. Every link is in the HTML; a few lines of script only
+ * reveal the rows and draw the rail as they scroll into view.
  */
 import { Icon } from "@astrojs/starlight/components";
-import { lifecycleStages } from "../data/home.mjs";
+import { lifecycleIcons, lifecycleStages } from "../data/home.mjs";
 
 type IconName = Parameters<typeof Icon>[0]["name"];
 type Card = { title: string; href: string; icon: IconName };
-type Stage = { title: string; tone: "build" | "business" | "risk" | "deploy" | "monitor" | "reeval"; cards: Card[] };
+type Tone = "build" | "business" | "risk" | "deploy" | "monitor" | "reeval";
+type Stage = { title: string; tone: Tone; cards: Card[] };
 
 const stages = lifecycleStages as Stage[];
-
+const icons = lifecycleIcons as Record<Tone, IconName>;
 ---
 
 <section class="ggx-journey not-content" aria-labelledby="ggx-journey-title">
@@ -22,19 +24,27 @@ const stages = lifecycleStages as Stage[];
     Register &amp; Refine, Evaluate &amp; Approve, and Deploy &amp; Monitor.
   </p>
 
-  <ol class="ggx-stages">
+  <ol class="ggx-steps" data-ggx-steps>
     {
       stages.map((stage, i) => (
-        <li class={`ggx-stage ggx-stage--${stage.tone}`}>
-          <span class="ggx-stage-num" aria-hidden="true">{i + 1}</span>
-          <div class="ggx-stage-body">
-            <h3 class="ggx-stage-title">{stage.title}</h3>
-            <ul class="ggx-cards">
+        <li id={`stage-${stage.tone}`} class={`ggx-step ggx-step--${stage.tone}`}>
+          <span class="ggx-step-node" aria-hidden="true">
+            <Icon name={icons[stage.tone]} size="1.25rem" />
+          </span>
+          <div class="ggx-step-card">
+            <div class="ggx-step-head">
+              <span class="ggx-step-num" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 class="ggx-step-title">{stage.title}</h3>
+            </div>
+            <ul class="ggx-step-links">
               {stage.cards.map((card) => (
                 <li>
-                  <a class="ggx-card" href={card.href}>
-                    <Icon name={card.icon} size="1.15rem" class="ggx-card-icon" />
+                  <a class="ggx-step-link" href={card.href}>
+                    <Icon name={card.icon} size="1rem" class="ggx-step-link-icon" />
                     <span>{card.title}</span>
+                    <Icon name="right-arrow" size="0.875rem" class="ggx-step-link-arrow" />
                   </a>
                 </li>
               ))}
@@ -46,124 +56,281 @@ const stages = lifecycleStages as Stage[];
   </ol>
 </section>
 
-<style>
-  .ggx-journey {
-    margin-block: 2rem 2.5rem;
+<script>
+  // Reveal each stage once as it enters the viewport and draw its stretch of the rail.
+  // Without this script (or with reduced motion) every stage is simply shown.
+  const list = document.querySelector<HTMLElement>("[data-ggx-steps]");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (list && !reduced && "IntersectionObserver" in window) {
+    const steps = [...list.querySelectorAll<HTMLElement>(".ggx-step")];
+    const viewportBottom = window.innerHeight;
+    // Stages already on screen at load stay put, so nothing flashes.
+    for (const step of steps) {
+      if (step.getBoundingClientRect().top < viewportBottom) step.classList.add("is-in");
+    }
+    list.classList.add("is-armed");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("is-in");
+          observer.unobserve(entry.target);
+        }
+      },
+      { rootMargin: "0px 0px -15% 0px" },
+    );
+    for (const step of steps) {
+      if (!step.classList.contains("is-in")) observer.observe(step);
+    }
   }
-  .ggx-stages {
-    list-style: none;
+</script>
+
+<style>
+  /* A vertical rail on the left joins the six stage icons; each stage's card sits beside its icon. */
+  .ggx-steps {
+    --ggx-node: 3rem;
+    --ggx-row-gap: 1rem;
+    /* Where the icon sits from the top of its row, level with the stage name. */
+    --ggx-node-top: 1.5rem;
+    display: grid;
+    gap: var(--ggx-row-gap);
     margin: 0;
     padding: 0;
+    list-style: none;
   }
-  .ggx-stage {
+  .ggx-step {
     position: relative;
-    display: flex;
-    gap: 1rem;
-    padding-bottom: 1.75rem;
+    display: grid;
+    grid-template-columns: var(--ggx-node) minmax(0, 1fr);
+    gap: 1.5rem;
+    scroll-margin-top: calc(var(--sl-nav-height, 4rem) + 1.5rem);
   }
-  /* Vertical line joining the stage numbers. */
-  .ggx-stage::before {
+  .ggx-step--build { --tone: var(--ggx-stage-build); --tone-low: var(--ggx-stage-build-low); }
+  .ggx-step--business { --tone: var(--ggx-stage-business); --tone-low: var(--ggx-stage-business-low); }
+  .ggx-step--risk { --tone: var(--ggx-stage-risk); --tone-low: var(--ggx-stage-risk-low); }
+  .ggx-step--deploy { --tone: var(--ggx-stage-deploy); --tone-low: var(--ggx-stage-deploy-low); }
+  .ggx-step--monitor { --tone: var(--ggx-stage-monitor); --tone-low: var(--ggx-stage-monitor-low); }
+  .ggx-step--reeval { --tone: var(--ggx-stage-reeval); --tone-low: var(--ggx-stage-reeval-low); }
+
+  /* The rail: a grey track from this icon down to the next, with a tone line drawn over it. */
+  .ggx-step:not(:last-child)::before,
+  .ggx-step:not(:last-child)::after {
     content: "";
     position: absolute;
-    left: 0.9375rem;
-    top: 2rem;
-    bottom: 0;
-    width: 1px;
+    left: calc(var(--ggx-node) / 2 - 1px);
+    top: calc(var(--ggx-node-top) + var(--ggx-node) + 0.5rem);
+    bottom: calc(0.5rem - var(--ggx-row-gap) - var(--ggx-node-top));
+    width: 2px;
+    border-radius: 999px;
     background: var(--sl-color-gray-5);
   }
-  .ggx-stage:last-child::before {
-    display: none;
+  .ggx-step:not(:last-child)::after {
+    background: var(--tone);
+    opacity: 0.5;
+    transform-origin: top;
   }
-  .ggx-stage-num {
-    flex: 0 0 auto;
+
+  .ggx-step-node {
+    position: relative;
+    z-index: 1;
     display: grid;
     place-items: center;
-    width: 1.875rem;
-    height: 1.875rem;
-    border-radius: 999px;
-    background: var(--sl-color-gray-6);
-    color: var(--sl-color-white);
-    font-size: var(--sl-text-sm);
+    width: var(--ggx-node);
+    height: var(--ggx-node);
+    margin-top: var(--ggx-node-top);
+    border: 1px solid color-mix(in srgb, var(--tone) 30%, var(--sl-color-gray-5));
+    border-radius: 0.75rem;
+    background: var(--sl-color-black);
+    color: var(--tone);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* A flat tint over the page colour; the solid base stops the rail at the icon's edge. */
+  .ggx-step-node::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--tone-low);
+  }
+
+  /* Card: a tinted panel names the stage, the links sit on the plain surface beside it. */
+  .ggx-step-card {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+    overflow: hidden;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 1rem;
+    background: var(--sl-color-black);
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
+    transition: border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ggx-step-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.5rem;
+    background: var(--tone-low);
+  }
+  .ggx-step-num {
+    color: var(--tone);
+    font-size: 0.75rem;
     font-weight: 600;
+    line-height: 1rem;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
   }
-  .ggx-stage--build {
-    --tone: var(--ggx-stage-build);
-    --tone-low: var(--ggx-stage-build-low);
+  .ggx-step .ggx-step-title {
+    margin: 0;
+    color: var(--sl-color-white);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.75rem;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
   }
-  .ggx-stage--business {
-    --tone: var(--ggx-stage-business);
-    --tone-low: var(--ggx-stage-business-low);
+
+  .ggx-step-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+    align-content: center;
+    gap: 0.25rem 0.5rem;
+    margin: 0;
+    padding: 1rem;
+    list-style: none;
   }
-  .ggx-stage--risk {
-    --tone: var(--ggx-stage-risk);
-    --tone-low: var(--ggx-stage-risk-low);
+  .ggx-step-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    color: var(--sl-color-gray-2);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    text-decoration: none;
+    transition:
+      background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .ggx-stage--deploy {
-    --tone: var(--ggx-stage-deploy);
-    --tone-low: var(--ggx-stage-deploy-low);
-  }
-  .ggx-stage--monitor {
-    --tone: var(--ggx-stage-monitor);
-    --tone-low: var(--ggx-stage-monitor-low);
-  }
-  .ggx-stage--reeval {
-    --tone: var(--ggx-stage-reeval);
-    --tone-low: var(--ggx-stage-reeval-low);
-  }
-  .ggx-stage-num {
-    background: var(--tone);
-    color: #fff;
-  }
-  :global([data-theme="dark"]) .ggx-stage-num {
-    color: var(--sl-color-black);
-  }
-  .ggx-stage .ggx-stage-title {
-    color: var(--tone);
-  }
-  .ggx-stage .ggx-card:hover,
-  .ggx-stage .ggx-card:focus-visible {
-    border-color: var(--tone);
-  }
-  .ggx-stage .ggx-card :global(.ggx-card-icon) {
-    color: var(--tone);
-  }
-  .ggx-stage-body {
+  .ggx-step-link span {
     flex: 1 1 auto;
     min-width: 0;
   }
-  .ggx-stage-title {
-    margin: 0.15rem 0 0.75rem;
-    font-size: var(--sl-text-h4);
-    color: var(--sl-color-white);
-  }
-  .ggx-cards {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
-    gap: 0.6rem;
-  }
-  .ggx-card {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    height: 100%;
-    padding: 0.7rem 0.9rem;
-    border: 1px solid var(--sl-color-gray-6);
-    border-radius: 0.6rem;
-    background: var(--sl-color-gray-7, var(--sl-color-gray-6));
-    color: var(--sl-color-white);
-    font-size: var(--sl-text-sm);
-    text-decoration: none;
-    transition: border-color 0.15s ease;
-  }
-  .ggx-card:hover,
-  .ggx-card:focus-visible {
-    border-color: var(--sl-color-accent);
-  }
-  .ggx-card :global(.ggx-card-icon) {
+  .ggx-step-link :global(.ggx-step-link-icon) {
     flex: 0 0 auto;
-    color: var(--sl-color-gray-3);
+    color: var(--tone);
+  }
+  .ggx-step-link :global(.ggx-step-link-arrow) {
+    flex: 0 0 auto;
+    color: var(--tone);
+    opacity: 0;
+    transform: translateX(-4px);
+    transition:
+      opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ggx-step-link:hover,
+  .ggx-step-link:focus-visible {
+    background: var(--tone-low);
+    color: var(--sl-color-white);
+  }
+  .ggx-step-link:hover :global(.ggx-step-link-arrow),
+  .ggx-step-link:focus-visible :global(.ggx-step-link-arrow) {
+    opacity: 1;
+    transform: none;
+  }
+  .ggx-step-link:active {
+    transform: scale(0.98);
+  }
+  .ggx-step-link:focus-visible {
+    outline: 2px solid var(--tone);
+    outline-offset: 0;
+  }
+
+  /* Hovering a stage, or arriving at it from the hero graphic, lights its icon and card. */
+  .ggx-step:hover .ggx-step-card,
+  .ggx-step:target .ggx-step-card {
+    border-color: color-mix(in srgb, var(--tone) 45%, var(--sl-color-gray-5));
+  }
+  .ggx-step:target .ggx-step-card {
+    box-shadow: 0 0 0 4px var(--tone-low);
+  }
+  .ggx-step:hover .ggx-step-node,
+  .ggx-step:target .ggx-step-node {
+    box-shadow: 0 0 0 4px var(--tone-low);
+    transform: scale(1.06);
+  }
+
+  /* Scroll reveal, only once the script has armed the list: rise and fade in, then draw the rail. */
+  .ggx-steps.is-armed .ggx-step:not(.is-in) :is(.ggx-step-node, .ggx-step-card) {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+  .ggx-steps.is-armed .ggx-step:not(.is-in)::after {
+    transform: scaleY(0);
+  }
+  .ggx-steps.is-armed .ggx-step.is-in .ggx-step-card {
+    animation: ggx-step-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.06s backwards;
+  }
+  .ggx-steps.is-armed .ggx-step.is-in .ggx-step-node {
+    animation: ggx-step-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .ggx-steps.is-armed .ggx-step::after {
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+  }
+  @keyframes ggx-step-in {
+    from {
+      opacity: 0;
+      transform: translateY(2rem);
+    }
+  }
+
+  @media (max-width: 56rem) {
+    .ggx-steps {
+      --ggx-node-top: 0.5rem;
+    }
+    .ggx-step-card {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ggx-step-head {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 0.75rem;
+      padding: 1rem 1.5rem;
+    }
+  }
+  @media (max-width: 40rem) {
+    .ggx-steps {
+      --ggx-node: 2.5rem;
+      --ggx-node-top: 0.75rem;
+    }
+    .ggx-step {
+      gap: 1rem;
+    }
+    .ggx-step-head {
+      padding: 1rem;
+    }
+    .ggx-step-links {
+      padding: 0.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ggx-step-node,
+    .ggx-step-card,
+    .ggx-step-link,
+    .ggx-step-link :global(.ggx-step-link-arrow) {
+      transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ggx-step:hover .ggx-step-node,
+    .ggx-step:target .ggx-step-node,
+    .ggx-step-link:active {
+      transform: none;
+    }
   }
 </style>
