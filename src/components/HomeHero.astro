@@ -142,6 +142,13 @@ const orbitStages = (lifecycleStages as { title: string; tone: string }[]).map((
     quickStart.map((item, i) => (
       <li class={i === 0 ? "ggx-quickstart--featured" : "ggx-quickstart--compact"}>
         <a href={`${base}${item.href}`}>
+          {i === 0 && (
+            <span class="ggx-quickstart-decor" aria-hidden="true">
+              <svg viewBox="0 0 400 400" fill="none">
+                {[90, 140, 190].map((r) => <circle cx="200" cy="200" r={r} />)}
+              </svg>
+            </span>
+          )}
           <span class={`ggx-quickstart-icon${item.icon === "seti:python" ? " ggx-quickstart-icon--python" : ""}`}>
             {item.icon === "seti:python" ? (
               // The official two-colour Python logo, in the Python Software Foundation's flat colours.
@@ -161,8 +168,9 @@ const orbitStages = (lifecycleStages as { title: string; tone: string }[]).map((
           </span>
           {i === 0 && (
             <span class="ggx-quickstart-flow" aria-hidden="true">
+              <span class="ggx-quickstart-beam"></span>
               {orbitStages.map((stage, s) => (
-                <span class={`ggx-quickstart-stage ggx-orbit__node--${stage.tone}`} style={`--s:${s}`}>
+                <span class={`ggx-quickstart-stage ggx-quickstart-stage--${stage.tone}`} style={`--s:${s}`}>
                   <Icon name={stage.icon} size="1rem" />
                 </span>
               ))}
@@ -770,25 +778,79 @@ const orbitStages = (lifecycleStages as { title: string; tone: string }[]).map((
     grid-area: 3 / 1 / 4 / -1;
   }
 
+  /* Featured card: the first step. It keeps the theme's surface and carries the website's motif
+     (grid and rings) in its corner, so it stands out from the two cards beside it. */
+  .ggx-quickstart--featured a {
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  /* The website's motif in the corner: a faint grid and rings, fading out toward the words. */
+  .ggx-quickstart-decor {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, var(--ggx-home-grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--ggx-home-grid) 1px, transparent 1px);
+    background-size: 2rem 2rem;
+    -webkit-mask-image: radial-gradient(80% 90% at 100% 0%, #000 10%, transparent 70%);
+    mask-image: radial-gradient(80% 90% at 100% 0%, #000 10%, transparent 70%);
+  }
+  .ggx-quickstart-decor svg {
+    position: absolute;
+    top: -12rem;
+    right: -10rem;
+    width: 25rem;
+    height: 25rem;
+  }
+  .ggx-quickstart-decor circle {
+    stroke: var(--ggx-home-ring-strong);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+  .ggx-quickstart-decor circle:nth-child(even) {
+    stroke-dasharray: 2 6;
+  }
+
+  /* The six lifecycle stages on one line. Hovering the card lights the line from the first stage
+     to the last while the stages lift one after another. */
   .ggx-quickstart-flow {
     position: relative;
     display: flex;
     justify-content: space-between;
     padding: 1rem;
+    border: 1px solid var(--sl-color-gray-5);
     border-radius: 0.75rem;
-    background: color-mix(in srgb, var(--sl-color-gray-6) 55%, var(--sl-color-black));
+    background: var(--ggx-home-ground);
   }
-  /* The thread the stages sit on. */
-  .ggx-quickstart-flow::before {
+  .ggx-quickstart-flow::before,
+  .ggx-quickstart-beam {
     content: "";
     position: absolute;
-    left: 2rem;
-    right: 2rem;
+    left: 2.25rem;
+    right: 2.25rem;
     top: 50%;
-    border-top: 1px dashed var(--sl-color-gray-4);
+    height: 1px;
+    background: color-mix(in srgb, var(--sl-color-accent) 25%, transparent);
+  }
+  .ggx-quickstart-beam {
+    z-index: 1;
+    height: 2px;
+    margin-top: -0.5px;
+    background: var(--sl-color-accent);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--sl-color-accent) 60%, transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.8s var(--ggx-qs-ease);
+  }
+  .ggx-quickstart--featured a:is(:hover, :focus-visible) .ggx-quickstart-beam {
+    transform: scaleX(1);
   }
   .ggx-quickstart-stage {
     position: relative;
+    z-index: 2;
     display: grid;
     place-items: center;
     width: 2.5rem;
@@ -797,8 +859,15 @@ const orbitStages = (lifecycleStages as { title: string; tone: string }[]).map((
     border-radius: 0.5rem;
     background: var(--sl-color-black);
     color: var(--tone);
-    transition: transform 0.5s var(--ggx-qs-ease) calc(var(--s) * 40ms);
+    transition:
+      transform 0.5s var(--ggx-qs-ease) calc(var(--s) * 60ms),
+      box-shadow 0.3s var(--ggx-qs-ease) calc(var(--s) * 60ms);
   }
+  .ggx-quickstart--featured a:is(:hover, :focus-visible) .ggx-quickstart-stage {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--tone) 18%, transparent);
+    transform: translateY(-4px);
+  }
+  /* A flat tint of the stage colour over the surface, behind the icon. */
   .ggx-quickstart-stage::before {
     content: "";
     position: absolute;
@@ -809,9 +878,12 @@ const orbitStages = (lifecycleStages as { title: string; tone: string }[]).map((
   .ggx-quickstart-stage :global(svg) {
     position: relative;
   }
-  .ggx-quickstart--featured a:hover .ggx-quickstart-stage {
-    transform: translateY(-4px);
-  }
+  .ggx-quickstart-stage--build { --tone: var(--ggx-stage-build); --tone-low: var(--ggx-stage-build-low); }
+  .ggx-quickstart-stage--business { --tone: var(--ggx-stage-business); --tone-low: var(--ggx-stage-business-low); }
+  .ggx-quickstart-stage--risk { --tone: var(--ggx-stage-risk); --tone-low: var(--ggx-stage-risk-low); }
+  .ggx-quickstart-stage--deploy { --tone: var(--ggx-stage-deploy); --tone-low: var(--ggx-stage-deploy-low); }
+  .ggx-quickstart-stage--monitor { --tone: var(--ggx-stage-monitor); --tone-low: var(--ggx-stage-monitor-low); }
+  .ggx-quickstart-stage--reeval { --tone: var(--ggx-stage-reeval); --tone-low: var(--ggx-stage-reeval-low); }
 
   .ggx-quickstart-icon {
     display: grid;
@@ -917,11 +989,12 @@ const orbitStages = (lifecycleStages as { title: string; tone: string }[]).map((
     }
     .ggx-quickstart a,
     .ggx-quickstart-stage,
+    .ggx-quickstart-beam,
     .ggx-quickstart-go :global(svg) {
       transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .ggx-quickstart a:is(:hover, :active),
-    .ggx-quickstart--featured a:hover .ggx-quickstart-stage,
+    .ggx-quickstart--featured a:is(:hover, :focus-visible) .ggx-quickstart-stage,
     .ggx-quickstart a:is(:hover, :focus-visible) .ggx-quickstart-go :global(svg) {
       transform: none;
     }
