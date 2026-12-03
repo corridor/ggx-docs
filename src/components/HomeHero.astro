@@ -72,6 +72,11 @@ const orbitStages = (lifecycleStages as { title: string; tone: string }[]).map((
       {[320, 440, 580, 740].map((r) => <circle cx="800" cy="800" r={r} />)}
     </svg>
   </div>
+  {/* Home only: the header is see-through while the page is at the top (see custom.css). Set the
+      state before first paint so the header does not flash; the script below keeps it in step. */}
+  <script is:inline>
+    if (window.scrollY < 8) document.documentElement.setAttribute("data-ggx-header-top", "");
+  </script>
 
 <section class="ggx-home-hero" aria-labelledby={titleId}>
   <div class="ggx-home-hero__inner">
@@ -178,6 +183,23 @@ const orbitStages = (lifecycleStages as { title: string; tone: string }[]).map((
 </div>
 
 <script>
+  // Home page header: see-through at the top, its usual background once the page scrolls.
+  // Reads only scrollY, at most once a frame, so layout (scrollbars, zoom, header height) cannot
+  // throw it off.
+  let headerFrame = 0;
+  const syncHeader = () => {
+    headerFrame = 0;
+    document.documentElement.toggleAttribute("data-ggx-header-top", window.scrollY < 8);
+  };
+  syncHeader();
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!headerFrame) headerFrame = requestAnimationFrame(syncHeader);
+    },
+    { passive: true },
+  );
+
   // The hero search box opens Starlight's search dialog, the same one as the header search.
   const trigger = document.querySelector<HTMLButtonElement>("[data-ggx-home-search]");
   const headerSearch = () => document.querySelector<HTMLButtonElement>("site-search button[data-open-modal]");
@@ -268,9 +290,10 @@ const orbitStages = (lifecycleStages as { title: string; tone: string }[]).map((
     /* Full window width, whatever the content column's width. The rings stay centred on the lifecycle
        graphic: the hero's centre, plus half the 67.5rem inner column, less half the 30rem graphic. */
     --ggx-ring-x: calc(50% + min(33.75rem, 50cqw) - 15rem);
-    --ggx-ring-y: 20.5rem;
+    --ggx-ring-y: calc(20.5rem + var(--sl-nav-height));
     position: absolute;
-    top: -1.5rem;
+    /* Up behind the fixed header, which is see-through at the top of the home page. */
+    top: calc(-1.5rem - var(--sl-nav-height));
     bottom: 0;
     left: calc(50% - 50vw);
     width: 100vw;
@@ -865,7 +888,7 @@ const orbitStages = (lifecycleStages as { title: string; tone: string }[]).map((
     }
     .ggx-home-hero__backdrop {
       --ggx-ring-x: 50%;
-      --ggx-ring-y: 16rem;
+      --ggx-ring-y: calc(16rem + var(--sl-nav-height));
     }
   }
 

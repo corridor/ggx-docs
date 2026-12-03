@@ -1112,6 +1112,23 @@ html[data-ggx-chat-enabled] .ggx-ai-menu__assistant {
 
 /* One rhythm between home sections: 96px on desktop, 64px on phones. The lifecycle section is the
    first item in the page content, where Starlight drops the top margin, so it is set here for all. */
+/* Home page header: see-through over the hero while the page is at the top, then its usual
+ * translucent background once the reader scrolls. The attribute is only set by the home hero's
+ * script, so every other page (and the home page without JavaScript) keeps the normal header.
+ * Not while the mobile menu (Starlight's sidebar popover) is open: it needs the solid bar above it.
+ * :is() keeps the rule working in a browser that does not know :popover-open. */
+:root:has(.ggx-home-hero) .page > .header {
+    transition:
+        background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+:root[data-ggx-header-top]:not(:has(:is(#starlight__sidebar:popover-open))) .page > .header {
+    border-bottom-color: transparent;
+    background-color: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
 /* The home hero's backdrop spans the full window (100vw), which counts the scrollbar: clip that sliver
  * instead of letting the page scroll sideways. clip, unlike hidden, keeps the sticky header working. */
 body:has(.ggx-home-hero) {
