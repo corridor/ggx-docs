@@ -1043,6 +1043,20 @@ html[data-ggx-chat-enabled] .ggx-ai-menu__assistant {
     color: var(--sl-color-gray-3);
 }
 
+/* Assistant logos keep their brand colours; ChatGPT's mark follows the text colour, as OpenAI shows it. */
+.ggx-ai-menu__panel .ggx-ai-brand {
+    fill: currentColor;
+}
+.ggx-ai-menu__panel .ggx-ai-brand--chatgpt {
+    color: var(--sl-color-white);
+}
+.ggx-ai-menu__panel .ggx-ai-brand--claude {
+    color: #d97757;
+}
+.ggx-ai-menu__panel .ggx-ai-brand--perplexity {
+    color: #1fb8cd;
+}
+
 .ggx-monitoring-stage-table :is(th, td):nth-child(-n + 2) {
   white-space: nowrap;
 }
