@@ -57,6 +57,14 @@
     --ggx-stage-monitor: #4ade80;
     --ggx-stage-monitor-low: rgb(74 222 128 / 0.12);
 
+    /* Home hero backdrop (grid and rings), after genguardx.ai. */
+    --ggx-home-grid: rgb(148 163 184 / 0.07);
+    --ggx-home-ground: #0f1622;
+    --ggx-shine-deep: #3b9cf0;
+    --ggx-shine-bright: #9bd3fc;
+    --ggx-home-ring: rgb(124 196 250 / 0.12);
+    --ggx-home-ring-strong: rgb(124 196 250 / 0.2);
+
     /* Content rhythm */
     --ggx-list-gap: 0.4em;
     --ggx-media-gap: 1.5rem;
@@ -120,6 +128,13 @@
     --ggx-stage-risk-low: #fdecec;
     --ggx-stage-monitor: #15803d;
     --ggx-stage-monitor-low: #e7f6ec;
+
+    --ggx-home-grid: rgb(11 26 46 / 0.05);
+    --ggx-home-ground: #f4f6f9;
+    --ggx-shine-deep: #0257a2;
+    --ggx-shine-bright: #0c8ce9;
+    --ggx-home-ring: rgb(12 140 233 / 0.16);
+    --ggx-home-ring-strong: rgb(12 140 233 / 0.24);
 }
 
 ::selection {
