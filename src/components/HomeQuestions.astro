@@ -28,7 +28,10 @@ const questions = homeQuestions as Question[];
               <svg class="ggx-q-mark" viewBox="0 0 256 256" aria-hidden="true">
                 <path d="M116,72v88a48.05,48.05,0,0,1-48,48,8,8,0,0,1,0-16,32,32,0,0,0,32-32v-8H40a16,16,0,0,1-16-16V72A16,16,0,0,1,40,56h60A16,16,0,0,1,116,72ZM216,56H156a16,16,0,0,0-16,16v64a16,16,0,0,0,16,16h60v8a32,32,0,0,1-32,32,8,8,0,0,0,0,16,48.05,48.05,0,0,0,48-48V72A16,16,0,0,0,216,56Z" />
               </svg>
-              <span class="ggx-q-question">{q.question}</span>
+              <span class="ggx-q-question">
+                {/* **word** in the data marks the word to stress, as it does in llms.txt. */}
+                {q.question.split(/\*\*(.+?)\*\*/).map((part, i) => (i % 2 ? <strong>{part}</strong> : part))}
+              </span>
             </span>
             <span class="ggx-q-bottom">
               <span class="ggx-q-role">
@@ -141,6 +144,12 @@ const questions = homeQuestions as Question[];
     line-height: 2rem;
     letter-spacing: -0.01em;
     text-wrap: balance;
+  }
+  .ggx-q-question strong {
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
   }
 
   /* Plain half: who asks it and how GGX answers. */

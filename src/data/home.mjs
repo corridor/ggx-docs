@@ -94,7 +94,7 @@ export const homeQuestions = [] = [
   },
   {
     tone: "risk",
-    question: "Is the AI blocking policy violations?",
+    question: "Does the AI block what it’s **not** supposed to do?",
     role: "Risk and compliance",
     icon: "approve-check",
     answer: "Standardized evaluations, risk assessments and a defensible audit trail.",
