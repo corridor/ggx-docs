@@ -658,7 +658,7 @@ export default defineConfig({
             label: "LLM Judges",
             link: "/llm-judges/",
             icon: "approve-check",
-            items: [{ label: "Gallery", slug: "llm-judges" }],
+            items: [{ label: "LLM Judges", slug: "llm-judges" }],
           },
           {
             label: "FAQ",
