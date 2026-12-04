@@ -98,7 +98,9 @@ const sparkle =
     bar.addEventListener("focusin", () => void load(), { once: true });
 
     document.addEventListener("click", (event) => {
-      const trigger = (event.target as Element | null)?.closest<HTMLElement>("[data-ggx-chat-open]");
+      // <html> carries data-ggx-chat-open as the "panel is open" flag: skip it, or every click on
+      // the page (tab links, the More menu) would count as a trigger while the panel is open.
+      const trigger = (event.target as Element | null)?.closest<HTMLElement>(":not(html)[data-ggx-chat-open]");
       if (!trigger) return;
       event.preventDefault();
       trigger.closest("details")?.removeAttribute("open");

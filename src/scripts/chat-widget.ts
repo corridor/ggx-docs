@@ -406,7 +406,7 @@ export function initChatWidget(panel: HTMLElement): ChatApi | undefined {
       delete html.dataset.ggxChatOpen;
       if (panel.contains(document.activeElement)) returnFocus?.focus({ preventScroll: true });
     }
-    document.querySelectorAll("[data-ggx-chat-open]").forEach((el) => el.setAttribute("aria-expanded", String(open)));
+    document.querySelectorAll(":not(html)[data-ggx-chat-open]").forEach((el) => el.setAttribute("aria-expanded", String(open)));
     if (persist) writeUi({ isOpen: open });
   };
 
