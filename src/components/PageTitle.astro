@@ -24,7 +24,7 @@ const lead = isHome ? undefined : starlightRoute.entry.data.description;
     </HomeHero>
   ) : (
     <>
-      {section && section !== title && <p class="ggx-page-section">{section}</p>}
+      {section && <p class="ggx-page-section">{section}</p>}
       <div class="ggx-page-title-row">
         <h1 id={PAGE_TITLE_ID}>{title}</h1>
         <AiMenu markdownPath={markdownPath} />
