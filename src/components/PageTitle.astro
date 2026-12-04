@@ -1,6 +1,7 @@
 ---
 import AiMenu from "./AiMenu.astro";
 import HomeHero from "./HomeHero.astro";
+import AnchorCopy from "./AnchorCopy.astro";
 
 const { starlightRoute } = Astro.locals;
 const PAGE_TITLE_ID = "_top";
@@ -32,6 +33,8 @@ const lead = isHome ? undefined : starlightRoute.entry.data.description;
     </>
   )
 }
+
+<AnchorCopy />
 
 <script>
   const pagePath = window.location.pathname.endsWith("/")
