@@ -1,0 +1,424 @@
+# GGX Documentation
+
+> Documentation for GenGuardX, a Responsible AI governance platform for testing, approving, monitoring, and governing GenAI systems.
+
+## LLM resources
+
+- [Full documentation](./llms-full.txt): Complete docs content in one Markdown-oriented text file.
+- [Structured index](./llms.json): Machine-readable list of docs pages and Markdown URLs.
+
+## Overview
+
+- [GenGuardX (GGX)](https://docs.genguardx.ai/): GenGuardX is where enterprises test, approve, and monitor high-stakes GenAI: business confidence before launch, risk evidence at approval, visibility after.
+  - Markdown: https://docs.genguardx.ai/index.md
+- [Administration](https://docs.genguardx.ai/administration/): Manage users, teams, permissions, advanced settings, AI policy and the Risk Library in GGX Org Settings.
+  - Markdown: https://docs.genguardx.ai/administration/index.md
+- [AI Policy and Risk Library](https://docs.genguardx.ai/administration/ai-policy-and-risk-library/): Choose which frameworks and policies agents are assessed against, add your own AI policy PDF, and browse the Risk Library controls mapped to each requirement.
+  - Markdown: https://docs.genguardx.ai/administration/ai-policy-and-risk-library/index.md
+- [Branding, Account and Notifications](https://docs.genguardx.ai/administration/branding-and-notifications/): Set your organization's name and logo, manage your own GGX account and API key, read in-app notifications and use the Home page assignment view.
+  - Markdown: https://docs.genguardx.ai/administration/branding-and-notifications/index.md
+- [Organization Permissions](https://docs.genguardx.ai/administration/permissions/): What the four GGX organization permissions allow, how to assign them to users and teams, and how they relate to project roles.
+  - Markdown: https://docs.genguardx.ai/administration/permissions/index.md
+- [Advanced Settings](https://docs.genguardx.ai/administration/platform-settings/): Reference for Org Settings, Advanced Settings in GGX: governance, execution environment, security limits, user onboarding email, update checks and backups.
+  - Markdown: https://docs.genguardx.ai/administration/platform-settings/index.md
+- [Project Settings](https://docs.genguardx.ai/administration/project-settings/): Control who can open a project, override the organization's integrations for one project, and set project environment variables and the default job timeout.
+  - Markdown: https://docs.genguardx.ai/administration/project-settings/index.md
+- [Python packages](https://docs.genguardx.ai/administration/python-packages/): Add, update and remove the Python packages and package indexes that code in GGX runs with, for the whole organization or for one project.
+  - Markdown: https://docs.genguardx.ai/administration/python-packages/index.md
+- [System Health](https://docs.genguardx.ai/administration/system-health/): Read server load, disks, installed software, processes and the Python kernel pool in GGX System Health, and download a diagnostic bundle for support.
+  - Markdown: https://docs.genguardx.ai/administration/system-health/index.md
+- [Users and Teams](https://docs.genguardx.ai/administration/users-and-teams/): Create and invite GGX users, choose their user type, reset passwords, deactivate accounts, group people into teams and read a user's activity.
+  - Markdown: https://docs.genguardx.ai/administration/users-and-teams/index.md
+- [Corra AI](https://docs.genguardx.ai/corra/): Corra is the AI assistant built into GGX. See where it appears, what it can do, who can use it and which models and permissions it works with.
+  - Markdown: https://docs.genguardx.ai/corra/index.md
+- [Chat and activity](https://docs.genguardx.ai/corra/chat-and-activity/): Open Corra AI from the top bar, chat with it, and follow the runs and chats it keeps for you in the activity drawer.
+  - Markdown: https://docs.genguardx.ai/corra/chat-and-activity/index.md
+- [Corra MCP settings](https://docs.genguardx.ai/corra/corra-mcp/): Use the Corra MCP page in your account settings to connect an AI client such as Claude, ChatGPT, Cursor or VS Code to GGX.
+  - Markdown: https://docs.genguardx.ai/corra/corra-mcp/index.md
+- [Create a project](https://docs.genguardx.ai/corra/create-a-project/): Describe a project and let Corra build it with agents, prompts, documents and data. Organization administrators only; shown with the prototypes.
+  - Markdown: https://docs.genguardx.ai/corra/create-a-project/index.md
+- [Discuss issues and tweak results](https://docs.genguardx.ai/corra/discuss-and-tweak/): Find issues with Corra, discuss an issue or a portal's insights with it, and ask it to change a prompt analysis or a job figure.
+  - Markdown: https://docs.genguardx.ai/corra/discuss-and-tweak/index.md
+- [Fill a risk assessment](https://docs.genguardx.ai/corra/fill-risk-assessments/): Let Corra read the evidence about an agent and propose risks and mitigations for its risk assessment, then accept or reject each proposal.
+  - Markdown: https://docs.genguardx.ai/corra/fill-risk-assessments/index.md
+- [Generate portal tests](https://docs.genguardx.ai/corra/generate-portal-tests/): Let Corra plan and write test chats for a Feedback Portal, run them with an AI caller, and review the results as chats marked Needs review.
+  - Markdown: https://docs.genguardx.ai/corra/generate-portal-tests/index.md
+- [Write descriptions](https://docs.genguardx.ai/corra/write-descriptions/): Let Corra write, add detail to, improve or tweak the description of an agent, prompt, knowledge base, function, dataset, report or model.
+  - Markdown: https://docs.genguardx.ai/corra/write-descriptions/index.md
+- [Developers](https://docs.genguardx.ai/developers/): Work with GGX from code: the Python SDK, the ggx command, MCP for coding agents, and how GGX reads agent code from a Code Repo.
+  - Markdown: https://docs.genguardx.ai/developers/index.md
+- [How GGX reads agent code](https://docs.genguardx.ai/developers/code-repo-agents/): How GGX finds agents in a Code Repo, what it can and cannot read from the code, and why a detected value can be shown as not known.
+  - Markdown: https://docs.genguardx.ai/developers/code-repo-agents/index.md
+- [Python SDK reference](https://docs.genguardx.ai/developers/sdk/): Install the genguardx Python package, authenticate, and read GGX objects, datasets, simulations, feedback portals, monitoring and deployments from Python.
+  - Markdown: https://docs.genguardx.ai/developers/sdk/index.md
+- [How GGX is organized](https://docs.genguardx.ai/getting-started/): How GGX groups work into projects, how access is granted, and how the three lifecycle stages map to what you see in the app.
+  - Markdown: https://docs.genguardx.ai/getting-started/index.md
+- [Platform tour](https://docs.genguardx.ai/getting-started/platform-tour/): Every item in the GGX sidebar, what it is for, and the documentation page that covers it.
+  - Markdown: https://docs.genguardx.ai/getting-started/platform-tour/index.md
+- [Using the platform](https://docs.genguardx.ai/getting-started/using-the-platform/): Switch projects, search for objects, follow background jobs, open Corra AI, read notifications, use Home and Project Home, and start the Learning Hub.
+  - Markdown: https://docs.genguardx.ai/getting-started/using-the-platform/index.md
+- [Why GenGuardX](https://docs.genguardx.ai/getting-started/why-genguardx/): Why most GenAI pilots stall before production, and how GGX gives business and risk teams the evidence to approve them and keep them trustworthy.
+  - Markdown: https://docs.genguardx.ai/getting-started/why-genguardx/index.md
+
+## Register and Refine
+
+- [Generative AI Lifecycle Management](https://docs.genguardx.ai/register-and-refine/): Use GGX to manage the GenAI lifecycle from use case definition and data collection through agent development, evaluation, approval, and monitoring.
+  - Markdown: https://docs.genguardx.ai/register-and-refine/index.md
+- [Collaboration](https://docs.genguardx.ai/register-and-refine/collaboration/): How teams collaborate in GGX — sharing and requesting object access, role-based access management, external sync, groups, workspaces, and monitoring dashboards.
+  - Markdown: https://docs.genguardx.ai/register-and-refine/collaboration/index.md
+- [Agent Registration Guide](https://docs.genguardx.ai/register-and-refine/examples/intent-classification-pipeline-registration/pipeline/): Register an intent classification agent in GGX by connecting a model and prompt, configuring agent metadata, adding resources, and testing outputs.
+  - Markdown: https://docs.genguardx.ai/register-and-refine/examples/intent-classification-pipeline-registration/pipeline/index.md
+- [Prompt Registration Guide](https://docs.genguardx.ai/register-and-refine/examples/intent-classification-pipeline-registration/prompt/): Register an intent classification prompt in GGX by defining prompt metadata, template variables, structured instructions, examples, and test cases.
+  - Markdown: https://docs.genguardx.ai/register-and-refine/examples/intent-classification-pipeline-registration/prompt/index.md
+- [English-to-French Translation Agent Registration](https://docs.genguardx.ai/register-and-refine/examples/language-translation-pipeline-registration/pipeline/): Register an English-to-French translation agent in GGX using Gemini 2.0 Flash, custom translation logic, agent metadata, and usage tracking.
+  - Markdown: https://docs.genguardx.ai/register-and-refine/examples/language-translation-pipeline-registration/pipeline/index.md
+- [Model Registration: Gemini 2.0 Flash](https://docs.genguardx.ai/register-and-refine/examples/model/): Register Gemini 2.0 Flash in GGX with provider settings, input arguments, scoring logic, model metadata, and test examples.
+  - Markdown: https://docs.genguardx.ai/register-and-refine/examples/model/index.md
+- [Inventory Management](https://docs.genguardx.ai/register-and-refine/inventory-management/): Register, organize, govern, share, version, and monitor GGX data and GenAI assets including tables, models, prompts, RAGs, and end-to-end agents.
+  - Markdown: https://docs.genguardx.ai/register-and-refine/inventory-management/index.md
+- [Global Functions](https://docs.genguardx.ai/register-and-refine/inventory-management/global-functions/): A Global Function in GGX is reusable analytical logic, registered once and called across agents, RAGs, models, reports, and simulations.
+  - Markdown: https://docs.genguardx.ai/register-and-refine/inventory-management/global-functions/index.md
+- [Models](https://docs.genguardx.ai/register-and-refine/inventory-management/model-catalog/): How models work in GGX: API-based and Python-function models, provider integrations, registration, testing, and a worked example.
+  - Markdown: https://docs.genguardx.ai/register-and-refine/inventory-management/model-catalog/index.md
+- [Agents](https://docs.genguardx.ai/register-and-refine/inventory-management/pipelines/): A GGX agent composes Models, RAGs, Prompts, and Guardrails with orchestration logic. Covers agent types, anatomy, registration, and testing.
+  - Markdown: https://docs.genguardx.ai/register-and-refine/inventory-management/pipelines/index.md
+- [Prompts](https://docs.genguardx.ai/register-and-refine/inventory-management/prompts/): How prompts work in GGX: the template, input arguments, and creation logic of a registered prompt, plus registration, testing, and a worked example.
+  - Markdown: https://docs.genguardx.ai/register-and-refine/inventory-management/prompts/index.md
+- [RAGs (Retrieval-Augmented Generation)](https://docs.genguardx.ai/register-and-refine/inventory-management/rags/): How RAGs work in GGX — the knowledge source and retrieval logic that make up a registered RAG, how to register one, and what registering it unlocks.
+  - Markdown: https://docs.genguardx.ai/register-and-refine/inventory-management/rags/index.md
+- [Data Assets](https://docs.genguardx.ai/register-and-refine/inventory-management/table-registry/): Register datasets from warehouses, databases, cloud storage, uploads, and custom readers, then reuse them in GGX evaluations and quality checks.
+  - Markdown: https://docs.genguardx.ai/register-and-refine/inventory-management/table-registry/index.md
+- [Lineage Tracking](https://docs.genguardx.ai/register-and-refine/lineage-tracking/): Use GGX lineage tracking to visualize object dependencies, trace upstream and downstream impact, and see how registered assets are used.
+  - Markdown: https://docs.genguardx.ai/register-and-refine/lineage-tracking/index.md
+- [Project Templates](https://docs.genguardx.ai/register-and-refine/project-templates/): Start a GGX project from a ready-made template with agents, data, reports and a Code Repo, instead of an empty project.
+  - Markdown: https://docs.genguardx.ai/register-and-refine/project-templates/index.md
+- [Prompt Optimization](https://docs.genguardx.ai/register-and-refine/prompt-optimization/): GGX automates prompt optimization with Hill Climbing: it refines a prompt iteratively and keeps only changes that improve a fixed evaluation.
+  - Markdown: https://docs.genguardx.ai/register-and-refine/prompt-optimization/index.md
+- [GGX Sync](https://docs.genguardx.ai/register-and-refine/sync/): Use GGX Sync to declare, version, and synchronize prompts, models, RAGs, agents, global functions, and reports from Python code into GenGuardX.
+  - Markdown: https://docs.genguardx.ai/register-and-refine/sync/index.md
+- [Version Management](https://docs.genguardx.ai/register-and-refine/version-management/): How GGX versions objects — the Draft → Approved → Clone lifecycle, snapshot-based Change History, reverting to any point, and how versions propagate downstream.
+  - Markdown: https://docs.genguardx.ai/register-and-refine/version-management/index.md
+
+## Evaluate and Approve
+
+- [Evaluations and Approval](https://docs.genguardx.ai/evaluate-and-approve/): Evaluate GGX agents and components with automated jobs, human annotations, standardized reports, comparisons, and structured approval before release.
+  - Markdown: https://docs.genguardx.ai/evaluate-and-approve/index.md
+- [Approval Workflows](https://docs.genguardx.ai/evaluate-and-approve/approval-workflows/): Create GGX approval workflows with responsibilities, reviewers, review actions, comments, notifications, and audit trails for governed GenAI release decisions.
+  - Markdown: https://docs.genguardx.ai/evaluate-and-approve/approval-workflows/index.md
+- [Comparisons](https://docs.genguardx.ai/evaluate-and-approve/comparison/): Compare GGX objects against challengers using shared datasets, selected metrics, automated reports, and side-by-side results for model and agent evaluation.
+  - Markdown: https://docs.genguardx.ai/evaluate-and-approve/comparison/index.md
+- [Document Generation](https://docs.genguardx.ai/evaluate-and-approve/document-generation/): Generate governance and approval documentation from GGX evaluation results, metadata, reports, object details, and review evidence for downstream stakeholders.
+  - Markdown: https://docs.genguardx.ai/evaluate-and-approve/document-generation/index.md
+- [Feedback Portals](https://docs.genguardx.ai/evaluate-and-approve/feedback-portals/): Create GGX Feedback Portals where testers and domain experts chat with an agent, check its key decisions, answer closing questions, and track issues.
+  - Markdown: https://docs.genguardx.ai/evaluate-and-approve/feedback-portals/index.md
+- [Generate tests with Corra](https://docs.genguardx.ai/evaluate-and-approve/feedback-portals/test-generation/): Let Corra plan and run a set of tests for an agent in a GGX Feedback Portal, review the plan, follow the run, and retry the tests that fail.
+  - Markdown: https://docs.genguardx.ai/evaluate-and-approve/feedback-portals/test-generation/index.md
+- [Tester guide](https://docs.genguardx.ai/evaluate-and-approve/feedback-portals/tester-guide/): A step-by-step guide for business users and domain experts testing an agent in a GGX feedback portal: start a test, chat, rate answers and answer questions.
+  - Markdown: https://docs.genguardx.ai/evaluate-and-approve/feedback-portals/tester-guide/index.md
+- [Testing plan](https://docs.genguardx.ai/evaluate-and-approve/feedback-portals/testing-plan/): Plan the testing of a GGX Feedback Portal in four steps: what to cover, which personas chat, who tests which values, and when testing is due.
+  - Markdown: https://docs.genguardx.ai/evaluate-and-approve/feedback-portals/testing-plan/index.md
+- [Get feedback from an expert](https://docs.genguardx.ai/evaluate-and-approve/get-feedback-from-expert/): Send chats from a completed GGX agent job to a Feedback Portal so reviewers can read, rate and comment on them as test sessions.
+  - Markdown: https://docs.genguardx.ai/evaluate-and-approve/get-feedback-from-expert/index.md
+- [Human Integrated Testing](https://docs.genguardx.ai/evaluate-and-approve/human-testing/): Run human-integrated GGX tests where reviewers evaluate agent behavior, capture qualitative feedback, validate outcomes, and support approval decisions.
+  - Markdown: https://docs.genguardx.ai/evaluate-and-approve/human-testing/index.md
+- [Reporting](https://docs.genguardx.ai/evaluate-and-approve/reporting/): How reports are built in GGX — metadata, data schema, parameter schema, computation, and visualization — plus how to register, test, and reuse them.
+  - Markdown: https://docs.genguardx.ai/evaluate-and-approve/reporting/index.md
+- [Rerun reports and attempts](https://docs.genguardx.ai/evaluate-and-approve/rerun-reports/): Rerun one or all reports of a finished GGX job on the same output, switch between attempts, add figures to a finished job, and reuse an evaluation's output.
+  - Markdown: https://docs.genguardx.ai/evaluate-and-approve/rerun-reports/index.md
+- [Risk Assessment and Compliance](https://docs.genguardx.ai/evaluate-and-approve/risk-assessment/): Work through Summary, Identify and Measure for each agent version, record risks with severity and evidence, check framework coverage and sign off.
+  - Markdown: https://docs.genguardx.ai/evaluate-and-approve/risk-assessment/index.md
+- [Simulation](https://docs.genguardx.ai/evaluate-and-approve/simulation/): Run GGX simulation jobs on datasets to evaluate objects, generate reports, inspect metrics, validate evaluators, and compare results before approval.
+  - Markdown: https://docs.genguardx.ai/evaluate-and-approve/simulation/index.md
+
+## Deploy and Monitor
+
+- [Deployment and Monitoring](https://docs.genguardx.ai/deploy-and-monitor/): Deploy approved GGX agent artifacts to production and monitor reliability, performance, accuracy, alerts, and human annotation queues for live GenAI systems.
+  - Markdown: https://docs.genguardx.ai/deploy-and-monitor/index.md
+- [Ingesting Data into Annotation Queues](https://docs.genguardx.ai/deploy-and-monitor/annotation-queue-ingestion/): Pull production data into a GGX annotation queue from datasets, Datadog, Langfuse, Amazon S3 or custom code, with sampling, preprocessing and scheduled fetches.
+  - Markdown: https://docs.genguardx.ai/deploy-and-monitor/annotation-queue-ingestion/index.md
+- [Finding Issues in Annotation Queues](https://docs.genguardx.ai/deploy-and-monitor/annotation-queue-issues/): Let Corra read an annotation queue for recurring problems, or report them yourself, then triage each issue with evidence, an owner and a status.
+  - Markdown: https://docs.genguardx.ai/deploy-and-monitor/annotation-queue-issues/index.md
+- [Reports and Figures for Annotation Queues](https://docs.genguardx.ai/deploy-and-monitor/annotation-queue-reports/): Build reports of custom charts, tables and summaries from annotation queue data, and choose whether each figure stays live or keeps a snapshot.
+  - Markdown: https://docs.genguardx.ai/deploy-and-monitor/annotation-queue-reports/index.md
+- [Annotation Queues](https://docs.genguardx.ai/deploy-and-monitor/annotation-queues/): Use GGX Annotation Queues to bring human review into production monitoring, label live data, build ground truth, and turn feedback into auditable metrics.
+  - Markdown: https://docs.genguardx.ai/deploy-and-monitor/annotation-queues/index.md
+- [Deployment platforms](https://docs.genguardx.ai/deploy-and-monitor/deploy-platforms/): Choose where an approved agent can be deployed, turn platforms on or off for the organization or a project, and deploy to Databricks straight from GGX.
+  - Markdown: https://docs.genguardx.ai/deploy-and-monitor/deploy-platforms/index.md
+- [Deployment Jobs, Chats and Insights](https://docs.genguardx.ai/deploy-and-monitor/deployment-jobs/): Run a GGX deployment over a table of requests, schedule recurring runs with threshold alerts, review its chats, and chart its invocations with custom figures.
+  - Markdown: https://docs.genguardx.ai/deploy-and-monitor/deployment-jobs/index.md
+- [Request and Response Types and Custom Interfaces](https://docs.genguardx.ai/deploy-and-monitor/deployment-request-types/): Set the request and response types of a GGX deployment, choose the resources its code uses, and serve your own index.html interface from it.
+  - Markdown: https://docs.genguardx.ai/deploy-and-monitor/deployment-request-types/index.md
+- [CI/CD and Direct to Production](https://docs.genguardx.ai/deploy-and-monitor/direct-to-production/): Export approved GGX artifacts to production runtimes, APIs, containers, serverless services, or CI/CD systems without running GGX in production.
+  - Markdown: https://docs.genguardx.ai/deploy-and-monitor/direct-to-production/index.md
+- [Governance Oversight](https://docs.genguardx.ai/deploy-and-monitor/oversight/): Oversee a GGX project from Project Home: lifecycle stages, an evidence snapshot of testing, risk, approvals and production, recent activity and asset coverage.
+  - Markdown: https://docs.genguardx.ai/deploy-and-monitor/oversight/index.md
+- [Performance Tracking](https://docs.genguardx.ai/deploy-and-monitor/performance/): Track a production GGX agent with monitoring tasks: recurring jobs, metrics over time against thresholds, a calendar of runs, and per-run dashboards.
+  - Markdown: https://docs.genguardx.ai/deploy-and-monitor/performance/index.md
+- [GGX Monitoring Benchmarks](https://docs.genguardx.ai/technology/benchmarks/monitoring/): Benchmark GGX monitoring at scale across observability ingestion, heuristic triage, parallel LLM judges, automated routing, and targeted human review.
+  - Markdown: https://docs.genguardx.ai/technology/benchmarks/monitoring/index.md
+
+## Integrations
+
+- [GGX Integrations](https://docs.genguardx.ai/integrations/): Connect GGX with LLM providers, gateways, agent studios, judges, observability tools, data warehouses, issue trackers, SSO and deployment platforms.
+  - Markdown: https://docs.genguardx.ai/integrations/index.md
+- [Agent studios](https://docs.genguardx.ai/integrations/agent-studios/): Register agents built in Agentforce, Copilot Studio, Dialogflow CX, Amazon Lex, and other agent studios in GGX for testing and governance.
+  - Markdown: https://docs.genguardx.ai/integrations/agent-studios/index.md
+- [Agentforce (Salesforce)](https://docs.genguardx.ai/integrations/agent-studios/agentforce/): Connect Salesforce Agentforce to GGX to register autonomous Agentforce agents and test them with GGX simulations, judges, and reviews.
+  - Markdown: https://docs.genguardx.ai/integrations/agent-studios/agentforce/index.md
+- [Amazon Lex](https://docs.genguardx.ai/integrations/agent-studios/amazon-lex/): Connect Amazon Lex bots to GGX to register conversational agents and test them with GGX simulations, judges, and reviews.
+  - Markdown: https://docs.genguardx.ai/integrations/agent-studios/amazon-lex/index.md
+- [CustomGPT](https://docs.genguardx.ai/integrations/agent-studios/customgpt/): Connect CustomGPT to GGX to register CustomGPT agents and test them with GGX simulations, judges, and reviews.
+  - Markdown: https://docs.genguardx.ai/integrations/agent-studios/customgpt/index.md
+- [Dialogflow CX](https://docs.genguardx.ai/integrations/agent-studios/dialogflow-cx/): Connect Google Cloud Dialogflow CX to GGX to register conversational agents and test them with GGX simulations, judges, and reviews.
+  - Markdown: https://docs.genguardx.ai/integrations/agent-studios/dialogflow-cx/index.md
+- [GitHub Copilot](https://docs.genguardx.ai/integrations/agent-studios/github-copilot/): Connect GitHub Copilot to GGX to register Copilot chat as an agent and test it with GGX simulations, judges, and reviews.
+  - Markdown: https://docs.genguardx.ai/integrations/agent-studios/github-copilot/index.md
+- [Microsoft Copilot Studio](https://docs.genguardx.ai/integrations/agent-studios/microsoft-copilot-studio/): Connect Microsoft Copilot Studio to GGX to register low-code Copilot agents and test them with GGX simulations, judges, and reviews.
+  - Markdown: https://docs.genguardx.ai/integrations/agent-studios/microsoft-copilot-studio/index.md
+- [Vapi AI](https://docs.genguardx.ai/integrations/agent-studios/vapi-ai/): Connect Vapi to GGX to register Vapi assistants as chat agents and test them with GGX simulations, judges, and reviews.
+  - Markdown: https://docs.genguardx.ai/integrations/agent-studios/vapi-ai/index.md
+- [Vertex AI Agent Playbooks](https://docs.genguardx.ai/integrations/agent-studios/vertex-ai-agent-playbooks/): Connect Google Cloud Vertex AI Agent Playbooks to GGX to register playbook-based conversational agents for testing and governance.
+  - Markdown: https://docs.genguardx.ai/integrations/agent-studios/vertex-ai-agent-playbooks/index.md
+- [Custom agent builder](https://docs.genguardx.ai/integrations/custom-agent-builder/): Connect an agent studio GGX does not support by writing up to five short Python functions that list, call, describe, replace, and update its agents.
+  - Markdown: https://docs.genguardx.ai/integrations/custom-agent-builder/index.md
+- [Data Warehouses](https://docs.genguardx.ai/integrations/data-warehouses/): Connect governed warehouse data to GGX for AI evaluation datasets, retrieval sources, production monitoring evidence, and lifecycle governance.
+  - Markdown: https://docs.genguardx.ai/integrations/data-warehouses/index.md
+- [Data sources](https://docs.genguardx.ai/integrations/data-warehouses/data-sources/): Connect GGX to warehouses, databases and file storage, and install the optional Python driver each source needs before registering datasets.
+  - Markdown: https://docs.genguardx.ai/integrations/data-warehouses/data-sources/index.md
+- [Databricks](https://docs.genguardx.ai/integrations/data-warehouses/databricks-unity-catalog/): Connect Databricks to GGX with read-only access, configure service account permissions and authentication, and reuse tables or SQL queries as datasets.
+  - Markdown: https://docs.genguardx.ai/integrations/data-warehouses/databricks-unity-catalog/index.md
+- [Evaluation providers](https://docs.genguardx.ai/integrations/evaluation-providers/): Connect external evaluation and guardrail providers such as Cleanlab, MedBAR, and Guardrails AI to GGX.
+  - Markdown: https://docs.genguardx.ai/integrations/evaluation-providers/index.md
+- [Cleanlab](https://docs.genguardx.ai/integrations/evaluation-providers/cleanlab/): Connect Cleanlab with GGX to use external data quality and evaluation signals in model, RAG, agent, and dataset assessment workflows.
+  - Markdown: https://docs.genguardx.ai/integrations/evaluation-providers/cleanlab/index.md
+- [Guardrails AI](https://docs.genguardx.ai/integrations/evaluation-providers/guardrails-ai/): Connect Guardrails AI to GGX with an API key to apply input and output guardrails that harden LLM applications.
+  - Markdown: https://docs.genguardx.ai/integrations/evaluation-providers/guardrails-ai/index.md
+- [MedBAR](https://docs.genguardx.ai/integrations/evaluation-providers/medbar/): Connect MedBAR to GGX with an API key to use its question plans and medical evaluations as external evaluation signals.
+  - Markdown: https://docs.genguardx.ai/integrations/evaluation-providers/medbar/index.md
+- [Perspective API](https://docs.genguardx.ai/integrations/evaluation-providers/perspective-api/): Connect Perspective API to GGX with an API key for reporting and evaluations.
+  - Markdown: https://docs.genguardx.ai/integrations/evaluation-providers/perspective-api/index.md
+- [GRC tools](https://docs.genguardx.ai/integrations/grc-tools/): Connect Vanta, Drata, Secureframe, Credo AI, OneTrust, ServiceNow IRM, Archer, or IBM watsonx.governance as your organization's compliance system of record.
+  - Markdown: https://docs.genguardx.ai/integrations/grc-tools/index.md
+- [IDE providers](https://docs.genguardx.ai/integrations/ide/): Open JupyterHub, Google Colab, Visual Studio Code or GitHub Codespaces from GGX, and see which of them you configure yourself.
+  - Markdown: https://docs.genguardx.ai/integrations/ide/index.md
+- [GitHub Codespaces](https://docs.genguardx.ai/integrations/ide/github-codespaces/): Open GitHub Codespaces from GGX once the GGX Team has set the integration up for your organization.
+  - Markdown: https://docs.genguardx.ai/integrations/ide/github-codespaces/index.md
+- [Google Colab](https://docs.genguardx.ai/integrations/ide/google-colab/): Open Google Colab notebooks from GGX once the GGX Team has set the integration up for your organization.
+  - Markdown: https://docs.genguardx.ai/integrations/ide/google-colab/index.md
+- [JupyterHub](https://docs.genguardx.ai/integrations/ide/jupyterhub/): Connect your JupyterHub to GGX so users can open managed Jupyter notebooks from the platform.
+  - Markdown: https://docs.genguardx.ai/integrations/ide/jupyterhub/index.md
+- [Visual Studio Code](https://docs.genguardx.ai/integrations/ide/visual-studio-code/): Open a browser-based Visual Studio Code environment from GGX once the GGX Team has set it up for your organization.
+  - Markdown: https://docs.genguardx.ai/integrations/ide/visual-studio-code/index.md
+- [Issue channels](https://docs.genguardx.ai/integrations/issue-channels/): Post each new GGX issue into a Slack or Microsoft Teams channel and keep its comments, status changes, and linked tickets in the same thread.
+  - Markdown: https://docs.genguardx.ai/integrations/issue-channels/index.md
+- [Microsoft Teams](https://docs.genguardx.ai/integrations/issue-channels/microsoft-teams/): Post each new GGX issue into a Microsoft Teams channel through an Azure Bot, and keep comments, status changes, and linked tickets in the same thread.
+  - Markdown: https://docs.genguardx.ai/integrations/issue-channels/microsoft-teams/index.md
+- [Slack](https://docs.genguardx.ai/integrations/issue-channels/slack/): Post each new GGX issue into a Slack channel with a bot token, and keep comments, status changes, and linked tickets in the same thread.
+  - Markdown: https://docs.genguardx.ai/integrations/issue-channels/slack/index.md
+- [Issue trackers](https://docs.genguardx.ai/integrations/issue-trackers/): Create and link tickets in Jira Cloud, GitHub, GitLab, Linear, Azure Boards, ServiceNow, Notion, and others from issues found in GGX.
+  - Markdown: https://docs.genguardx.ai/integrations/issue-trackers/index.md
+- [Aha!](https://docs.genguardx.ai/integrations/issue-trackers/aha/): Create and link Aha! ideas from GGX issues and keep their status in sync, with a personal API key per person.
+  - Markdown: https://docs.genguardx.ai/integrations/issue-trackers/aha/index.md
+- [Asana](https://docs.genguardx.ai/integrations/issue-trackers/asana/): Create and link Asana tasks from GGX issues and keep their status in sync, with each person signing in to Asana or using a personal access token.
+  - Markdown: https://docs.genguardx.ai/integrations/issue-trackers/asana/index.md
+- [Azure Boards](https://docs.genguardx.ai/integrations/issue-trackers/azure-boards/): Create and link Azure Boards work items from GGX issues and keep their status in sync, with a personal access token per person.
+  - Markdown: https://docs.genguardx.ai/integrations/issue-trackers/azure-boards/index.md
+- [Basecamp](https://docs.genguardx.ai/integrations/issue-trackers/basecamp/): Create and link Basecamp to-dos from GGX issues, with each person signing in to their Basecamp 3 or Basecamp 4 account.
+  - Markdown: https://docs.genguardx.ai/integrations/issue-trackers/basecamp/index.md
+- [ClickUp](https://docs.genguardx.ai/integrations/issue-trackers/clickup/): Create and link ClickUp tasks from GGX issues and keep their status in sync, with each person signing in to ClickUp or using a personal API token.
+  - Markdown: https://docs.genguardx.ai/integrations/issue-trackers/clickup/index.md
+- [GitHub Issues](https://docs.genguardx.ai/integrations/issue-trackers/github-issues/): Create and link GitHub issues from GGX issues and keep their status in sync, using the GitHub connection you already use for Code Repos.
+  - Markdown: https://docs.genguardx.ai/integrations/issue-trackers/github-issues/index.md
+- [GitLab Issues](https://docs.genguardx.ai/integrations/issue-trackers/gitlab-issues/): Create and link GitLab issues from GGX issues on gitlab.com or a self-managed server, with each person signing in to GitLab or using a personal access token.
+  - Markdown: https://docs.genguardx.ai/integrations/issue-trackers/gitlab-issues/index.md
+- [Perforce Helix ALM](https://docs.genguardx.ai/integrations/issue-trackers/helix-alm/): Create and link Perforce Helix ALM issues from GGX issues on your own server, with a Helix ALM API key per person.
+  - Markdown: https://docs.genguardx.ai/integrations/issue-trackers/helix-alm/index.md
+- [Hive](https://docs.genguardx.ai/integrations/issue-trackers/hive/): Create and link Hive actions from GGX issues and keep their status in sync, with a personal API key an administrator allows.
+  - Markdown: https://docs.genguardx.ai/integrations/issue-trackers/hive/index.md
+- [Jira Cloud](https://docs.genguardx.ai/integrations/issue-trackers/jira-cloud/): Create and link Jira Cloud tickets from GGX issues and keep their status in sync, with each person signing in with their Atlassian account.
+  - Markdown: https://docs.genguardx.ai/integrations/issue-trackers/jira-cloud/index.md
+- [Linear](https://docs.genguardx.ai/integrations/issue-trackers/linear/): Create and link Linear issues from GGX issues and keep their status in sync, with each person signing in to Linear or using a personal API key.
+  - Markdown: https://docs.genguardx.ai/integrations/issue-trackers/linear/index.md
+- [monday dev](https://docs.genguardx.ai/integrations/issue-trackers/monday-dev/): Create and link monday.com items on a monday dev board from GGX issues, with each person signing in to monday or using a personal API token.
+  - Markdown: https://docs.genguardx.ai/integrations/issue-trackers/monday-dev/index.md
+- [Notion](https://docs.genguardx.ai/integrations/issue-trackers/notion/): Create and link Notion pages from GGX issues as rows of a database, with one integration token saved by an administrator.
+  - Markdown: https://docs.genguardx.ai/integrations/issue-trackers/notion/index.md
+- [ProdPad](https://docs.genguardx.ai/integrations/issue-trackers/prodpad/): Create and link ProdPad ideas from GGX issues and keep their status in sync, with a personal API key an administrator allows.
+  - Markdown: https://docs.genguardx.ai/integrations/issue-trackers/prodpad/index.md
+- [ProductPlan](https://docs.genguardx.ai/integrations/issue-trackers/productplan/): Send GGX issues to ProductPlan as Discovery ideas, with a personal API token an administrator allows.
+  - Markdown: https://docs.genguardx.ai/integrations/issue-trackers/productplan/index.md
+- [Rally](https://docs.genguardx.ai/integrations/issue-trackers/rally/): Create and link Rally defects, user stories, and tasks from GGX issues and keep their state in sync, with a personal API key an administrator allows.
+  - Markdown: https://docs.genguardx.ai/integrations/issue-trackers/rally/index.md
+- [ServiceNow](https://docs.genguardx.ai/integrations/issue-trackers/servicenow/): Create and link ServiceNow incidents and other table records from GGX issues, with each person signing in to your ServiceNow instance.
+  - Markdown: https://docs.genguardx.ai/integrations/issue-trackers/servicenow/index.md
+- [Smartsheet](https://docs.genguardx.ai/integrations/issue-trackers/smartsheet/): Create and link Smartsheet rows from GGX issues, using one service account access token saved by an administrator.
+  - Markdown: https://docs.genguardx.ai/integrations/issue-trackers/smartsheet/index.md
+- [Trello](https://docs.genguardx.ai/integrations/issue-trackers/trello/): Create and link Trello cards from GGX issues, with a Power-Up API key saved once by an administrator and a Trello token per person.
+  - Markdown: https://docs.genguardx.ai/integrations/issue-trackers/trello/index.md
+- [Zoho Sprints](https://docs.genguardx.ai/integrations/issue-trackers/zoho-sprints/): Create and link Zoho Sprints items in a project backlog from GGX issues, with each person signing in to their Zoho account.
+  - Markdown: https://docs.genguardx.ai/integrations/issue-trackers/zoho-sprints/index.md
+- [LLM Gateways](https://docs.genguardx.ai/integrations/llm-gateways/): Use LLM gateways with GGX by registering gateway-backed models under Data & AI Assets → Models and routing requests to any LLM the gateway can access.
+  - Markdown: https://docs.genguardx.ai/integrations/llm-gateways/index.md
+- [Apache APISIX Gateway](https://docs.genguardx.ai/integrations/llm-gateways/apache-apisix/): Register Apache APISIX as a GGX Model and route GGX requests through the AI plugins of your APISIX gateway.
+  - Markdown: https://docs.genguardx.ai/integrations/llm-gateways/apache-apisix/index.md
+- [Azure API Management](https://docs.genguardx.ai/integrations/llm-gateways/azure-api-management/): Connect Azure API Management to GGX with its base URL and credentials and route model calls through it.
+  - Markdown: https://docs.genguardx.ai/integrations/llm-gateways/azure-api-management/index.md
+- [Cloudflare AI Gateway](https://docs.genguardx.ai/integrations/llm-gateways/cloudflare-ai-gateway/): Register Cloudflare AI Gateway as a GGX Model and route GGX requests to providers available through your Cloudflare gateway.
+  - Markdown: https://docs.genguardx.ai/integrations/llm-gateways/cloudflare-ai-gateway/index.md
+- [Databricks AI Gateway](https://docs.genguardx.ai/integrations/llm-gateways/databricks-ai-gateway/): Compare Databricks Unity AI Gateway with GGX for GenAI governance, automated compliance testing, approval evidence, production monitoring, and risk management.
+  - Markdown: https://docs.genguardx.ai/integrations/llm-gateways/databricks-ai-gateway/index.md
+- [Envoy AI Gateway (Agent Router)](https://docs.genguardx.ai/integrations/llm-gateways/envoy-ai-gateway/): Connect Envoy AI Gateway (Agent Router) to GGX with its base URL and credentials and route model calls through it.
+  - Markdown: https://docs.genguardx.ai/integrations/llm-gateways/envoy-ai-gateway/index.md
+- [GitHub Models](https://docs.genguardx.ai/integrations/llm-gateways/github-models/): Connect GitHub Models to GGX with an API key and route model calls through it.
+  - Markdown: https://docs.genguardx.ai/integrations/llm-gateways/github-models/index.md
+- [Gloo AI Gateway](https://docs.genguardx.ai/integrations/llm-gateways/gloo-ai-gateway/): Connect Gloo AI Gateway to GGX with its base URL and credentials and route model calls through it.
+  - Markdown: https://docs.genguardx.ai/integrations/llm-gateways/gloo-ai-gateway/index.md
+- [Helicone AI Gateway](https://docs.genguardx.ai/integrations/llm-gateways/helicone-ai-gateway/): Connect Helicone AI Gateway to GGX with an API key and route model calls through it.
+  - Markdown: https://docs.genguardx.ai/integrations/llm-gateways/helicone-ai-gateway/index.md
+- [Kong AI Gateway](https://docs.genguardx.ai/integrations/llm-gateways/kong-ai-gateway/): Connect Kong AI Gateway to GGX with its base URL and credentials and route model calls through it.
+  - Markdown: https://docs.genguardx.ai/integrations/llm-gateways/kong-ai-gateway/index.md
+- [LiteLLM Gateway](https://docs.genguardx.ai/integrations/llm-gateways/litellm/): Register LiteLLM as a GGX Model and route GGX requests to any LLM provider configured behind LiteLLM.
+  - Markdown: https://docs.genguardx.ai/integrations/llm-gateways/litellm/index.md
+- [NVIDIA NIM](https://docs.genguardx.ai/integrations/llm-gateways/nvidia-nim/): Connect NVIDIA NIM to GGX with an API key and route model calls through it.
+  - Markdown: https://docs.genguardx.ai/integrations/llm-gateways/nvidia-nim/index.md
+- [OpenRouter Gateway](https://docs.genguardx.ai/integrations/llm-gateways/openrouter/): Register OpenRouter as a GGX Model and route GGX requests to OpenRouter-supported models through a unified API.
+  - Markdown: https://docs.genguardx.ai/integrations/llm-gateways/openrouter/index.md
+- [Portkey Gateway](https://docs.genguardx.ai/integrations/llm-gateways/portkey/): Register Portkey as a GGX Model and use Portkey provider routing with GGX evaluations, agents, approvals, and monitoring.
+  - Markdown: https://docs.genguardx.ai/integrations/llm-gateways/portkey/index.md
+- [TrueFoundry AI Gateway](https://docs.genguardx.ai/integrations/llm-gateways/truefoundry-ai-gateway/): Connect TrueFoundry AI Gateway to GGX with an API key and route model calls through it.
+  - Markdown: https://docs.genguardx.ai/integrations/llm-gateways/truefoundry-ai-gateway/index.md
+- [Vercel AI Gateway](https://docs.genguardx.ai/integrations/llm-gateways/vercel-ai-gateway/): Connect Vercel AI Gateway to GGX with an API key and route model calls through it.
+  - Markdown: https://docs.genguardx.ai/integrations/llm-gateways/vercel-ai-gateway/index.md
+- [Setting up Integrations](https://docs.genguardx.ai/integrations/llm-providers/): Configure LLM provider integrations in GGX by adding API keys, testing connections, and exposing secure environment variables to model code.
+  - Markdown: https://docs.genguardx.ai/integrations/llm-providers/index.md
+- [Anthropic Integration](https://docs.genguardx.ai/integrations/llm-providers/anthropic/): Configure Anthropic in GGX and register Claude-backed models with provider credentials, model arguments, scoring logic, and governed model metadata.
+  - Markdown: https://docs.genguardx.ai/integrations/llm-providers/anthropic/index.md
+- [AWS Bedrock Integration](https://docs.genguardx.ai/integrations/llm-providers/aws-bedrock/): Configure AWS Bedrock in GGX and register Bedrock-backed foundation models with AWS credentials, provider settings, model arguments, and scoring logic.
+  - Markdown: https://docs.genguardx.ai/integrations/llm-providers/aws-bedrock/index.md
+- [Azure AI Integration](https://docs.genguardx.ai/integrations/llm-providers/azureai/): Configure Azure AI in GGX and register Azure-hosted OpenAI models with API credentials, model provider settings, arguments, and scoring logic.
+  - Markdown: https://docs.genguardx.ai/integrations/llm-providers/azureai/index.md
+- [Cohere](https://docs.genguardx.ai/integrations/llm-providers/cohere/): Connect Cohere to GGX with an API key and use its models in prompts, agents, and evaluations.
+  - Markdown: https://docs.genguardx.ai/integrations/llm-providers/cohere/index.md
+- [Deepseek](https://docs.genguardx.ai/integrations/llm-providers/deepseek/): Connect Deepseek to GGX with an API key and use its models in prompts, agents, and evaluations.
+  - Markdown: https://docs.genguardx.ai/integrations/llm-providers/deepseek/index.md
+- [Fireworks AI](https://docs.genguardx.ai/integrations/llm-providers/fireworks-ai/): Connect Fireworks AI to GGX with an API key and use its models in prompts, agents, and evaluations.
+  - Markdown: https://docs.genguardx.ai/integrations/llm-providers/fireworks-ai/index.md
+- [Google Cloud Vertex AI Integration](https://docs.genguardx.ai/integrations/llm-providers/gcp-vertexai/): Configure Google Vertex AI in GGX with an API key and register Gemini models with provider settings, input arguments, and scoring logic.
+  - Markdown: https://docs.genguardx.ai/integrations/llm-providers/gcp-vertexai/index.md
+- [Groq](https://docs.genguardx.ai/integrations/llm-providers/groq/): Connect Groq to GGX with an API key and use its models in prompts, agents, and evaluations.
+  - Markdown: https://docs.genguardx.ai/integrations/llm-providers/groq/index.md
+- [Hugging Face Integration](https://docs.genguardx.ai/integrations/llm-providers/huggingface/): Register Hugging Face models in GGX using Hub models, optional tokens, model metadata, input arguments, and custom Python scoring logic.
+  - Markdown: https://docs.genguardx.ai/integrations/llm-providers/huggingface/index.md
+- [LM Studio](https://docs.genguardx.ai/integrations/llm-providers/lm-studio/): Connect LM Studio to GGX with a server address and optional API key and use its models in prompts, agents, and evaluations.
+  - Markdown: https://docs.genguardx.ai/integrations/llm-providers/lm-studio/index.md
+- [Meta (Llama)](https://docs.genguardx.ai/integrations/llm-providers/meta-llama/): Connect Meta's Llama API to GGX with an API key so Llama models can be used as an LLM provider.
+  - Markdown: https://docs.genguardx.ai/integrations/llm-providers/meta-llama/index.md
+- [Mistral AI](https://docs.genguardx.ai/integrations/llm-providers/mistral-ai/): Connect Mistral AI to GGX with an API key and use its models in prompts, agents, and evaluations.
+  - Markdown: https://docs.genguardx.ai/integrations/llm-providers/mistral-ai/index.md
+- [Ollama](https://docs.genguardx.ai/integrations/llm-providers/ollama/): Connect Ollama to GGX with a server address and optional API key and use its models in prompts, agents, and evaluations.
+  - Markdown: https://docs.genguardx.ai/integrations/llm-providers/ollama/index.md
+- [OpenAI Integration](https://docs.genguardx.ai/integrations/llm-providers/openai/): Configure OpenAI in GGX and register OpenAI-backed models with API credentials, model settings, arguments, and governed scoring logic.
+  - Markdown: https://docs.genguardx.ai/integrations/llm-providers/openai/index.md
+- [Together AI](https://docs.genguardx.ai/integrations/llm-providers/together-ai/): Connect Together AI to GGX with an API key and use its models in prompts, agents, and evaluations.
+  - Markdown: https://docs.genguardx.ai/integrations/llm-providers/together-ai/index.md
+- [TypeSafe AI](https://docs.genguardx.ai/integrations/llm-providers/typesafe-ai/): Connect TypeSafe AI to GGX with an API key so it can be used as an LLM provider.
+  - Markdown: https://docs.genguardx.ai/integrations/llm-providers/typesafe-ai/index.md
+- [vLLM](https://docs.genguardx.ai/integrations/llm-providers/vllm/): Connect vLLM to GGX with a server address and optional API key and use its models in prompts, agents, and evaluations.
+  - Markdown: https://docs.genguardx.ai/integrations/llm-providers/vllm/index.md
+- [xAI](https://docs.genguardx.ai/integrations/llm-providers/xai/): Connect xAI to GGX with an API key and use its models in prompts, agents, and evaluations.
+  - Markdown: https://docs.genguardx.ai/integrations/llm-providers/xai/index.md
+- [Connect GGX with MCP](https://docs.genguardx.ai/integrations/mcp/): Connect a GGX instance to coding agents such as Claude, Codex, Cursor and VS Code through MCP, and see the tools GGX exposes.
+  - Markdown: https://docs.genguardx.ai/integrations/mcp/index.md
+- [Observability](https://docs.genguardx.ai/integrations/observability/): Bring production traces into GGX annotation queues from Datadog, Langfuse or a custom source, and connect Weights & Biases and Fiddler AI.
+  - Markdown: https://docs.genguardx.ai/integrations/observability/index.md
+- [Datadog](https://docs.genguardx.ai/integrations/observability/datadog/): Use Datadog LLM Observability spans as an annotation queue ingestion source in GGX, so production traces can be reviewed by people.
+  - Markdown: https://docs.genguardx.ai/integrations/observability/datadog/index.md
+- [Fiddler AI](https://docs.genguardx.ai/integrations/observability/fiddler-ai/): Connect Fiddler AI to GGX with an API key for model observability to monitor, explain, and improve AI systems.
+  - Markdown: https://docs.genguardx.ai/integrations/observability/fiddler-ai/index.md
+- [Langfuse](https://docs.genguardx.ai/integrations/observability/langfuse/): Use Langfuse observations as an annotation queue ingestion source in GGX, so production traces can be reviewed by people.
+  - Markdown: https://docs.genguardx.ai/integrations/observability/langfuse/index.md
+- [Weights & Biases](https://docs.genguardx.ai/integrations/observability/weights-and-biases/): Connect Weights & Biases to GGX with an API key for experiment tracking, monitoring, and observability of AI workloads.
+  - Markdown: https://docs.genguardx.ai/integrations/observability/weights-and-biases/index.md
+- [Source control](https://docs.genguardx.ai/integrations/source-control/): Connect GitHub, GitHub Enterprise Server, GitLab, Bitbucket Cloud or any Git server so projects can clone, sync, and push code repositories.
+  - Markdown: https://docs.genguardx.ai/integrations/source-control/index.md
+- [Bitbucket](https://docs.genguardx.ai/integrations/source-control/bitbucket/): Connect Bitbucket Cloud so projects can clone, sync, and push Code Repos from your workspaces.
+  - Markdown: https://docs.genguardx.ai/integrations/source-control/bitbucket/index.md
+- [Other Git server](https://docs.genguardx.ai/integrations/source-control/git-server/): Clone, sync, and push Code Repos from any Git server over HTTPS or SSH, such as Gitea, Gerrit, or an in-house server.
+  - Markdown: https://docs.genguardx.ai/integrations/source-control/git-server/index.md
+- [GitHub Enterprise Server](https://docs.genguardx.ai/integrations/source-control/github-enterprise-server/): Connect a GitHub Enterprise Server your organization runs so projects can clone, sync, and push Code Repos from it.
+  - Markdown: https://docs.genguardx.ai/integrations/source-control/github-enterprise-server/index.md
+- [GitHub](https://docs.genguardx.ai/integrations/source-control/github/): Connect GitHub accounts to GGX to clone, sync, and push the code repositories of a project, and to create GitHub issues from GGX issues.
+  - Markdown: https://docs.genguardx.ai/integrations/source-control/github/index.md
+- [GitLab](https://docs.genguardx.ai/integrations/source-control/gitlab/): Connect gitlab.com or a self-managed GitLab so projects can clone, sync, and push Code Repos, and create GitLab issues from GGX.
+  - Markdown: https://docs.genguardx.ai/integrations/source-control/gitlab/index.md
+- [Single Sign-On (SAML)](https://docs.genguardx.ai/integrations/sso/): Let users sign in to GGX with your identity provider over SAML, and see which fields the Configure SSO dialog asks for.
+  - Markdown: https://docs.genguardx.ai/integrations/sso/index.md
+- [Auth0 by Okta](https://docs.genguardx.ai/integrations/sso/auth0/): Connect Auth0 by Okta as the SAML identity provider so users sign in to GGX with their Auth0 accounts.
+  - Markdown: https://docs.genguardx.ai/integrations/sso/auth0/index.md
+- [Google Workspace](https://docs.genguardx.ai/integrations/sso/google-workspace/): Connect Google Workspace as the SAML identity provider so users sign in to GGX with their Google accounts.
+  - Markdown: https://docs.genguardx.ai/integrations/sso/google-workspace/index.md
+- [Microsoft Entra ID](https://docs.genguardx.ai/integrations/sso/microsoft-entra-id/): Connect Microsoft Entra ID as the SAML identity provider so users sign in to GGX with their Microsoft accounts.
+  - Markdown: https://docs.genguardx.ai/integrations/sso/microsoft-entra-id/index.md
+- [OneLogin](https://docs.genguardx.ai/integrations/sso/onelogin/): Connect OneLogin as the SAML identity provider so users sign in to GGX with their OneLogin accounts.
+  - Markdown: https://docs.genguardx.ai/integrations/sso/onelogin/index.md
+- [Voice providers](https://docs.genguardx.ai/integrations/voice-providers/): Connect voice AI providers such as Deepgram to GGX with an API key for speech-to-text, text-to-speech and voice agent capabilities.
+  - Markdown: https://docs.genguardx.ai/integrations/voice-providers/index.md
+- [Deepgram](https://docs.genguardx.ai/integrations/voice-providers/deepgram/): Connect Deepgram to GGX with an API key to use its speech-to-text, text-to-speech, and voice agent APIs.
+  - Markdown: https://docs.genguardx.ai/integrations/voice-providers/deepgram/index.md
+
+## Self-Hosting
+
+- [Self-Hosted GGX](https://docs.genguardx.ai/technology/self-hosting/): Install, configure, scale, back up, harden, and operate self-hosted GGX instances across Kubernetes, Terraform, cloud, Docker, and manual deployment options.
+  - Markdown: https://docs.genguardx.ai/technology/self-hosting/index.md
+- [CI/CD Integrations](https://docs.genguardx.ai/technology/self-hosting/configurations/approvals/): Integrate GGX approval workflows with external CI/CD and review systems by implementing custom approval handlers and exchanging review actions through APIs.
+  - Markdown: https://docs.genguardx.ai/technology/self-hosting/configurations/approvals/index.md
+- [Common Configs](https://docs.genguardx.ai/technology/self-hosting/configurations/common-configs/): Configure common self-hosted GGX settings for application services, API behavior, storage, authentication, workers, notebooks, and logging.
+  - Markdown: https://docs.genguardx.ai/technology/self-hosting/configurations/common-configs/index.md
+- [Metadata: Database Setup](https://docs.genguardx.ai/technology/self-hosting/configurations/database/): Configure GGX metadata database connections for PostgreSQL, Oracle, and SQL Server, including self-hosted settings, migrations, and requirements.
+  - Markdown: https://docs.genguardx.ai/technology/self-hosting/configurations/database/index.md
+- [Output Data Location](https://docs.genguardx.ai/technology/self-hosting/configurations/datalake/): Configure OUTPUT_DATA_LOCATION so self-hosted GGX writes job results as Parquet files to a local folder or a mounted shared location.
+  - Markdown: https://docs.genguardx.ai/technology/self-hosting/configurations/datalake/index.md
+- [Email Notifications](https://docs.genguardx.ai/technology/self-hosting/configurations/notifications/): Configure email notification settings for self-hosted GGX so approvals, alerts, reviews, and system events can reach the right users.
+  - Markdown: https://docs.genguardx.ai/technology/self-hosting/configurations/notifications/index.md
+- [Additional Libraries](https://docs.genguardx.ai/technology/self-hosting/configurations/packages/): Install and manage additional Python libraries for self-hosted GGX components, notebooks, workers, and analytical workloads.
+  - Markdown: https://docs.genguardx.ai/technology/self-hosting/configurations/packages/index.md
+- [Process Management](https://docs.genguardx.ai/technology/self-hosting/configurations/process-management/): Run self-hosted GGX services and the kernel worker under systemd or Supervisor, and configure the kernel runtime, its environments, limits, and variables.
+  - Markdown: https://docs.genguardx.ai/technology/self-hosting/configurations/process-management/index.md
+- [SAML Single Sign-On](https://docs.genguardx.ai/technology/self-hosting/configurations/saml/): Configure SAML single sign-on for self-hosted GGX with enterprise identity providers, authentication settings, and user access requirements.
+  - Markdown: https://docs.genguardx.ai/technology/self-hosting/configurations/saml/index.md
+- [Web Server Setup](https://docs.genguardx.ai/technology/self-hosting/configurations/web-servers/): Configure Nginx, Apache, or other reverse proxies for self-hosted GGX, including routing, TLS, timeouts, compression, and application endpoints.
+  - Markdown: https://docs.genguardx.ai/technology/self-hosting/configurations/web-servers/index.md
+- [Hardening - Security](https://docs.genguardx.ai/technology/self-hosting/hardening/): Harden self-hosted GGX deployments with security controls for network access, secrets, authentication, infrastructure, data storage, and operational practices.
+  - Markdown: https://docs.genguardx.ai/technology/self-hosting/hardening/index.md
+- [Deploy GGX on AWS](https://docs.genguardx.ai/technology/self-hosting/installation/aws/): Deploy self-hosted GGX on AWS using ECS Fargate, EFS, load balancers, networking, IAM, database services, and container registry configuration.
+  - Markdown: https://docs.genguardx.ai/technology/self-hosting/installation/aws/index.md
+- [Deploy GGX on Azure](https://docs.genguardx.ai/technology/self-hosting/installation/azure/): Deploy self-hosted GGX on Azure with Container Apps, Azure Files, managed networking, managed-identity database login, a container registry, and Terraform.
+  - Markdown: https://docs.genguardx.ai/technology/self-hosting/installation/azure/index.md
+- [Docker-Based GGX Deployment](https://docs.genguardx.ai/technology/self-hosting/installation/docker-based/): Run self-hosted GGX with Docker for local, staging, or controlled environments using containers, volumes, configuration, and service orchestration.
+  - Markdown: https://docs.genguardx.ai/technology/self-hosting/installation/docker-based/index.md
+- [Deploy GGX on Google Cloud](https://docs.genguardx.ai/technology/self-hosting/installation/gcp/): Deploy self-hosted GGX on Google Cloud using Cloud Run, GKE, Cloud SQL, Cloud Storage, networking, service accounts, and Terraform modules.
+  - Markdown: https://docs.genguardx.ai/technology/self-hosting/installation/gcp/index.md
+- [Deploy GGX on Kubernetes](https://docs.genguardx.ai/technology/self-hosting/installation/kubernetes/): Deploy self-hosted GGX on Kubernetes using Kustomize manifests, namespaces, persistent volumes, ingress, secrets, and provider-specific cluster settings.
+  - Markdown: https://docs.genguardx.ai/technology/self-hosting/installation/kubernetes/index.md
+- [Manual GGX Installation](https://docs.genguardx.ai/technology/self-hosting/installation/manual/): Install self-hosted GGX manually on VMs, bare metal, or cloud instances with direct control over services, databases, storage, and web servers.
+  - Markdown: https://docs.genguardx.ai/technology/self-hosting/installation/manual/index.md
+- [Minimum Requirements](https://docs.genguardx.ai/technology/self-hosting/installation/minimum-requirements/): Review the minimum CPU, memory, storage, database, kernel worker, Python, web server, and process management requirements for self-hosted GGX components.
+  - Markdown: https://docs.genguardx.ai/technology/self-hosting/installation/minimum-requirements/index.md
+- [Deploy GGX with Terraform](https://docs.genguardx.ai/technology/self-hosting/installation/terraform/): Provision self-hosted GGX infrastructure as code with Terraform modules for AWS, Azure, and Google Cloud managed container deployments.
+  - Markdown: https://docs.genguardx.ai/technology/self-hosting/installation/terraform/index.md
+- [Backups & Restore](https://docs.genguardx.ai/technology/self-hosting/scaling/backups/): Back up and restore self-hosted GGX metadata databases, file management storage, data lake outputs, settings, and component configuration files.
+  - Markdown: https://docs.genguardx.ai/technology/self-hosting/scaling/backups/index.md
+- [Concurrency](https://docs.genguardx.ai/technology/self-hosting/scaling/concurrency/): Increase the number of parallel GGX runs by sizing the kernel worker, the kernel limits, the job queue, and the environments on the shared disk.
+  - Markdown: https://docs.genguardx.ai/technology/self-hosting/scaling/concurrency/index.md
+- [Scalability and Sizing](https://docs.genguardx.ai/technology/self-hosting/scaling/scalability/): Plan self-hosted GGX scalability for production throughput, simulation jobs, user analytics, application services, databases, APIs, and worker capacity.
+  - Markdown: https://docs.genguardx.ai/technology/self-hosting/scaling/scalability/index.md
+
+## LLM Judges
+
+- [LLM Judges](https://docs.genguardx.ai/llm-judges/): A gallery of ready-to-use LLM-as-a-Judge evaluators for GenGuardX. Browse by category and inspect each judge's prompt and code.
+  - Markdown: https://docs.genguardx.ai/llm-judges/index.md
+
+## FAQ
+
+- [Frequently Asked Questions](https://docs.genguardx.ai/faq/): Answers to common questions about evaluating and monitoring GenAI applications in GGX: reports, LLM judges, reusable assets, governance, and human feedback.
+  - Markdown: https://docs.genguardx.ai/faq/index.md
