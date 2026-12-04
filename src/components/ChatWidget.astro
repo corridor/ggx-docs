@@ -399,6 +399,134 @@ const sparkle =
     color: var(--sl-color-white);
   }
 
+  /* ---- Empty state, in the style of Gemini and other assistants ---------------------------
+     Styling only: the brand sparkle centred with the disclaimer under it, and the suggestions as
+     pill chips resting just above the composer on a soft accent wash. Applies before the chat
+     code loads (only the disclaimer is there) and after (disclaimer plus suggestions). */
+  .ggx-assistant__messages:is(:has(> .ggx-chat-suggestions), :has(> .ggx-assistant__disclaimer:only-child)) {
+    --ggx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    gap: 0;
+    padding: 1.5rem 1rem 1rem;
+    background: radial-gradient(
+      120% 55% at 50% 100%,
+      color-mix(in srgb, var(--sl-color-accent) 9%, transparent),
+      transparent 70%
+    );
+  }
+  .ggx-assistant__messages:is(:has(> .ggx-chat-suggestions), :has(> .ggx-assistant__disclaimer:only-child))
+    > .ggx-assistant__disclaimer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    margin: auto auto 0;
+    max-width: 16rem;
+    font-size: var(--sl-text-sm);
+    line-height: 1.25rem;
+    text-wrap: balance;
+  }
+  /* The brand sparkle, filled with the accent like Gemini's star. */
+  .ggx-assistant__messages:is(:has(> .ggx-chat-suggestions), :has(> .ggx-assistant__disclaimer:only-child))
+    > .ggx-assistant__disclaimer::before {
+    content: "";
+    width: 3rem;
+    height: 3rem;
+    background: linear-gradient(135deg, var(--sl-color-accent-high), var(--sl-color-accent) 55%, var(--sl-color-text-accent));
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3c.3 3.9 1.4 5.6 2.6 6.4 1.2.8 2.9 1.2 6.4 1.6-3.5.4-5.2.8-6.4 1.6-1.2.8-2.3 2.5-2.6 6.4-.3-3.9-1.4-5.6-2.6-6.4C8.2 11.8 6.5 11.4 3 11c3.5-.4 5.2-.8 6.4-1.6C10.6 8.6 11.7 6.9 12 3Z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3c.3 3.9 1.4 5.6 2.6 6.4 1.2.8 2.9 1.2 6.4 1.6-3.5.4-5.2.8-6.4 1.6-1.2.8-2.3 2.5-2.6 6.4-.3-3.9-1.4-5.6-2.6-6.4C8.2 11.8 6.5 11.4 3 11c3.5-.4 5.2-.8 6.4-1.6C10.6 8.6 11.7 6.9 12 3Z'/%3E%3C/svg%3E") center / contain no-repeat;
+    animation: ggx-chat-mark 0.8s var(--ggx-ease) both;
+  }
+
+  .ggx-assistant__messages:has(> .ggx-chat-suggestions) > .ggx-chat-suggestions {
+    justify-items: start;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 2rem;
+  }
+  .ggx-assistant__messages:has(> .ggx-chat-suggestions) > .ggx-chat-suggestions > span {
+    margin: 0 0 0.25rem 0.25rem;
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+  .ggx-assistant__messages:has(> .ggx-chat-suggestions) .ggx-chat-suggestion {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 100%;
+    padding: 0.5rem 1rem 0.5rem 0.75rem;
+    border: 1px solid var(--sl-color-gray-5);
+    /* Round like a pill on one line, without turning a wrapped chip into a capsule. */
+    border-radius: 1.25rem;
+    background: var(--sl-color-bg);
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.05), 0 4px 12px -6px rgb(15 23 42 / 0.12);
+    color: var(--sl-color-gray-2);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    animation: ggx-chat-chip 0.6s var(--ggx-ease) both;
+    transition:
+      border-color 0.3s var(--ggx-ease),
+      color 0.3s var(--ggx-ease),
+      background-color 0.3s var(--ggx-ease),
+      transform 0.5s var(--ggx-ease);
+  }
+  .ggx-assistant__messages:has(> .ggx-chat-suggestions) .ggx-chat-suggestion:nth-of-type(2) {
+    animation-delay: 60ms;
+  }
+  .ggx-assistant__messages:has(> .ggx-chat-suggestions) .ggx-chat-suggestion:nth-of-type(3) {
+    animation-delay: 120ms;
+  }
+  .ggx-assistant__messages:has(> .ggx-chat-suggestions) .ggx-chat-suggestion:nth-of-type(4) {
+    animation-delay: 180ms;
+  }
+  /* A small sparkle leads each chip, as Gemini leads its chips with an icon. */
+  .ggx-assistant__messages:has(> .ggx-chat-suggestions) .ggx-chat-suggestion::before {
+    content: "";
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    background: var(--sl-color-text-accent);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3c.3 3.9 1.4 5.6 2.6 6.4 1.2.8 2.9 1.2 6.4 1.6-3.5.4-5.2.8-6.4 1.6-1.2.8-2.3 2.5-2.6 6.4-.3-3.9-1.4-5.6-2.6-6.4C8.2 11.8 6.5 11.4 3 11c3.5-.4 5.2-.8 6.4-1.6C10.6 8.6 11.7 6.9 12 3Z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3c.3 3.9 1.4 5.6 2.6 6.4 1.2.8 2.9 1.2 6.4 1.6-3.5.4-5.2.8-6.4 1.6-1.2.8-2.3 2.5-2.6 6.4-.3-3.9-1.4-5.6-2.6-6.4C8.2 11.8 6.5 11.4 3 11c3.5-.4 5.2-.8 6.4-1.6C10.6 8.6 11.7 6.9 12 3Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .ggx-assistant__messages:has(> .ggx-chat-suggestions) .ggx-chat-suggestion:hover {
+    border-color: color-mix(in srgb, var(--sl-color-accent) 45%, var(--sl-color-gray-5));
+    background: color-mix(in srgb, var(--sl-color-accent-low) 60%, var(--sl-color-bg));
+    color: var(--sl-color-white);
+    transform: translateY(-1px);
+  }
+  .ggx-assistant__messages:has(> .ggx-chat-suggestions) .ggx-chat-suggestion:active {
+    transform: scale(0.98);
+  }
+  .ggx-assistant__messages:has(> .ggx-chat-suggestions) .ggx-chat-suggestion:focus-visible {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: 2px;
+  }
+
+  @keyframes ggx-chat-mark {
+    from {
+      opacity: 0;
+      transform: scale(0.6) rotate(-20deg);
+    }
+  }
+  @keyframes ggx-chat-chip {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ggx-assistant__messages > .ggx-assistant__disclaimer::before,
+    .ggx-assistant__messages .ggx-chat-suggestion {
+      animation: ggx-chat-fade 0.3s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+      transition: none;
+    }
+    @keyframes ggx-chat-fade {
+      from {
+        opacity: 0;
+      }
+    }
+  }
+
   /* Messages: the question in a pill, the answer as plain text. */
   .ggx-chat-user {
     align-self: flex-end;
