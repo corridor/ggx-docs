@@ -1,0 +1,72 @@
+---
+/**
+ * Heading link icons (the chain icon Starlight shows next to section headings) copy the
+ * section's full URL instead of only jumping to it, then swap the icon for a "✓ Copied" pill.
+ * One delegated listener covers every page, including headings added later.
+ */
+---
+
+<span class="sr-only" aria-live="polite" data-ggx-anchor-status></span>
+
+<script>
+  const status = document.querySelector<HTMLElement>("[data-ggx-anchor-status]");
+  const timers = new WeakMap<HTMLElement, number>();
+  // Phosphor "check" (bold), drawn in the text colour.
+  const checkIcon =
+    '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M232.49 80.49l-128 128a12 12 0 0 1-17 0l-56-56a12 12 0 1 1 17-17L96 183 215.51 63.51a12 12 0 0 1 17 17Z"/></svg>';
+
+  const copyText = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Older browsers, or a page served over plain http: fall back to a hidden textarea.
+      const field = document.createElement("textarea");
+      field.value = text;
+      field.setAttribute("readonly", "");
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.append(field);
+      field.select();
+      const ok = document.execCommand("copy");
+      field.remove();
+      return ok;
+    }
+  };
+
+  document.querySelectorAll<HTMLAnchorElement>(".sl-anchor-link").forEach((link) => {
+    link.title = "Copy link to this section";
+  });
+
+  document.addEventListener("click", async (event) => {
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = (event.target as Element | null)?.closest<HTMLAnchorElement>("a.sl-anchor-link");
+    if (!link?.hash) return;
+
+    event.preventDefault();
+    const url = new URL(link.hash, window.location.href).href;
+    history.replaceState(history.state, "", link.hash);
+
+    const ok = await copyText(url);
+    let badge = link.querySelector<HTMLElement>(".ggx-anchor-copied");
+    if (!badge) {
+      badge = document.createElement("span");
+      badge.className = "ggx-anchor-copied";
+      badge.setAttribute("aria-hidden", "true");
+      link.append(badge);
+    }
+    badge.innerHTML = ok ? `${checkIcon}Copied` : "Copy failed";
+    link.dataset.ggxCopied = ok ? "true" : "false";
+    if (status) status.textContent = ok ? "Link copied to clipboard" : "Could not copy the link";
+
+    window.clearTimeout(timers.get(link));
+    timers.set(
+      link,
+      window.setTimeout(() => {
+        delete link.dataset.ggxCopied;
+        if (status) status.textContent = "";
+      }, 1800),
+    );
+  });
+</script>
