@@ -83,6 +83,7 @@ export default defineConfig({
         Header: "./src/components/Header.astro",
         PageTitle: "./src/components/PageTitle.astro",
         Footer: "./src/components/Footer.astro",
+        SocialIcons: "./src/components/SocialIcons.astro",
       },
       expressiveCode: {
         themes: ["github-dark-default", "github-light-default"],

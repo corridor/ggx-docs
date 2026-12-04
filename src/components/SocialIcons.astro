@@ -1,0 +1,35 @@
+---
+/**
+ * Starlight's social links, opened in a new tab so readers keep their place in the docs.
+ */
+import config from "virtual:starlight/user-config";
+import { Icon } from "@astrojs/starlight/components";
+
+const links = config.social || [];
+---
+
+{
+  links.length > 0 && (
+    <>
+      {links.map(({ label, href, icon }) => (
+        <a href={href} target="_blank" rel="me noopener noreferrer" class="sl-flex">
+          <span class="sr-only">{label} (opens in a new tab)</span>
+          <Icon name={icon} />
+        </a>
+      ))}
+    </>
+  )
+}
+
+<style>
+  @layer starlight.core {
+    a {
+      color: var(--sl-color-text-accent);
+      padding: 0.5em;
+      margin: -0.5em;
+    }
+    a:hover {
+      color: var(--sl-color-white);
+    }
+  }
+</style>
