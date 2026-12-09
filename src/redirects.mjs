@@ -1,8 +1,8 @@
 // Old page addresses, redirected to their current pages. They still rank in search or are linked
 // from elsewhere, and production serves dist/ as static files, so the redirects are built into the
 // site: Astro writes a page at each old address that sends readers and crawlers on (meta refresh
-// plus a canonical link). deploy/nginx-docs.conf has the same list as true 301s for when that
-// config is applied. Generated from page renames and removals in git history; removed sections
+// plus a canonical link). deploy/nginx/ggx-docs.conf has the same list as true 301s for when
+// that config is applied. Generated from page renames and removals in git history; removed sections
 // (agent observability, tracing) are left out on purpose and return 404.
 export const redirects = {
   "/integrations/Providers_Integration/overview": "/integrations/llm-providers/",
