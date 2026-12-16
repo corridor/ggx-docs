@@ -7,24 +7,37 @@ const DOCS_DIR = path.join(process.cwd(), "src/content/docs");
 const DOC_EXTENSIONS = new Set([".md", ".mdx"]);
 const SITE_TITLE = "GGX Documentation";
 const JUDGES_DIR = path.join(process.cwd(), "src/data/llm-judges");
-// Top-level route segments, in header-tab order, used to group llms.txt.
+// Sections of llms.txt, in header-tab order. The key is a top-level route segment, or a name that
+// SECTION_OVERRIDES assigns.
 const SECTIONS = [
-  ["getting-started", "Getting Started"],
-  ["register-and-refine", "Register and Refine"],
-  ["evaluate-and-approve", "Evaluate and Approve"],
-  ["deploy-and-monitor", "Deploy and Monitor"],
-  ["corra", "Corra AI"],
+  ["getting-started", "Get Started"],
+  ["register-and-refine", "AI Inventory"],
+  ["evaluate-and-approve", "Evaluation"],
+  ["risk-assessment", "Risk Assessment"],
+  ["governance", "Governance"],
+  ["deploy-and-monitor", "Monitoring"],
   ["integrations", "Integrations"],
   ["administration", "Administration"],
 ];
 // Pages whose URL sits under one section but whose sidebar entry is in another: group them with
-// the section readers find them in. First match wins. [route prefix, section segment]
+// the section readers find them in. First match wins, so specific prefixes come first.
+// [route prefix, section key]
 const SECTION_OVERRIDES = [
+  ["/evaluate-and-approve/risk-assessment/", "risk-assessment"],
+  ["/administration/ai-policy-and-risk-library/", "risk-assessment"],
+  ["/corra/fill-risk-assessments/", "risk-assessment"],
+  ["/evaluate-and-approve/approval-workflows/", "governance"],
+  ["/evaluate-and-approve/document-generation/", "governance"],
+  ["/deploy-and-monitor/oversight/", "governance"],
+  ["/register-and-refine/version-management/", "governance"],
+  ["/register-and-refine/lineage-tracking/", "governance"],
+  ["/integrations/shadow-ai-discovery/", "register-and-refine"],
   ["/technology/benchmarks/", "deploy-and-monitor"],
   ["/technology/", "administration"],
   ["/developers/", "integrations"],
   ["/llm-judges/", "evaluate-and-approve"],
   ["/faq/", "getting-started"],
+  ["/corra/", "getting-started"],
 ];
 const SITE_DESCRIPTION =
   "Documentation for GenGuardX, a Responsible AI governance platform for testing, approving, monitoring, and governing GenAI systems.";

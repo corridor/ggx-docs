@@ -124,7 +124,7 @@ export default defineConfig({
         starlightSidebarTopics([
           {
             id: "getting-started",
-            label: "Getting Started",
+            label: "Get Started",
             link: "/getting-started/why-genguardx/",
             icon: "open-book",
             items: [
@@ -134,15 +134,33 @@ export default defineConfig({
               { label: "Platform tour", slug: "getting-started/platform-tour" },
               { label: "Using the platform", slug: "getting-started/using-the-platform" },
               { label: "FAQ", slug: "faq" },
+              {
+                label: "Corra AI",
+                items: [
+                  { label: "Overview", slug: "corra" },
+                  { label: "Chat and activity", slug: "corra/chat-and-activity" },
+                  { label: "Write descriptions", slug: "corra/write-descriptions" },
+                  { label: "Generate portal tests", slug: "corra/generate-portal-tests" },
+                  { label: "Discuss issues and tweak results", slug: "corra/discuss-and-tweak" },
+                  { label: "Create a project", slug: "corra/create-a-project" },
+                  { label: "Corra MCP settings", slug: "corra/corra-mcp" },
+                ],
+              },
             ],
           },
           {
-            id: "register-and-refine",
-            label: "Register and Refine",
+            id: "ai-inventory",
+            label: "AI Inventory",
             link: "/register-and-refine/",
             icon: "add-document",
             items: [
               { label: "Overview", slug: "register-and-refine" },
+              {
+                label: "Discovery",
+                items: [
+                  { label: "Shadow AI discovery", slug: "integrations/shadow-ai-discovery" },
+                ],
+              },
               {
                 label: "Inventory Management",
                 items: [
@@ -179,14 +197,6 @@ export default defineConfig({
               {
                 label: "Collaboration",
                 slug: "register-and-refine/collaboration",
-              },
-              {
-                label: "Version Management",
-                slug: "register-and-refine/version-management",
-              },
-              {
-                label: "Lineage Tracking",
-                slug: "register-and-refine/lineage-tracking",
               },
               {
                 label: "Project Templates",
@@ -235,7 +245,8 @@ export default defineConfig({
             ],
           },
           {
-            label: "Evaluate and Approve",
+            id: "evaluation",
+            label: "Evaluation",
             link: "/evaluate-and-approve/",
             icon: "approve-check-circle",
             items: [
@@ -245,10 +256,6 @@ export default defineConfig({
               { label: "Comparison", slug: "evaluate-and-approve/comparison" },
               { label: "Reporting", slug: "evaluate-and-approve/reporting" },
               { label: "LLM Judges Gallery", slug: "llm-judges" },
-              {
-                label: "Approval Workflows",
-                slug: "evaluate-and-approve/approval-workflows",
-              },
               {
                 label: "Human Testing",
                 slug: "evaluate-and-approve/human-testing",
@@ -266,18 +273,50 @@ export default defineConfig({
                 label: "Get feedback from an expert",
                 slug: "evaluate-and-approve/get-feedback-from-expert",
               },
+            ],
+          },
+          {
+            id: "risk-assessment",
+            label: "Risk Assessment",
+            link: "/evaluate-and-approve/risk-assessment/",
+            icon: "warning",
+            items: [
               {
                 label: "Risk Assessment",
                 slug: "evaluate-and-approve/risk-assessment",
               },
+              { label: "AI Policy and Risk Library", slug: "administration/ai-policy-and-risk-library" },
+              { label: "Fill a risk assessment with Corra", slug: "corra/fill-risk-assessments" },
+            ],
+          },
+          {
+            id: "governance",
+            label: "Governance",
+            link: "/evaluate-and-approve/approval-workflows/",
+            icon: "document",
+            items: [
+              {
+                label: "Approval Workflows",
+                slug: "evaluate-and-approve/approval-workflows",
+              },
+              { label: "Oversight", slug: "deploy-and-monitor/oversight" },
               {
                 label: "Document Generation",
                 slug: "evaluate-and-approve/document-generation",
               },
+              {
+                label: "Version Management",
+                slug: "register-and-refine/version-management",
+              },
+              {
+                label: "Lineage Tracking",
+                slug: "register-and-refine/lineage-tracking",
+              },
             ],
           },
           {
-            label: "Deploy and Monitor",
+            id: "monitoring",
+            label: "Monitoring",
             link: "/deploy-and-monitor/",
             icon: "rocket",
             items: [
@@ -286,7 +325,6 @@ export default defineConfig({
                 label: "Direct to Production",
                 slug: "deploy-and-monitor/direct-to-production",
               },
-              { label: "Oversight", slug: "deploy-and-monitor/oversight" },
               { label: "Performance", slug: "deploy-and-monitor/performance" },
               { label: "Deployment Platforms", slug: "deploy-and-monitor/deploy-platforms" },
               {
@@ -302,21 +340,7 @@ export default defineConfig({
             ],
           },
           {
-            label: "Corra AI",
-            link: "/corra/",
-            icon: "star",
-            items: [
-              { label: "Overview", slug: "corra" },
-              { label: "Chat and activity", slug: "corra/chat-and-activity" },
-              { label: "Write descriptions", slug: "corra/write-descriptions" },
-              { label: "Fill a risk assessment", slug: "corra/fill-risk-assessments" },
-              { label: "Generate portal tests", slug: "corra/generate-portal-tests" },
-              { label: "Discuss issues and tweak results", slug: "corra/discuss-and-tweak" },
-              { label: "Create a project", slug: "corra/create-a-project" },
-              { label: "Corra MCP settings", slug: "corra/corra-mcp" },
-            ],
-          },
-          {
+            id: "integrations",
             label: "Integrations",
             link: "/integrations/",
             icon: "puzzle",
@@ -561,6 +585,7 @@ export default defineConfig({
             ],
           },
           {
+            id: "administration",
             label: "Administration",
             link: "/administration/",
             icon: "setting",
@@ -572,7 +597,6 @@ export default defineConfig({
               { label: "Advanced Settings", slug: "administration/platform-settings" },
               { label: "Python packages", slug: "administration/python-packages" },
               { label: "System Health", slug: "administration/system-health" },
-              { label: "AI Policy and Risk Library", slug: "administration/ai-policy-and-risk-library" },
               {
                 label: "Branding, Account and Notifications",
                 slug: "administration/branding-and-notifications",
