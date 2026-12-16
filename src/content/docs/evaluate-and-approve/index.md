@@ -1,6 +1,6 @@
 ---
-title: "Evaluations and Approval"
-description: "Evaluate GGX agents and components with automated jobs, human annotations, standardized reports, comparisons, and structured approval before release."
+title: "LLM and Agent Evaluation"
+description: "Evaluate LLM apps and AI agents in GGX with automated LLM-as-a-judge and code evaluators, human annotations, standardized reports and comparisons."
 ---
 
 ## Purpose of Evaluations

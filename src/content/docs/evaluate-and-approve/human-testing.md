@@ -55,4 +55,4 @@ In a session that belongs to a [Feedback Portal](../feedback-portals/), choose *
 - **Multi-turn testing** of real-world scenarios.
 - **Transcripts** that can be downloaded for documentation or further analysis.
 
-An agent can also be tested and monitored after approval. See [Deploy and Monitor](../../deploy-and-monitor/).
+An agent can also be tested and monitored after approval. See [Monitoring](../../deploy-and-monitor/).

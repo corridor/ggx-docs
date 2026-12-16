@@ -1,6 +1,6 @@
 ---
-title: "Inventory Management"
-description: "Register, organize, govern, share, version, and monitor GGX data and GenAI assets including tables, models, prompts, RAGs, and end-to-end agents."
+title: "AI Inventory Management"
+description: "Keep one AI inventory of your datasets, models, prompts, RAGs and agents in GGX: register, version, share and govern every GenAI asset in one place."
 ---
 
 ## Overview

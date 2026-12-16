@@ -1,6 +1,6 @@
 ---
-title: "Deployment and Monitoring"
-description: "Deploy approved GGX agent artifacts to production and monitor reliability, performance, accuracy, alerts, and human annotation queues for live GenAI systems."
+title: "AI Monitoring and Deployment"
+description: "Deploy approved AI agents to production and monitor LLM reliability, performance, accuracy, alerts and human annotation queues for live GenAI systems in GGX."
 ---
 
 Once an agent is registered on the GGX platform, it can be [evaluated and approved](../evaluate-and-approve/) within the system. After approval, the locked agent artifact can be [exported directly to production](direct-to-production/).

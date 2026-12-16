@@ -1,6 +1,6 @@
 ---
 title: "Approval Workflows"
-description: "Create GGX approval workflows with responsibilities, reviewers, review actions, comments, notifications, and audit trails for governed GenAI release decisions."
+description: "Govern AI releases with GGX approval workflows: responsibilities, reviewers, review actions, comments, notifications and audit trails for each decision."
 ---
 
 <helper-panel object='ApprovalWorkflow' location='list'>
