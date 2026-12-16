@@ -8,6 +8,7 @@ export const lifecycleStages = [] = [
     tone: "build",
     cards: [
       { title: "Register agents", href: "/register-and-refine/inventory-management/pipelines/", icon: "puzzle" },
+      { title: "Shadow AI discovery", href: "/integrations/shadow-ai-discovery/", icon: "magnifier" },
       { title: "Models", href: "/register-and-refine/inventory-management/model-catalog/", icon: "setting" },
       { title: "Prompts", href: "/register-and-refine/inventory-management/prompts/", icon: "comment" },
       { title: "Datasets", href: "/register-and-refine/inventory-management/table-registry/", icon: "database" },
@@ -32,7 +33,7 @@ export const lifecycleStages = [] = [
     title: "Risk Approval",
     tone: "risk",
     cards: [
-      { title: "Risk assessment", href: "/evaluate-and-approve/risk-assessment/", icon: "warning" },
+      { title: "Risk assessment", href: "/risk-assessment/", icon: "warning" },
       { title: "Reporting", href: "/evaluate-and-approve/reporting/", icon: "analytics" },
       { title: "LLM judges", href: "/llm-judges/", icon: "approve-check-circle" },
       { title: "Approval workflows", href: "/evaluate-and-approve/approval-workflows/", icon: "approve-check" },
@@ -98,7 +99,7 @@ export const homeQuestions = [] = [
     role: "Risk and compliance",
     icon: "approve-check",
     answer: "Standardized evaluations, risk assessments and a defensible audit trail.",
-    href: "evaluate-and-approve/risk-assessment/",
+    href: "risk-assessment/",
   },
   {
     tone: "ai",

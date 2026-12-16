@@ -49,7 +49,7 @@ Lifecycle stage: [Evaluate & Approve](/evaluate-and-approve/).
 
 | Item | What it is for | Documentation |
 |------|----------------|---------------|
-| **Risk Assessments** | Identify, measure and mitigate risks for an agent. | [Risk Assessment and Compliance](/evaluate-and-approve/risk-assessment/) |
+| **Risk Assessments** | Identify, measure and mitigate risks for an agent. | [AI Risk Assessment](/risk-assessment/) |
 | **Approvals** | Review approval requests and completed decisions. Always visible in a project. | [Approval Workflows](/evaluate-and-approve/approval-workflows/) |
 | **Deployments** | Document production endpoints, connection details and expected outputs. | [Deployment and Monitoring](/deploy-and-monitor/), [Deployment Jobs, Chats and Insights](/deploy-and-monitor/deployment-jobs/) |
 

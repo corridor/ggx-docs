@@ -20,7 +20,7 @@ Organization administrators run GGX from **Org Settings**. Open the profile menu
 - [Advanced Settings](/administration/platform-settings/): governance, execution, security and onboarding settings, update checks and backups.
 - [Python packages](/administration/python-packages/): add, update and remove the Python packages and package indexes used by code runs, for the organization or one project.
 - [System Health](/administration/system-health/): server load, processes, installed packages and the diagnostic bundle.
-- [AI Policy and Risk Library](/administration/ai-policy-and-risk-library/): choose the frameworks agents are assessed against and see the controls behind them.
+- [AI Policy](/risk-assessment/ai-policy/) and [Risk Library](/risk-assessment/risk-library/): choose the frameworks agents are assessed against and see the controls behind them.
 - [Branding, Account and Notifications](/administration/branding-and-notifications/): your logo, your own account, in-app notifications and the Home page.
 
 Related pages:

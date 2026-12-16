@@ -11,7 +11,10 @@ An organization has one GRC system, so these tools are set up once for the whole
 
 ## Current status
 
-Today you can save the connection and test it. GGX declares two capabilities for every tool, **Import AI policy** and **Map controls**, but no screen uses them yet. Connecting a tool now prepares the organization for them.
+Save the connection and test it. A connected tool is then used in two places:
+
+- **Import an AI policy** into [AI Policy](/risk-assessment/ai-policy/#import-from-a-grc-tool). Drata and OneTrust policies can be imported; Vanta, Secureframe and ServiceNow IRM policies are listed so you can upload their PDF.
+- **Send a risk assessment as evidence** from its **⋮** menu (**Send to...**), for Vanta, Drata, Secureframe and ServiceNow IRM. See [Reports and GRC evidence](/risk-assessment/reports/).
 
 ## Supported tools
 
