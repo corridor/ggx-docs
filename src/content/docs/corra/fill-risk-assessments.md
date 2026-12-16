@@ -3,7 +3,7 @@ title: "Fill a risk assessment"
 description: "Let Corra read the evidence about an agent and propose risks and mitigations for its risk assessment, then accept or reject each proposal."
 ---
 
-**Fill with Corra** is a button on an agent's **Risk Assessment** tab. Corra reads the evidence your project holds about the agent and proposes how each open risk is mitigated and how much risk is left. It can also suggest risks the assessment does not list. You decide on every item. This page explains the run, the review and the two settings behind it. For the assessment itself, see [Risk Assessment and Compliance](/evaluate-and-approve/risk-assessment/).
+**Fill with Corra** is a button on an agent's **Risk Assessment** tab. Corra reads the evidence your project holds about the agent and proposes how each open risk is mitigated and how much risk is left. It can also suggest risks the assessment does not list. You decide on every item. This page explains the run, the review and the two settings behind it. For the assessment itself, see [AI risk assessment](/risk-assessment/).
 
 ## What Corra reads
 

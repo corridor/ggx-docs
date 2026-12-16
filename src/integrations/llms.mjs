@@ -23,8 +23,6 @@ const SECTIONS = [
 // the section readers find them in. First match wins, so specific prefixes come first.
 // [route prefix, section key]
 const SECTION_OVERRIDES = [
-  ["/evaluate-and-approve/risk-assessment/", "risk-assessment"],
-  ["/administration/ai-policy-and-risk-library/", "risk-assessment"],
   ["/corra/fill-risk-assessments/", "risk-assessment"],
   ["/evaluate-and-approve/approval-workflows/", "governance"],
   ["/evaluate-and-approve/document-generation/", "governance"],

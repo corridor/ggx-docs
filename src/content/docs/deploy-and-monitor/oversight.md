@@ -43,7 +43,7 @@ Below the lifecycle, the **Evidence Snapshot** summarises the evidence a reviewe
 Each part of Project Home links to the page that holds the detail:
 
 - Evaluations and human sessions: [Human Integrated Testing → Evaluations](../../evaluate-and-approve/).
-- Risks: [Risk & Compliance → Risk Assessments](../../evaluate-and-approve/risk-assessment/).
+- Risks: [Risk & Compliance → Risk Assessments](/risk-assessment/).
 - Approvals: [Risk & Compliance → Approvals](../../evaluate-and-approve/approval-workflows/#following-an-approval).
 - Deployments: [Risk & Compliance → Deployments](../direct-to-production/#deployments-in-ggx).
 - Monitoring: [Monitor & Track → Monitoring](../performance/) and [Annotation Queues](../annotation-queues/).

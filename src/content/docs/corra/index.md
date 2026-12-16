@@ -20,7 +20,7 @@ Corra proposes; people decide. Descriptions, risk assessment fills and test plan
 | Project list, **Create** dialog | **Create project with Corra AI (needs root mode)** | [Create a project](create-a-project/) |
 | Account menu → **Corra MCP** | Setup for connecting an AI client to GGX | [Corra MCP settings](corra-mcp/) |
 
-For finding issues in a queue, see [Finding issues](/deploy-and-monitor/annotation-queue-issues/). For Corra-written scenarios and **Discuss with Corra** in a portal, see [Feedback Portals](/evaluate-and-approve/feedback-portals/). For the risk assessment itself, see [Risk Assessment and Compliance](/evaluate-and-approve/risk-assessment/).
+For finding issues in a queue, see [Finding issues](/deploy-and-monitor/annotation-queue-issues/). For Corra-written scenarios and **Discuss with Corra** in a portal, see [Feedback Portals](/evaluate-and-approve/feedback-portals/). For the risk assessment itself, see [AI risk assessment](/risk-assessment/).
 
 ## What Corra can and cannot do
 

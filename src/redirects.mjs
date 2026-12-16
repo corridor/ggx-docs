@@ -5,6 +5,8 @@
 // config is applied. Generated from page renames and removals in git history; removed sections
 // (agent observability, tracing) are left out on purpose and return 404.
 export const redirects = {
+  "/evaluate-and-approve/risk-assessment": "/risk-assessment/",
+  "/administration/ai-policy-and-risk-library": "/risk-assessment/ai-policy/",
   "/integrations/Providers_Integration/overview": "/integrations/llm-providers/",
   "/integrations/Providers_Integration/anthropic": "/integrations/llm-providers/anthropic/",
   "/integrations/Providers_Integration/aws": "/integrations/llm-providers/aws-bedrock/",

@@ -392,18 +392,7 @@ Once connected, an external agent is tracked, tested, and monitored exactly like
 
 ## Agent risk assessment
 
-Each agent has a dedicated **Risk Assessment** tab for documenting its assumptions, risks, and mitigations. Risks are recorded across several dimensions, and you can attach simulations as evidence of the testing performed.
-
-These are example dimensions — the set is configurable and can be auto-detected from an agent's configuration:
-
-| Dimension | What it captures |
-|-----------|------------------|
-| **Accuracy** | How reliably the agent produces correct results. |
-| **Stability** | How consistently it behaves across inputs and over time. |
-| **Ethics** | Fairness, bias, and responsible-use considerations. |
-| **Vulnerability** | Exposure to misuse, adversarial input, or failure modes. |
-
-Each risk is rated before mitigation (inherent) and after it (residual). You can also pick frameworks such as the EU AI Act, see how far the assessment covers them, and sign the assessment off. See [Risk Assessment and Compliance](/evaluate-and-approve/risk-assessment/).
+Each agent version has a **Risk Assessment** tab. **Identify** asks a few plain questions about the agent (does it use tools, handle personal data, inform decisions about people) and decides which of the 71 controls of the [Risk Library](/risk-assessment/risk-library/) apply. **Measure** documents how each one is met, with its evidence and residual risk, and the **Summary** shows coverage of every active framework, such as the EU AI Act or the NIST AI RMF. The assessment becomes read-only when the agent version is approved. See [AI risk assessment](/risk-assessment/).
 
 ## Capabilities unlocked by registration
 
