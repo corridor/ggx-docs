@@ -133,6 +133,7 @@ export default defineConfig({
               { label: "How GGX is organized", slug: "getting-started" },
               { label: "Platform tour", slug: "getting-started/platform-tour" },
               { label: "Using the platform", slug: "getting-started/using-the-platform" },
+              { label: "FAQ", slug: "faq" },
             ],
           },
           {
@@ -243,6 +244,7 @@ export default defineConfig({
               { label: "Rerun reports and attempts", slug: "evaluate-and-approve/rerun-reports" },
               { label: "Comparison", slug: "evaluate-and-approve/comparison" },
               { label: "Reporting", slug: "evaluate-and-approve/reporting" },
+              { label: "LLM Judges Gallery", slug: "llm-judges" },
               {
                 label: "Approval Workflows",
                 slug: "evaluate-and-approve/approval-workflows",
@@ -321,6 +323,14 @@ export default defineConfig({
             items: [
               { label: "Overview", slug: "integrations" },
               { label: "Connect GGX with MCP", slug: "integrations/mcp" },
+              {
+                label: "Developers",
+                items: [
+                  { label: "Overview", slug: "developers" },
+                  { label: "Python SDK reference", slug: "developers/sdk" },
+                  { label: "How GGX reads agent code", slug: "developers/code-repo-agents" },
+                ],
+              },
               {
                 label: "LLM Providers",
                 items: [
@@ -567,105 +577,81 @@ export default defineConfig({
                 label: "Branding, Account and Notifications",
                 slug: "administration/branding-and-notifications",
               },
-            ],
-          },
-          {
-            label: "Developers",
-            link: "/developers/",
-            icon: "seti:python",
-            items: [
-              { label: "Overview", slug: "developers" },
-              { label: "Python SDK reference", slug: "developers/sdk" },
-              { label: "How GGX reads agent code", slug: "developers/code-repo-agents" },
-            ],
-          },
-          {
-            label: "Self-Hosting",
-            link: "/technology/self-hosting/",
-            icon: "server",
-            items: [
               {
-                label: "Self Hosted Installation",
+                label: "Self-Hosting",
                 items: [
-                  { label: "Overview", slug: "technology/self-hosting" },
                   {
-                    label: "Minimum Requirements",
-                    slug: "technology/self-hosting/installation/minimum-requirements",
-                  },
-                  {
-                    label: "Installation",
+                    label: "Self Hosted Installation",
                     items: [
+                      { label: "Overview", slug: "technology/self-hosting" },
                       {
-                        label: "AWS",
-                        slug: "technology/self-hosting/installation/aws",
+                        label: "Minimum Requirements",
+                        slug: "technology/self-hosting/installation/minimum-requirements",
                       },
                       {
-                        label: "Azure",
-                        slug: "technology/self-hosting/installation/azure",
+                        label: "Installation",
+                        items: [
+                          {
+                            label: "AWS",
+                            slug: "technology/self-hosting/installation/aws",
+                          },
+                          {
+                            label: "Azure",
+                            slug: "technology/self-hosting/installation/azure",
+                          },
+                          {
+                            label: "GCP",
+                            slug: "technology/self-hosting/installation/gcp",
+                          },
+                          {
+                            label: "Kubernetes",
+                            slug: "technology/self-hosting/installation/kubernetes",
+                          },
+                          {
+                            label: "Terraform",
+                            slug: "technology/self-hosting/installation/terraform",
+                          },
+                          {
+                            label: "Docker-based",
+                            slug: "technology/self-hosting/installation/docker-based",
+                          },
+                          {
+                            label: "Manual",
+                            slug: "technology/self-hosting/installation/manual",
+                          },
+                        ],
                       },
                       {
-                        label: "GCP",
-                        slug: "technology/self-hosting/installation/gcp",
+                        label: "Configurations",
+                        collapsed: true,
+                        items: [
+                          {
+                            autogenerate: {
+                              directory: "technology/self-hosting/configurations",
+                            },
+                          },
+                        ],
                       },
                       {
-                        label: "Kubernetes",
-                        slug: "technology/self-hosting/installation/kubernetes",
+                        label: "Hardening - Security",
+                        slug: "technology/self-hosting/hardening",
                       },
                       {
-                        label: "Terraform",
-                        slug: "technology/self-hosting/installation/terraform",
-                      },
-                      {
-                        label: "Docker-based",
-                        slug: "technology/self-hosting/installation/docker-based",
-                      },
-                      {
-                        label: "Manual",
-                        slug: "technology/self-hosting/installation/manual",
-                      },
-                    ],
-                  },
-                  {
-                    label: "Configurations",
-                    collapsed: true,
-                    items: [
-                      {
-                        autogenerate: {
-                          directory: "technology/self-hosting/configurations",
-                        },
-                      },
-                    ],
-                  },
-                  {
-                    label: "Hardening - Security",
-                    slug: "technology/self-hosting/hardening",
-                  },
-                  {
-                    label: "Scaling",
-                    collapsed: true,
-                    items: [
-                      {
-                        autogenerate: {
-                          directory: "technology/self-hosting/scaling",
-                        },
+                        label: "Scaling",
+                        collapsed: true,
+                        items: [
+                          {
+                            autogenerate: {
+                              directory: "technology/self-hosting/scaling",
+                            },
+                          },
+                        ],
                       },
                     ],
                   },
                 ],
               },
             ],
-          },
-          {
-            label: "LLM Judges",
-            link: "/llm-judges/",
-            icon: "approve-check",
-            items: [{ label: "LLM Judges", slug: "llm-judges" }],
-          },
-          {
-            label: "FAQ",
-            link: "/faq/",
-            icon: "question-circle",
-            items: [{ label: "FAQ", slug: "faq" }],
           },
         ]),
       ],
