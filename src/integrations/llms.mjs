@@ -7,19 +7,25 @@ const DOCS_DIR = path.join(process.cwd(), "src/content/docs");
 const DOC_EXTENSIONS = new Set([".md", ".mdx"]);
 const SITE_TITLE = "GGX Documentation";
 const JUDGES_DIR = path.join(process.cwd(), "src/data/llm-judges");
-// Top-level route segments, in sidebar order, used to group llms.txt.
+// Top-level route segments, in header-tab order, used to group llms.txt.
 const SECTIONS = [
+  ["getting-started", "Getting Started"],
   ["register-and-refine", "Register and Refine"],
   ["evaluate-and-approve", "Evaluate and Approve"],
   ["deploy-and-monitor", "Deploy and Monitor"],
+  ["corra", "Corra AI"],
   ["integrations", "Integrations"],
-  ["technology", "Self-Hosting"],
-  ["llm-judges", "LLM Judges"],
-  ["faq", "FAQ"],
+  ["administration", "Administration"],
 ];
 // Pages whose URL sits under one section but whose sidebar entry is in another: group them with
-// the section readers find them in. [route prefix, section segment]
-const SECTION_OVERRIDES = [["/technology/benchmarks/", "deploy-and-monitor"]];
+// the section readers find them in. First match wins. [route prefix, section segment]
+const SECTION_OVERRIDES = [
+  ["/technology/benchmarks/", "deploy-and-monitor"],
+  ["/technology/", "administration"],
+  ["/developers/", "integrations"],
+  ["/llm-judges/", "evaluate-and-approve"],
+  ["/faq/", "getting-started"],
+];
 const SITE_DESCRIPTION =
   "Documentation for GenGuardX, a Responsible AI governance platform for testing, approving, monitoring, and governing GenAI systems.";
 
